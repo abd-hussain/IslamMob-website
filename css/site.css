@@ -1,0 +1,5 @@
+/* Plain and small: readable on an old phone, in both directions. */
+:root { color-scheme: light; --ink: #1d2726; --paper: #ffffff; --link: #00696a; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.7 system-ui, "Geeza Pro", "Segoe UI", Tahoma, sans-serif; }
+main { max-width: 40rem; margin-inline: auto; padding: 4rem 1.25rem; }
+a { color: var(--link); }
