@@ -18,4 +18,6 @@ for (const page of pages) {
     for (const [, to] of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) assert.ok(fs.existsSync(path.join(root, to.endsWith("/") ? `${to}index.html` : to)), `${to} is missing`);
   });
   test(`${page}: no trackers`, () => assert.doesNotMatch(html, /<script[^>]+src="https?:/));
+  // Founder, 2026-12-28: no download buttons until the corrected app is in the stores. Remove only then.
+  test(`${page}: no store links yet`, () => assert.doesNotMatch(html, /apps\.apple\.com|itunes\.apple\.com|play\.google\.com|market:\/\//i));
 }
