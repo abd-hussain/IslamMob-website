@@ -1,32 +1,35 @@
 # Website plan
 
-Present the phone app only. Marketing supplies Arabic first (`/`, RTL) and English (`/en/`, LTR). Each page needs a language switch, title, description and reciprocal `hreflang`. Use plain HTML and CSS without scripts, cookies or trackers.
+Present the phone app only. Marketing supplies Arabic first (`/`, RTL), then English (`/en/`, LTR). Include language switch, title, description and reciprocal `hreflang` throughout. Plain HTML/CSS without scripts, cookies or trackers.
 
 ## Pages and words
 
-- **Home** `/` — IslamMob, purpose, free with ads, prayer times, adhan reminders, Quran and azkar. Use real screenshots of released screens in the founder’s confirmed style. Omit hidden qibla and planned features.
-- **How to use** `/how/` — Choose language, set location, allow notifications, check calculation method and العصر school. Explain reminder limits and reopening the app. Show how to download and open a Mushaf. Name each copy’s print and riwayah once the founder supplies both. Never guess.
-- **Privacy** `/privacy/` — State plainly that with contacts permission, version 2.1.0 uploads address book names, numbers and emails to Firebase Firestore from the invitation screen, including people the user never selects. Cover location and address lookup, AdMob, Firebase analytics, messaging, crash reports and storage, YouTube, email attachments and hosting logs. Verify against released builds and store disclosures. Give purposes, recipients, retention, deletion request steps and effective date.
-- **Contact** `/contact/` — Short invitation to report issues and a visible, clickable email address once confirmed.
+**Home** `/` — Introduce IslamMob for daily worship, free with ads. After Islamic review of released screens, describe prayer times, adhan reminders, Quran, post-prayer azkar, tasbeeh, Hisn al-Muslim, Hajj/Umrah guide, istikhara and Hijri calendar. Label Hijri dates «تقويم أم القرى» (add “Umm al-Qura calendar” in English).
 
-## Review before publication
+Don't name qibla, Apple Watch, widgets, Live Activities, hadith library or planned features. Don't promise accuracy, uninterrupted adhan, no ads or device-only storage.
 
-The Islamic Reviewer checks both languages and screenshots. Verify mobile corrections in the released app.
+**How to use** `/how/` — Choose language, set location, allow notifications, reopen before reminders expire (roughly 5–14 days). Explain downloading and opening a Mushaf. Name each print and riwayah after founder confirmation.
 
-- **العصر** — Measure shadow growth beyond the noon shadow. «الشافعي» means one object length (majority, including Abu Yusuf and Muhammad). «الحنفي» means twice its length (Abu Hanifa’s well-known view). The gap varies by date and place. Mobile must replace «بساعة واحدة».
-- **Umrah** — Shafi‘i and Hanbali schools cite ﴿وَأَتِمُّوا الْحَجَّ وَالْعُمْرَةَ لِلَّهِ﴾ (البقرة: 196) as evidence for obligation once in a lifetime for those able. Hanafi and Maliki schools consider Umrah a confirmed Sunnah and read the command as requiring completion once begun.
-- Label Hijri dates «تقويم أم القرى» (Umm al-Qura calendar). Keep sacred text away from buttons, ads and donations.
-- Show verified differences beside method names. Recheck 2.1.0 findings before publication. Umm al-Qura Ramadan العشاء runs 30 minutes early, Egypt’s Survey Authority comparison shows Cairo الظهر two minutes late, and Jordan’s Awqaf comparison shows Amman الشروق seven minutes late and المغرب three minutes early. Avoid accuracy guarantees.
+- Explain how to check the calculation method. Include Umm al-Qura, Egypt’s Survey Authority and Jordan’s Ministry of Awqaf. Beside every method named anywhere, publish the released version’s differences confirmed by `islamic`. For «الشروق», «المغرب» and «الظهر» include date, city, version, settings, app time and official timetable time with source.
+- العصر starts when shadow growth beyond noon’s shadow reaches one object length («الشافعي», majority including Abu Yusuf and Muhammad) or two («الحنفي», Abu Hanifa’s well-known view). The gap varies. Verify Mobile replaced «بساعة واحدة».
+- Umrah — Shafi‘is and Hanbalis cite ﴿وَأَتِمُّوا الْحَجَّ وَالْعُمْرَةَ لِلَّهِ﴾ (البقرة: 196) for obligation once per lifetime if able. Hanafis and Malikis consider Umrah a confirmed Sunnah, reading the command as requiring completion once begun.
 
-## Downloads on Home
+**Privacy** `/privacy/` — The app’s privacy screen shows terms. Verify against releases and store disclosures. With permission, 2.1.0 uploads names, numbers and emails to Firestore from invitations, including unselected contacts. Retention and deletion instructions await the founder’s uploaded-contacts decision. Include purposes, recipients, effective date, location/address lookup, AdMob, Firebase Analytics, messaging, storage, crash reports, YouTube, email attachments and hosting logs.
 
-Keep buttons, banners and store links off both languages until the founder confirms the corrected app is live in **both stores**. Version 2.1.0 shows Amman’s المغرب three minutes early. Verify destinations before enabling.
+**Contact** `/contact/` — Invite reports via confirmed, visible email link.
 
-- App Store for iPhone — https://apps.apple.com/app/id6670502375
-- Google Play for Android — https://play.google.com/store/apps/details?id=com.islammob.app
+## Build order
+
+1. Privacy and Contact.
+2. Home without downloads, then How to use.
+3. Canonicals, sitemap, robots.txt, share image. Check keyboard, narrow phones and 200% text.
+4. Real screenshots of the released redesign in the founder’s confirmed style. Verify prayer and religious text corrections in both releases. Islamic Reviewer checks both languages and images. Separate sacred text from buttons, ads and donations.
+5. Home downloads in both languages only after founder confirms corrected releases in both stores. Until then exclude buttons, banners and store links. Verify destinations first (from code, not opened).
+   - iPhone https://apps.apple.com/app/id6670502375
+   - Android https://play.google.com/store/apps/details?id=com.islammob.app
 
 ## Hosting and checks
 
-Offline estimates pending hosting and address decisions. Recommend Cloudflare Pages ($0 with development previews). GitHub Pages ($0 for public code) needs project-relative paths at the default address. Optional domain about $10–15/year.
+Pending founder choice. Offline estimates include Cloudflare Pages ($0 with previews), GitHub Pages ($0 public repository, adjust project paths), optional domain ($10–15/year). Exclude `dev` from search. Only founder publishes `main`.
 
-Keep `dev` out of search. Only the founder publishes `main`. Run `node --test` for metadata, local links, external scripts and premature store links. Check keyboard navigation, narrow phones, 200% text, canonical URLs and sitemap.
+`node --test` checks homepages, basic metadata, root-relative paths and selected script/store patterns. Manually check `hreflang`, page-relative links, all scripts, remote images and CSS, and `itms-apps`.
