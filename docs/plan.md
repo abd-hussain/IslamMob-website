@@ -13,7 +13,7 @@ Present the phone app. The only tool is prayer times for each city, from the app
 
 **Home** `/` — Introduce IslamMob for daily worship. After Islamic review of released screens, describe prayer times, adhan reminders, Quran, post-prayer azkar, tasbeeh, istikhara and Hijri calendar. Post-prayer azkar, tasbeeh and istikhara are named now, though 2.1.0 still has known mistakes in them. Leave Hajj and Umrah off both home pages. Name Hisn al-Muslim only after all 136 chapters are checked, and mention the guide elsewhere only after the whole guide is checked.
 
-**How to use** `/how/` — Choose language, set location, allow notifications, close completely and reopen regularly to renew reminders (actual duration **not verified**), and check settings after travel. Explain downloading and opening a Mushaf.
+**How to use** `/how/` — Choose language, set location, allow notifications, close completely and reopen regularly to renew reminders (actual duration **not verified**), and check settings after travel. Explain downloading and opening a Mushaf. From `website_facts_2.1.0.md` (mobile `docs/checks/`, read from code, not tried on a phone): azkar after prayer appear as a list, tap each to count; the tasbeeh screen turns counting sound and vibration on or off. Don't describe the azkar finish card.
 
 - Explain how to check the calculation method, and to change it only if the reader's official authority uses another. Include the reviewer's lines on travel, a country picked by hand, added minutes, closing the app completely, Kuwait (`kuwait_words.md`) and sunrise. Where the app picks a Sunni method (Iraq, Lebanon, Bahrain, Kuwait, Azerbaijan), say that «الجعفري» can be chosen, and beside it that العصر stays on a Sunni rule.
 - **العصر, both views.** The majority (Malikis, Shafi‘is, Hanbalis), with Abu Hanifa's students Abu Yusuf and Muhammad ibn al-Hasan al-Shaybani, start العصر when a shadow equals the object's length, beyond its noon shadow: «الشافعي» in the app. Abu Hanifa's known view is twice the length, beyond the noon shadow: «الحنفي». Wherever the two views are given, say they are «عند المذاهب السنّية الأربعة» (“among the four Sunni schools”). Use “Among the four Sunni schools there are two views on when Asr begins.” in setup and the times answer (reviewer, 29 December, 04-32-41). The gap between them varies. **Never say the choice changes العصر by one hour.**
@@ -23,11 +23,11 @@ Present the phone app. The only tool is prayer times for each city, from the app
 
 Keep these names (the store text uses them) and show the differences beside each, wherever it is named. Differences are for version 2.1.0, and are checked again against the released app (button condition 6).
 
-| Method | Internal comparison, **not verified** for publication | Not verified |
-|---|---|---|
-| Umm al-Qura, «جامعة أم القرى بمكة المكرمة» | In Saudi Arabia in Ramadan with Umm al-Qura and with the minute settings unchanged, the app shows العشاء 90 minutes after المغرب. The Umm al-Qura calendar shows 120 minutes after المغرب. | Dated app and official times for one city; other cities and months |
-| Egypt's Survey Authority, «الهيئة المصرية العامة للمساحة» | Cairo: الظهر 2 minutes late | Comparison date, both times and settings; other prayers |
-| Jordan's Ministry of Awqaf, «وزارة الأوقاف الأردنية» | Amman: المغرب 3 minutes early, الشروق 7 minutes late | Comparison date, both times and settings; other dates |
+| Method | Difference found in 2.1.0 | Not verified | May be published |
+|---|---|---|---|
+| Umm al-Qura, «جامعة أم القرى بمكة المكرمة» | In Saudi Arabia in Ramadan with Umm al-Qura and with the minute settings unchanged, the app shows العشاء 90 minutes after المغرب. The Umm al-Qura calendar shows 120 minutes after المغرب. | Dated app and official times for one city; other cities and months | Yes: this difference (approved words are in `words/`), keeping Saudi Arabia, Ramadan, the method, the unchanged minute settings and the calendar together. No claim about other months |
+| Egypt's Survey Authority, «الهيئة المصرية العامة للمساحة» | Cairo: الظهر 2 minutes late | Comparison date, both times and settings; other prayers | The method name and the warnings below. **Not** “2 minutes late” until the dated record exists |
+| Jordan's Ministry of Awqaf, «وزارة الأوقاف الأردنية» | Amman: المغرب 3 minutes early, الشروق 7 minutes late | Comparison date, both times and settings; other dates | The method name and the warnings below. **Not** “3 minutes early” or “7 minutes late” until the dated record exists |
 
 The Cairo and Amman minute figures need a dated record before production (`main`): date, city, app version, settings, app time, official time and source. Without it they are not published there.
 
@@ -74,7 +74,7 @@ And for every method, these three sentences, in this order and word for word:
 
 For «الشروق», «المغرب» and «الظهر», publish a dated example: date, city, app version, settings, app time, official time and source. No number goes up as an example until all of these are recorded.
 
-**Privacy** `/privacy/` — Verify against releases and store disclosures; the app's own privacy screen shows terms. Until the corrected app is released, say plainly that 2.1.0, with permission, uploads names, numbers and emails from invitations to Firestore, including contacts not selected. Say that 2.1.0 sends the calculation method and العصر school to Google on «حفظ». Say that Google's ads may use the phone's location, and that ads and statistics can estimate it even when the place is chosen by hand. At the release, rewrite these for the released app (button conditions 6 and 7). Include purposes, recipients, effective date, location/address lookup (Apple or Google), AdMob, Firebase Analytics, performance monitoring, messaging, storage, crash reports, YouTube, email attachments and hosting logs. Retention and deletion instructions wait for the founder's decision on contacts already uploaded.
+**Privacy** `/privacy/` — Verify against releases and store disclosures; the app's own privacy screen shows terms. Until the corrected app is released, say plainly that 2.1.0, with permission, uploads names, numbers and emails from invitations to Firestore, including contacts not selected. Say that 2.1.0 sends the calculation method and العصر school to Google on «حفظ». Say that Google's ads may use the phone's location, and that ads and statistics can estimate it even when the place is chosen by hand. At the release, rewrite these for the released app (button conditions 6 and 7). Include purposes, recipients, effective date, location/address lookup (Apple or Google), AdMob, Firebase Analytics, performance monitoring, messaging, storage, crash reports (say: “The app includes Google's Firebase Crashlytics, which may send crash reports, and the app has no setting to turn it off.” From `website_facts_2.1.0.md`; on Android sending is not certain. Founder, 29 December: the next update keeps them and the privacy page says so), YouTube, email attachments and hosting logs. Retention and deletion instructions wait for the founder's decision on contacts already uploaded.
 
 For the next version the founder chose personal ads with Apple's permission prompt. Implementation, removal of performance monitoring and stopping the two settings disclosures are **not verified**. Check before changing the policy. Distinguish app services from website hosting. Never imply that old uploads were erased.
 
@@ -94,8 +94,8 @@ The founder's decisions hold the exact choice; the Islamic Reviewer holds the ex
 - **After prayer:** vowel marks («مِنَ», «النَّارِ», «شَاءَ»); البسملة, آية الكرسي and the last three surahs copied from Tanzil with names and ayah numbers; the grading, timing, repeat and Latin-letters notes; the Friday title; remove «ٱللَّهُمَّ تَقَبَّلْ».
 - **Adhan dua and tashahhud:** «وأن محمدًا», «وبمحمدٍ رسولًا», «وابعثه», «عِبَادِ اللهِ».
 - **Tasbeeh:** the tahlil; every reward with its source and grading, including «عشرًا»; all wording checked.
-- **Hisn al-Muslim:** all 136 chapters checked, with grading notes where scholars differ; chapter 27 sources and meanings; the broken «ﷺ» and words of respect; alternative duas without counters in prayer chapters, with «هذه صيغ واردة، ولا يلزم الجمع بينها»; the closing statement about the book; the English on returning a non-Muslim's greeting.
-- **Hajj and Umrah:** every ayah copied from Tanzil; both Umrah views named; the English corrections (the Prophet's words, Saa'i, four Umrahs, sanctity, Haram boundary, Talbiyah, ذو الحليفة, shaving supplication); Umrah timing limits and both pillar classifications; the miqat sentence after a scholar's answer.
+- **Hisn al-Muslim:** all 136 chapters checked, with grading notes where scholars differ; chapter 27 sources and meanings; the broken «ﷺ» and words of respect; alternative duas without counters in prayer chapters, with «هذه صيغ واردة، ولا يلزم الجمع بينها»; the closing statement about the book; the English on returning a non-Muslim's greeting matches the Arabic, with a short note naming both views.
+- **Hajj and Umrah:** every ayah copied from Tanzil; both Umrah views named; the English corrections (the Prophet's words; “the Saa'i for Hajj”, with a short note on the second view; four Umrahs, sanctity, Haram boundary, Talbiyah, ذو الحليفة, shaving supplication); Umrah timing limits and both pillar classifications; the miqat sentence after a scholar's answer; short lines in the nine places that give one view as the only one, also sent to the scholar.
 - **Istikhara:** explanation moved into a labelled note; disliked times; the note on «فما خاب من استخار»; both views on when the dua is said; remove «وهذا هو دعاء الاستخارة»; the two transliteration spellings; «الاستخارة»; softer consultation and outcome wording; the whole dua visible.
 - **Reminders and sharing:** sharing from Hisn al-Muslim sends exactly the dua on screen, with its count and source; the al-Kahf reminder with the «ما بين الجمعتين» wording, its source and gradings; both views on the Friday hour; the Friday dua reminder «إن في الجمعة لساعةً لا يوافقها مسلمٌ يسأل الله فيها خيرًا إلا أعطاه إياه» «رواه مسلم (852)»; the night reminder «أقربُ ما يكون الرَّبُّ من العبدِ في جوفِ اللَّيلِ الآخِر», with «فإن استطعت أن تكون ممن يذكر الله في تلك الساعة فكن» and «رواه الترمذي (3579) وقال: حسن صحيح غريب»; each in both languages, all three reminders shown in full on a real Android phone; no «لا تنسَ فتح التطبيق لقراءة الأذكار والأدعية بعد صلاتك» message, and no «الختمة» or «الأذكار» in notification texts; the complete sourced «مَنْ دَلَّ عَلَى خَيْرٍ»; no promise of reward for sharing the app.
 - **Times, dates and names:** the العصر sentence without “one hour”; Hijri label and calculated-date, sunset and Arafah notes, Malik's view beside «أيام البيض», «عاشوراء» named only with no fasting words; the «منتصف الليل» note «من المغرب إلى الفجر» (not for the two methods under calculation texts) and the Saudi العشاء note; calculation method names; surah names, numbers and Makkah/Madinah pictures.
@@ -123,9 +123,15 @@ Store destinations **not verified** online. Check before linking (from mobile `a
 ## Waiting for the founder
 
 **Open decisions**
-- **Open for contacts already uploaded** — retention and deletion wording waits for the founder. Whether to block uploads from older phones now is open too. Verify actual blocking before describing what still reaches Firestore.
-- **Guide and tasbeeh** — the nine disputed rulings, two Arafah hadiths, eight targets and the reward for the forgiveness dua await answers. Hold those claims and the corresponding release checks. The miqat ruling separately holds downloads.
-- **Required updates** — offline access to Quran and azkar during a forced update is undecided. Omit that promise.
+- **What to do with contacts already uploaded** — open. Waits: retention and deletion wording on Privacy.
+- **Arafah hadiths, tasbeeh targets, forgiveness dua** — two Arafah hadiths, eight targets and that dua's reward are open. Waits: any words about them and their release checks.
+- **Required updates** — offline access to Quran and azkar during a forced update is open. Waits: any such promise; omit it.
+
+**Answered, but to be asked again**
+- **Contact uploads** — asked whether to block uploads from the store app, the founder answered on 29 December: “no i need to keep it even for the new version , ask me why seperatly”. So blocking is not open and not done. This conflicts with button condition 7 and the planned upload fix. Waits: the new version's contacts wording and condition 7.
+
+**Crash reports: answered, not open**
+- Founder, 29 December: keep them and say so on the privacy page. Nothing waits for the founder. Waits for evidence: any statement that Android actually sends reports.
 
 **Pending facts, choices settled**
 - The free Cloudflare Pages web address follows connection by the founder. Only absolute links and search metadata wait.
@@ -148,5 +154,15 @@ Cloudflare Pages in the founder's own account; only the founder signs in and con
 
 ## For Marketing
 
-- **Write now** in Arabic then English. Draft Home without downloads, Contact, the verified parts of Privacy and How to use, the warning paragraphs above, city labels and the unconfirmed list. Keep 2.1.0 separate from the redesign.
-- **Wait** for the open answers above only on affected text. Hold unverified app details, dated figures, Mushaf names, final release claims and store links for evidence. Both languages still need Islamic review before publication.
+Arabic first, then English. Every text needs Islamic review before publication. Keep 2.1.0 apart from the redesign.
+
+| Page or text | Write now | Waits, and for what |
+|---|---|---|
+| Home | Yes, without downloads; name only what “Pages and words” allows | Hisn al-Muslim: all 136 chapters checked. Hajj and Umrah: kept off Home |
+| How to use | Setup steps, Kuwait paragraph, العصر views, 2.1.0 app facts | Reminder duration: a test. Mushaf names: the founder's print and riwayah. Later Kuwait words: corrected app in both stores |
+| Method warnings | Yes: the 2.1.0 table, the three official-times sentences, the Saudi Ramadan difference | Cairo and Amman figures: the dated record |
+| Privacy | 2.1.0: contacts, method and العصر school, ads and location, crash reports, services | Retention and deletion: decision on contacts already uploaded. New version's contacts: the founder's reason. Its other data: a check of the released app |
+| Contact | Yes, all of it | Nothing |
+| City prayer times | Labels, “not yet confirmed” note, country list | Going live: a match with the released app |
+| Download buttons and store links | No | Every condition under “Download buttons” |
+| Screenshot captions | No | The released redesign |

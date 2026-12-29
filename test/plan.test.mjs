@@ -131,7 +131,7 @@ test("each named method has its differences and what is not verified", () => {
   for (const name of ["Umm al-Qura", "Egypt's Survey Authority", "Jordan's Ministry of Awqaf"]) {
     const row = plan.split("\n").find((line) => line.startsWith(`| ${name}`));
     assert.ok(row, name);
-    assert.equal(row.split("|").filter((cell) => cell.trim()).length, 3, name);
+    assert.equal(row.split("|").filter((cell) => cell.trim()).length, 4, name);
   }
 });
 
@@ -245,6 +245,36 @@ test("the privacy page says what 2.1.0 collects and is rewritten at the release"
     "hosting logs",
     "wait for the founder's decision on contacts already uploaded",
   ]);
+});
+
+test("each method row says what may be published", () => {
+  const rows = section("Calculation methods").split("\n").filter((line) => line.startsWith("| "));
+  has(rows[0], ["May be published"]);
+  const may = (name) => rows.find((row) => row.startsWith(`| ${name}`)).split("|").at(-2);
+  has(may("Umm al-Qura"), ["Yes: this difference", "unchanged minute settings"]);
+  has(may("Egypt's Survey Authority"), ["**Not** “2 minutes late” until the dated record exists"]);
+  has(may("Jordan's Ministry of Awqaf"), ["**Not** “3 minutes early” or “7 minutes late” until the dated record exists"]);
+});
+
+test("crash reports: the founder's answer, what waits, and the 2.1.0 fact", () => {
+  has(section("Waiting for the founder"), [
+    "Crash reports: answered, not open",
+    "keep them and say so on the privacy page",
+    "Waits for evidence: any statement that Android actually sends reports",
+  ]);
+  const privacy = section("Pages and words").split("\n").find((line) => line.startsWith("**Privacy**"));
+  has(privacy, ["may send crash reports, and the app has no setting to turn it off", "website_facts_2.1.0.md", "Android sending is not certain"]);
+});
+
+test("the greeting and Saa'i corrections carry their notes", () => {
+  const corrections = section("Religious text corrections").split("\n");
+  has(corrections.find((line) => line.startsWith("- **Hisn al-Muslim")), ["non-Muslim's greeting matches the Arabic, with a short note naming both views"]);
+  has(corrections.find((line) => line.startsWith("- **Hajj and Umrah")), ["“the Saa'i for Hajj”, with a short note on the second view"]);
+});
+
+test("the founder's answer on contact uploads is not shown as open", () => {
+  has(section("Waiting for the founder"), ["no i need to keep it even for the new version", "condition 7"]);
+  assert.doesNotMatch(plan, /block uploads from older phones now is open|nine disputed rulings/i);
 });
 
 test("Marketing can find both languages and distinguish open decisions from facts", () => {
