@@ -35,12 +35,14 @@ const needed = {
   "en/index.html": {
     "question": "What if the times differ",
     "method": "During first setup, if you allow location, version 2.1.0 chooses the calculation method and the Asr view for your country. In Kuwait, version 2.1.0 automatically uses Jordan's calculation method, even with location on. If you follow Kuwait's official times, choose \"Kuwait\" under \"Calculation Method\" in \"Prayer Calculation Settings\", then tap \"Save\". We have not yet confirmed that the app's times match the official calendar, so for prayer and fasting use the calendar of the official religious authority you follow. If you pick your country by hand, it starts with Jordan's method and the \"Shafi\" choice for Asr. This also happens in some countries even with location allowed, such as Italy, Afghanistan and Kosovo.",
-    "faq": "For prayer and fasting, follow the times announced by the official religious authority you follow in your country. Version 2.1.0 can differ from them by minutes in some countries, and by up to a full hour after the clocks change in your country. Open \"Prayer Calculation Settings\" in Settings and check \"Calculation Method\", especially if you picked your country by hand. Change it only if your authority uses another. The four Sunni schools have two views on Asr: choose the one you follow under \"Mathhab\". Then tap \"Save\", close the app completely and open it again. If you add minutes, they don't show on Home or at the top of the Prayer screen.",
+    "faq": "For prayer and fasting, follow the times announced by the official religious authority you follow in your country. Version 2.1.0 can differ from them by minutes in some countries, and by up to a full hour after the clocks change in your country. Open \"Prayer Calculation Settings\" in Settings and check \"Calculation Method\", especially if you picked your country by hand. Change it only if your authority uses another. Among the four Sunni schools there are two views on when Asr begins. Choose the one you follow under \"Mathhab\". Then tap \"Save\", close the app completely and open it again. If you add minutes, they don't show on Home or at the top of the Prayer screen.",
     "isha": "In Ramadan, the Umm al-Qura calendar sets Isha in Saudi Arabia two hours (120 minutes) after Maghrib. With the “Umm Al-Qura University, Makkah” method and the minute settings unchanged, version 2.1.0 of the app shows it 90 minutes after Maghrib, half an hour before the calendar's time.",
     "wait": "For prayer and fasting, rely on the times of the official religious authority you follow. If the app shows Maghrib earlier, wait for the official time before you pray or break your fast.",
     "sunrise": "If the app shows sunrise later, pray Fajr before the official sunrise time.",
     "calendar": "Prayer times for each day of a Hijri month: times use the calculation method in your settings, dates use the Umm al-Qura calendar",
     "old": [
+      "Among the four Sunni schools there are two views on Asr.",
+      "The four Sunni schools have two views on Asr",
       "At first setup the app picks the calculation method and one of the two views on Asr by country, and times may differ from official ones",
       "Isha in Ramadan with the Umm al-Qura method is half an hour early",
       "Version 2.1.0 of the app shows it 90",
@@ -90,7 +92,9 @@ test("the two views on Asr are said to be the Sunni schools'", () => {
   assert.match(firstStep("index.html"), /وللعصر قولان عند المذاهب السنّية الأربعة:/);
   const sentence = "Among the four Sunni schools there are two views on when Asr begins.";
   assert.ok(firstStep("en/index.html").includes(sentence + " For the majority"));
-  assert.equal(read("en/index.html").split(sentence).length - 1, 1);
+  const answer = answerTo("en/index.html", needed["en/index.html"].question);
+  assert.ok(answer.includes(sentence + " Choose the one you follow"));
+  assert.equal(read("en/index.html").split(sentence).length - 1, 2);
 });
 
 test("the app spelling is used throughout the English copy, including metadata", () => {
