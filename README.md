@@ -2,7 +2,7 @@
 
 The site people see when they type our domain: what the IslamMob phone app is, how to use it, and where to download it. Plain HTML and CSS, Arabic first, English under `/en/`. No scripts, trackers or cookies.
 
-**Change words** in `words/ar.mjs` and `words/en.mjs`, then write the pages again. Don't edit the two `index.html` files by hand.
+**Change words** in `words/ar.mjs` and `words/en.mjs`, then write the pages again. Don't edit the `.html` files by hand.
 
 ```bash
 node build.mjs
@@ -20,4 +20,4 @@ node --test
 
 Branches: `dev` for development, `main` for production.
 
-Before Cloudflare Pages is connected: publish only the site files, never `docs/`, `test/`, `words/`, `build.mjs` or `README.md` (step 0 of `docs/plan.md`).
+**Hosting.** `node build.mjs` also copies the site files, and nothing else, into `dist/`. In Cloudflare Pages set the build command to `node build.mjs` and the output folder to `dist`. Once the site has its address, set `origin` in `build.mjs` and build again.

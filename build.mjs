@@ -1,4 +1,4 @@
-// Writes index.html and en/index.html from words/. No packages:  node build.mjs
+// Writes the pages from words/ and copies what gets published into dist/. No packages:  node build.mjs
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -6,8 +6,13 @@ import ar from "./words/ar.mjs";
 import en from "./words/en.mjs";
 
 const email = "abd.alhaj.hussain@gmail.com";
+// The site's address, such as "https://name.pages.dev". Set it once hosting is connected:
+// search engines want full addresses in hreflang and canonical.
+export const origin = "";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const list = (items, f) => items.map(f).join("\n");
+// Arabic inside an English page is marked, so screen readers pronounce it.
+const arabic = /«?[\u0600-\u06FF]+(?: [\u0600-\u06FF]+)*»?/g;
 const bar = (width) => `<span class="bar w${width}"></span>`;
 
 // Round example numbers, so nobody takes them for today's times.
@@ -41,6 +46,7 @@ ${list([[3, 3], [1, 1], [12, 33], [0, 33]], ([done, all]) => `  <li><span aria-h
 
 export function render(w) {
   const s = w.screen;
+  const text = (value) => (w.lang === "ar" ? esc(value) : esc(value).replace(arabic, '<span lang="ar">$&</span>'));
   const otherLink = `href="${w.other.path}" hreflang="${w.other.lang}" lang="${w.other.lang}"`;
   return `<!DOCTYPE html>
 <!-- Made by build.mjs from words/${w.lang}.mjs. Don't edit by hand. -->
@@ -51,9 +57,9 @@ export function render(w) {
 <title>${esc(w.title)}</title>
 <meta name="description" content="${esc(w.description)}">
 <meta name="theme-color" content="#0B5C60">
-<link rel="alternate" hreflang="ar" href="/">
-<link rel="alternate" hreflang="en" href="/en/">
-<link rel="alternate" hreflang="x-default" href="/">
+${origin ? `<link rel="canonical" href="${origin}${w.path}">\n` : ""}<link rel="alternate" hreflang="ar" href="${origin}/">
+<link rel="alternate" hreflang="en" href="${origin}/en/">
+<link rel="alternate" hreflang="x-default" href="${origin}/">
 <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
@@ -83,7 +89,7 @@ export function render(w) {
     <p class="note">${esc(w.timesSoon)}</p>
   </div>
   <div class="showcase">
-    <div class="phone">
+    <div class="phone" data-nosnippet>
       <div class="screens" tabindex="0" role="group" aria-label="${esc(w.screensLabel)}">
 ${list(w.features, (f, i) => `<div class="screen screen-${f.id}" id="screen-${i + 1}">
 ${screens[f.id](s)}
@@ -103,7 +109,7 @@ ${list(w.features, (f) => `<section class="feature" aria-labelledby="${f.id}">
     <h2 id="${f.id}">${esc(f.title)}</h2>
     <p>${esc(f.text)}</p>
   </div>
-  <div class="phone">
+  <div class="phone" data-nosnippet role="img" aria-label="${esc(`${w.drawingLabel}: ${f.title}`)}">
     <div class="screen screen-${f.id}">
 ${screens[f.id](s)}
     </div>
@@ -114,7 +120,7 @@ ${screens[f.id](s)}
 <div class="wrap">
   <h2>${esc(w.alsoTitle)}</h2>
   <ul class="tiles">
-${list(w.also, (a) => `    <li>${esc(a)}</li>`)}
+${list(w.also, (a) => `    <li>${text(a)}</li>`)}
   </ul>
 </div>
 </section>
@@ -122,14 +128,14 @@ ${list(w.also, (a) => `    <li>${esc(a)}</li>`)}
 <div class="wrap">
   <h2 id="how">${esc(w.howTitle)}</h2>
   <ol class="tiles steps">
-${list(w.steps, (step) => `    <li><h3>${esc(step.title)}</h3><p>${esc(step.text)}</p></li>`)}
+${list(w.steps, (step) => `    <li><h3>${esc(step.title)}</h3><p>${text(step.text)}</p></li>`)}
   </ol>
 </div>
 </section>
 <section class="plain" aria-labelledby="questions">
 <div class="wrap narrow">
   <h2 id="questions">${esc(w.questionsTitle)}</h2>
-${list(w.questions, ({ q, a }) => `  <details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`)}
+${list(w.questions, ({ q, a }) => `  <details><summary>${esc(q)}</summary>${[a].flat().map((p) => `<p>${text(p)}</p>`).join("")}</details>`)}
 </div>
 </section>
 <section class="plain" aria-labelledby="privacy">
@@ -154,8 +160,45 @@ ${list(w.privacy, (p) => `    <li>${esc(p)}</li>`)}
 `;
 }
 
+export function renderNotFound(w) {
+  const n = w.notFound;
+  return `<!DOCTYPE html>
+<!-- Made by build.mjs from words/${w.lang}.mjs. Don't edit by hand. -->
+<html lang="${w.lang}" dir="${w.dir}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>${esc(n.title)}</title>
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<main class="wrap narrow missing">
+  <h1>${esc(n.heading)}</h1>
+  <p>${esc(n.text)}</p>
+  <p><a href="${w.path}">${esc(n.home)}</a></p>
+  <p><a href="${w.other.path}" hreflang="${w.other.lang}" lang="${w.other.lang}">${w.other.name}</a></p>
+</main>
+</body>
+</html>
+`;
+}
+
 export const pages = { "index.html": ar, "en/index.html": en };
+// Cloudflare Pages serves the nearest 404.html; without one it answers every address with the home page.
+export const notFoundPages = { "404.html": ar, "en/404.html": en };
+
+// Only these are published: never docs/, test/, words/ or this file.
+export function publish(to) {
+  fs.rmSync(to, { recursive: true, force: true });
+  for (const name of ["index.html", "404.html", "en", "css", "img"]) {
+    fs.cpSync(path.join(import.meta.dirname, name), path.join(to, name), { recursive: true });
+  }
+}
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  for (const [file, words] of Object.entries(pages)) fs.writeFileSync(path.join(import.meta.dirname, file), render(words));
+  const write = (file, html) => fs.writeFileSync(path.join(import.meta.dirname, file), html);
+  for (const [file, words] of Object.entries(pages)) write(file, render(words));
+  for (const [file, words] of Object.entries(notFoundPages)) write(file, renderNotFound(words));
+  publish(path.join(import.meta.dirname, "dist"));
 }

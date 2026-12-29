@@ -39,7 +39,7 @@
     <p class="note">Also coming to this website: prayer times for your city.</p>
   </div>
   <div class="showcase">
-    <div class="phone">
+    <div class="phone" data-nosnippet>
       <div class="screens" tabindex="0" role="group" aria-label="Four drawings of app screens. Swipe, or use the arrow keys.">
 <div class="screen screen-times" id="screen-1">
 <div class="screen-head">
@@ -97,7 +97,7 @@
     <h2 id="times">Prayer times and reminders</h2>
     <p>See the next prayer, the time left and the day's times. Choose which prayers your phone reminds you of, with an extra reminder 15 minutes before if you like.</p>
   </div>
-  <div class="phone">
+  <div class="phone" data-nosnippet role="img" aria-label="Drawing of the screen: Prayer times and reminders">
     <div class="screen screen-times">
 <div class="screen-head">
   <p class="screen-title">Prayer times</p>
@@ -124,7 +124,7 @@
     <h2 id="quran">The Quran</h2>
     <p>Download the Mushaf once, then read it without internet. Move by surah or juz, and leave a bookmark where you like.</p>
   </div>
-  <div class="phone">
+  <div class="phone" data-nosnippet role="img" aria-label="Drawing of the screen: The Quran">
     <div class="screen screen-quran">
 <p class="screen-title">Quran</p>
 <div class="leaf" aria-hidden="true"><span class="bar w9"></span><span class="bar w8"></span><span class="bar w9"></span><span class="bar w7"></span><span class="bar w9"></span><span class="bar w8"></span><span class="bar w9"></span><span class="bar w6"></span></div>
@@ -140,7 +140,7 @@
     <h2 id="azkar">Azkar after prayer</h2>
     <p>The azkar said after prayer in one list, each with its own counter.</p>
   </div>
-  <div class="phone">
+  <div class="phone" data-nosnippet role="img" aria-label="Drawing of the screen: Azkar after prayer">
     <div class="screen screen-azkar">
 <p class="screen-title">Azkar after prayer</p>
 <ul class="cards">
@@ -160,7 +160,7 @@
     <h2 id="tasbeeh">Tasbeeh</h2>
     <p>A counter on your screen, with vibration and sound you can turn on or off.</p>
   </div>
-  <div class="phone">
+  <div class="phone" data-nosnippet role="img" aria-label="Drawing of the screen: Tasbeeh">
     <div class="screen screen-tasbeeh">
 <p class="screen-title">Tasbeeh</p>
 <div class="ring"><p class="digits" dir="ltr">12</p><p>of 33</p></div>
@@ -174,8 +174,7 @@
   <h2>Also in the app</h2>
   <ul class="tiles">
     <li>Istikhara prayer: text and audio.</li>
-    <li>Prayer times for a Hijri month (Umm al-Qura calendar, «تقويم أم القرى»).</li>
-    <li>A Hajj and Umrah guide.</li>
+    <li>Prayer times for each day of a Hijri month. Hijri dates follow the Umm al-Qura calendar (<span lang="ar">«تقويم أم القرى»</span>).</li>
   </ul>
 </div>
 </section>
@@ -183,9 +182,9 @@
 <div class="wrap">
   <h2 id="how">How to use it</h2>
   <ol class="tiles steps">
-    <li><h3>Choose your language and location</h3><p>Times are calculated for where you are, and the app picks the calculation method by country.</p></li>
-    <li><h3>Allow notifications</h3><p>So prayer reminders can reach you. Then pick the ones you want.</p></li>
+    <li><h3>Choose your language and location</h3><p>If you allow location, times are calculated for where you are. The app picks the calculation method by country at first setup, and times may differ from official ones. There are two views on Asr, and you choose.</p></li>
     <li><h3>Download the Mushaf</h3><p>You can skip this step and download it later.</p></li>
+    <li><h3>Allow notifications</h3><p>So prayer reminders can reach you. Then pick the ones you want.</p></li>
   </ol>
 </div>
 </section>
@@ -193,9 +192,9 @@
 <div class="wrap narrow">
   <h2 id="questions">Common questions</h2>
   <details><summary>Is the app free?</summary><p>Yes, with ads.</p></details>
-  <details><summary>Does it work without internet?</summary><p>Prayer times are calculated on your phone, and the Mushaf can be read offline after you download it. Downloading the Mushaf and the live broadcast in the Hajj guide need internet.</p></details>
+  <details><summary>Does it work without internet?</summary><p>Prayer times are calculated on your phone, and the Mushaf can be read offline after you download it. Downloading the Mushaf needs internet.</p></details>
   <details><summary>Why might reminders stop?</summary><p>The app prepares reminders only a few days ahead, about five days with all of them on. Close the app completely and open it again every few days to keep them coming.</p></details>
-  <details><summary>What if the times differ from my country's?</summary><p>Follow the official religious authority you follow in your country. The app chooses a calculation method by country; change it only if your authority uses another.</p></details>
+  <details><summary>What if the times differ from my country's?</summary><p>Follow the official religious authority you follow in your country. The app chooses a calculation method by country at first setup, but its times may differ from your authority's.</p><p>Version 2.1.0 has known differences in some times, some of a few minutes and some of half an hour. A country picked by hand may also get Jordan's method. Compare the times with your authority's.</p><p>There are two views on Asr. For the majority, including Abu Yusuf and Muhammad, it starts when an object's shadow equals its length, beyond its noon shadow: the “Shafi” choice in the app. In Abu Hanifa's well-known view it starts when the shadow is twice the length, beyond the noon shadow, so later: the “Hanafi” choice.</p></details>
   <details><summary>Is there a version for the browser?</summary><p>No. IslamMob is a phone app.</p></details>
 </div>
 </section>
@@ -206,6 +205,7 @@
     <li>Location: the app uses it to calculate prayer times, and it may be sent to Apple or Google to find the name of the place.</li>
     <li>The app shows ads from Google AdMob, and uses Google's Firebase services for usage statistics, crash reports, messages and the Mushaf download.</li>
     <li>Contacts: in version 2.1.0, if you open the invite friends screen and allow access to contacts, the app uploads their names, numbers and email addresses to Firebase servers, including people you did not select.</li>
+    <li>Some content inside the app is shown from YouTube, a Google service, which may collect data when you open it.</li>
     <li>This website: no cookies and no trackers. The hosting company may log visits to the site.</li>
   </ul>
   <p class="note">This is a summary. The full privacy policy page is being prepared.</p>

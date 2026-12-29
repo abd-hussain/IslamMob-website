@@ -1,14 +1,16 @@
 // Checks every page without any package:  node --test
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { pages as built, render } from "../build.mjs";
+import { notFoundPages, origin, pages as built, publish, render, renderNotFound } from "../build.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
-const files = fs.readdirSync(root, { recursive: true }).map(String).filter((f) => !/^(\.git|docs|test)(\/|$)|node_modules/.test(f));
-const pages = files.filter((f) => f.endsWith(".html"));
+const files = fs.readdirSync(root, { recursive: true }).map(String).filter((f) => !/^(\.git|dist|docs|test)(\/|$)|node_modules/.test(f));
+const all = files.filter((f) => f.endsWith(".html"));
+const pages = all.filter((f) => !f.endsWith("404.html"));
 const exists = (to) => fs.existsSync(path.join(root, to.endsWith("/") ? `${to}index.html` : to));
 
 test("there is an Arabic and an English start page", () => assert.ok(pages.includes("index.html") && pages.includes(path.join("en", "index.html"))));
@@ -16,6 +18,29 @@ test("there is an Arabic and an English start page", () => assert.ok(pages.inclu
 for (const [file, words] of Object.entries(built)) {
   test(`${file}: is up to date with its words (run node build.mjs)`, () => assert.equal(read(file), render(words)));
 }
+
+for (const [file, words] of Object.entries(notFoundPages)) {
+  test(`${file}: up to date, not indexed, leads home`, () => {
+    const html = read(file);
+    assert.equal(html, renderNotFound(words));
+    assert.match(html, /<meta name="robots" content="noindex">/);
+    assert.match(html, new RegExp(`<html lang="${words.lang}" dir="${words.dir}">`));
+    assert.ok(html.includes(`href="${words.path}"`));
+    assert.doesNotMatch(html, /<(script|iframe|form)\b/i);
+  });
+}
+
+test("the published folder holds the site and nothing else", () => {
+  const to = fs.mkdtempSync(path.join(os.tmpdir(), "islammob-site-"));
+  try {
+    publish(to);
+    const published = fs.readdirSync(to, { recursive: true }).map(String).filter((f) => fs.statSync(path.join(to, f)).isFile());
+    const expected = ["404.html", "css/site.css", "en/404.html", "en/index.html", "img/star.svg", "index.html"];
+    assert.deepEqual(published.map((f) => f.split(path.sep).join("/")).sort(), expected);
+  } finally {
+    fs.rmSync(to, { recursive: true, force: true });
+  }
+});
 
 test("both languages have the same parts, with nothing left empty", () => {
   const shape = (value) => {
@@ -40,10 +65,12 @@ for (const page of pages) {
   });
   test(`${page}: hreflang names both languages and the default`, () => {
     const links = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => `${m[1]} ${m[2]}`);
-    assert.deepEqual(links, ["ar /", "en /en/", "x-default /"]);
+    assert.deepEqual(links, [`ar ${origin}/`, `en ${origin}/en/`, `x-default ${origin}/`]);
   });
   test(`${page}: every link, picture and jump exists`, () => {
-    for (const [, to] of html.matchAll(/(?:href|src)="([^"]*)"/g)) {
+    // The page's own full addresses (canonical, hreflang) count as local ones.
+    const local = origin ? html.replaceAll(`href="${origin}/`, 'href="/') : html;
+    for (const [, to] of local.matchAll(/(?:href|src)="([^"]*)"/g)) {
       if (to.startsWith("mailto:")) assert.equal(to, "mailto:abd.alhaj.hussain@gmail.com");
       else if (to.startsWith("#")) assert.ok(ids.includes(to.slice(1)), `${to} is missing`);
       else assert.ok(to.startsWith("/") && !to.startsWith("//") && exists(to), `${to} is missing or outside the site`);
@@ -65,6 +92,48 @@ for (const page of pages) {
     assert.doesNotMatch(html, /القبلة|qibla|widget|Apple Watch|Live Activit|no ads|ad-free|بلا إعلانات|accurate|مواقيت دقيقة|never (fails|stops)|حصن المسلم|Hisn/i);
   });
 }
+
+// The order of the app's first start: language and location, Mushaf, notifications.
+test("the three steps are in the app's order", () => {
+  for (const [file, order] of [["index.html", ["موقعك", "المصحف", "بالإشعارات"]], ["en/index.html", ["location", "Mushaf", "notifications"]]]) {
+    const titles = [...read(file).matchAll(/<li><h3>([^<]+)<\/h3>/g)].map((m) => m[1]);
+    assert.equal(titles.length, 3);
+    order.forEach((word, i) => assert.ok(titles[i].includes(word), `${file}: step ${i + 1} should be about ${word}`));
+  }
+});
+
+// Not named until the Islamic Reviewer has checked the whole guide.
+test("no Hajj guide or broadcast", () => {
+  for (const file of all) assert.doesNotMatch(read(file), /الحج|العمرة|البث|Hajj|Umrah|broadcast/i, file);
+});
+
+test("the privacy summary names everything it must", () => {
+  const needed = {
+    "index.html": [/الموقع الجغرافي/, /Apple/, /AdMob/, /Firebase/, /YouTube/, /2\.1\.0/, /جهات الاتصال/, /من لم تختره/, /كوكيز/],
+    "en/index.html": [/Location/, /Apple/, /AdMob/, /Firebase/, /YouTube/, /2\.1\.0/, /Contacts/, /did not select/, /cookies/],
+  };
+  for (const [file, patterns] of Object.entries(needed)) {
+    const summary = read(file).match(/id="privacy">[\s\S]*?<\/ul>/)[0];
+    for (const pattern of patterns) assert.match(summary, pattern, file);
+  }
+});
+
+test("Arabic on the English pages is marked as Arabic", () => {
+  for (const file of ["en/index.html", "en/404.html"]) {
+    const body = read(file).split("<body>")[1];
+    const rest = body.replace(/<(span|a)\b[^>]*\slang="ar"[^>]*>[^<]*<\/\1>/g, "");
+    assert.doesNotMatch(rest, /[\u0600-\u06FF]/, file);
+  }
+});
+
+test("drawn phones stay out of search snippets, and the lower ones are named pictures", () => {
+  for (const file of ["index.html", "en/index.html"]) {
+    const phones = read(file).match(/<div class="phone"[^>]*>/g);
+    assert.equal(phones.length, 5);
+    for (const phone of phones) assert.match(phone, /data-nosnippet/);
+    for (const phone of phones.slice(1)) assert.match(phone, /role="img" aria-label="[^"]+"/);
+  }
+});
 
 test("stylesheets and drawings load nothing from outside", () => {
   for (const file of files.filter((f) => /\.(css|svg)$/.test(f))) {
