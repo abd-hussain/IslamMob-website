@@ -9,6 +9,12 @@ const email = "abd.alhaj.hussain@gmail.com";
 // The site's address, such as "https://name.pages.dev". Set it once hosting is connected:
 // search engines want full addresses in hreflang and canonical.
 export const origin = "";
+// The Islamic Reviewer has not yet approved the wording on method, Asr and the Hijri month.
+// Set to true only when those exact words are in words/. Until then production does not build.
+export const wordingApproved = false;
+export function checkRelease(branch, approved = wordingApproved) {
+  if (branch === "main" && !approved) throw new Error("Not for production: the religious wording is not approved yet.");
+}
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const list = (items, f) => items.map(f).join("\n");
 // Arabic inside an English page is marked, so screen readers pronounce it.
@@ -197,6 +203,8 @@ export function publish(to) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  // Cloudflare Pages names the branch it is building.
+  checkRelease(process.env.CF_PAGES_BRANCH);
   const write = (file, html) => fs.writeFileSync(path.join(import.meta.dirname, file), html);
   for (const [file, words] of Object.entries(pages)) write(file, render(words));
   for (const [file, words] of Object.entries(notFoundPages)) write(file, renderNotFound(words));
