@@ -93,7 +93,7 @@ The founder's decisions hold the exact choice; the Islamic Reviewer holds the ex
 - **Morning and evening azkar:** evening wording in the evening chapter; every vowel mark in the reviewer's table, and «وَمَلَائِكَتَكَ»; short grading notes; the English source of «سُبْحَانَ اللهِ وَبِحَمْدِهِ» (Muslim 2692); the replacement text for «حَسْبِيَ اللهُ».
 - **After prayer:** vowel marks («مِنَ», «النَّارِ», «شَاءَ»); البسملة, آية الكرسي and the last three surahs copied from Tanzil with names and ayah numbers; the grading, timing, repeat and Latin-letters notes; the Friday title; remove «ٱللَّهُمَّ تَقَبَّلْ».
 - **Adhan dua and tashahhud:** «وأن محمدًا», «وبمحمدٍ رسولًا», «وابعثه», «عِبَادِ اللهِ».
-- **Tasbeeh:** the tahlil; every reward with its source and grading, including «عشرًا»; all wording checked.
+- **Tasbeeh:** the tahlil; every reward with its source and grading, including «عشرًا»; the eight entries without a hadith for 100 show no target and only count up; all wording checked.
 - **Hisn al-Muslim:** all 136 chapters checked, with grading notes where scholars differ; chapter 27 sources and meanings; the broken «ﷺ» and words of respect; alternative duas without counters in prayer chapters, with «هذه صيغ واردة، ولا يلزم الجمع بينها»; the closing statement about the book; the English on returning a non-Muslim's greeting matches the Arabic, with a short note naming both views.
 - **Hajj and Umrah:** every ayah copied from Tanzil; both Umrah views named; the English corrections (the Prophet's words; “the Saa'i for Hajj”, with a short note on the second view; four Umrahs, sanctity, Haram boundary, Talbiyah, ذو الحليفة, shaving supplication); Umrah timing limits and both pillar classifications; the miqat sentence after a scholar's answer; short lines in the nine places that give one view as the only one, also sent to the scholar.
 - **Istikhara:** explanation moved into a labelled note; disliked times; the note on «فما خاب من استخار»; both views on when the dua is said; remove «وهذا هو دعاء الاستخارة»; the two transliteration spellings; «الاستخارة»; softer consultation and outcome wording; the whole dua visible.
@@ -124,11 +124,9 @@ Store destinations **not verified** online. Check before linking (from mobile `a
 
 **Open decisions**
 - **What to do with contacts already uploaded** — open. Waits: retention and deletion wording on Privacy.
-- **Arafah hadiths, tasbeeh targets, forgiveness dua** — two Arafah hadiths, eight targets and that dua's reward are open. Waits: any words about them and their release checks.
+- **Arafah hadiths, forgiveness dua** — two Arafah hadiths and that dua's reward are open. Waits: any words about them and their release checks.
 - **Required updates** — offline access to Quran and azkar during a forced update is open. Waits: any such promise; omit it.
-
-**Answered, but to be asked again**
-- **Contact uploads** — asked whether to block uploads from the store app, the founder answered on 29 December: “no i need to keep it even for the new version , ask me why seperatly”. So blocking is not open and not done. This conflicts with button condition 7 and the planned upload fix. Waits: the new version's contacts wording and condition 7.
+- **Contact uploads in the new version** — open. What should the new version do about uploading contacts? The question whether to block uploads from the store app now was answered “no”, in these words on 29 December: “no i need to keep it even for the new version , ask me why seperatly”. This conflicts with the planned upload fix. Waits: the new version's contact wording and button condition 7.
 
 **Crash reports: answered, not open**
 - Founder, 29 December: keep them and say so on the privacy page. Nothing waits for the founder. Waits for evidence: any statement that Android actually sends reports.
@@ -158,10 +156,10 @@ Arabic first, then English. Every text needs Islamic review before publication. 
 
 | Page or text | Write now | Waits, and for what |
 |---|---|---|
-| Home | Yes, without downloads; name only what “Pages and words” allows | Hisn al-Muslim: all 136 chapters checked. Hajj and Umrah: kept off Home |
+| Home | Draft now, without downloads: introduction for daily worship, free with ads, prayer times, adhan reminders, Quran, post-prayer azkar, tasbeeh, istikhara and Hijri calendar. Publish after Islamic review of the text and released screens | Hisn al-Muslim: all 136 chapters checked. Hajj and Umrah: kept off Home |
 | How to use | Setup steps, Kuwait paragraph, العصر views, 2.1.0 app facts | Reminder duration: a test. Mushaf names: the founder's print and riwayah. Later Kuwait words: corrected app in both stores |
 | Method warnings | Yes: the 2.1.0 table, the three official-times sentences, the Saudi Ramadan difference | Cairo and Amman figures: the dated record |
-| Privacy | 2.1.0: contacts, method and العصر school, ads and location, crash reports, services | Retention and deletion: decision on contacts already uploaded. New version's contacts: the founder's reason. Its other data: a check of the released app |
+| Privacy | 2.1.0: contacts, method and العصر school, ads and location, crash reports, services | Retention and deletion: decision on contacts already uploaded. New version's contacts: the founder's answer. Its other data: a check of the released app |
 | Contact | Yes, all of it | Nothing |
 | City prayer times | Labels, “not yet confirmed” note, country list | Going live: a match with the released app |
 | Download buttons and store links | No | Every condition under “Download buttons” |
