@@ -34,9 +34,16 @@ const corrections = {
   "Morning and evening azkar": ["evening wording", "vowel mark", "Muslim 2692", "«حَسْبِيَ اللهُ»"],
   "After prayer": ["«النَّارِ»", "Tanzil", "remove «ٱللَّهُمَّ تَقَبَّلْ»"],
   "Adhan dua and tashahhud": ["«وأن محمدًا»", "«وبمحمدٍ رسولًا»", "«وابعثه»", "«عِبَادِ اللهِ»"],
-  "Tasbeeh": ["tahlil", "«عشرًا»", "all wording checked"],
+  "Tasbeeh": [
+    "tahlil", "«عشرًا»", "all wording checked",
+    "«اللَّهُمَّ اغْفِرْ لِي، اللَّهُمَّ ارْحَمْنِي، اللَّهُمَّ ارْزُقْنِي»", "use the dua from Sahih Muslim with its own reward",
+  ],
   "Hisn al-Muslim": ["all 136 chapters", "grading notes", "without counters"],
-  "Hajj and Umrah": ["Tanzil", "both Umrah views", "miqat sentence"],
+  "Hajj and Umrah": [
+    "Tanzil", "both Umrah views", "miqat sentence",
+    "«معاشر الناس، أتاني جبرائيل آنفاً… وضمن عنهم التبعات» is removed",
+    "«خير الدعاء دعاء يوم عرفة» stays, with its gradings",
+  ],
   "Istikhara": ["disliked times", "«فما خاب من استخار»", "«وهذا هو دعاء الاستخارة»"],
   "Reminders and sharing": [
     "sharing from Hisn al-Muslim sends exactly the dua on screen, with its count and source",
@@ -44,10 +51,10 @@ const corrections = {
     "«إن في الجمعة لساعةً لا يوافقها مسلمٌ يسأل الله فيها خيرًا إلا أعطاه إياه» «رواه مسلم (852)»",
     "«أقربُ ما يكون الرَّبُّ من العبدِ في جوفِ اللَّيلِ الآخِر»",
     "«فإن استطعت أن تكون ممن يذكر الله في تلك الساعة فكن»", "«رواه الترمذي (3579) وقال: حسن صحيح غريب»",
-    "each in both languages", "«لا تنسَ فتح التطبيق لقراءة الأذكار والأدعية بعد صلاتك»",
+    "each in both languages", "all three reminders shown in full on a real Android phone", "«لا تنسَ فتح التطبيق لقراءة الأذكار والأدعية بعد صلاتك»",
     "no «الختمة» or «الأذكار» in notification texts", "«مَنْ دَلَّ عَلَى خَيْرٍ»",
   ],
-  "Times, dates and names": ["“one hour”", "Hijri label", "«من المغرب إلى الفجر» (not for the two methods", "surah names"],
+  "Times, dates and names": ["“one hour”", "Hijri label", "Malik's view beside «أيام البيض»", "«عاشوراء» named only with no fasting words", "«من المغرب إلى الفجر» (not for the two methods", "surah names"],
   "Terms and Quran copies": ["no ownership claim", "Mushaf copy checked"],
   "Calculation and qibla texts": [
     "no «لا أحد»", "«منتصف الليل» shown as the rule in use, with the note that scholars differ",
@@ -81,7 +88,7 @@ test("each condition for the buttons is there", () => {
     ["countries not yet confirmed", "one line for non-Arab countries", "matches its official timetable"],
     ["founder confirms", "both stores"],
     ["in both languages, that describes only 2.1.0 is replaced", "released app", "Kuwait paragraph"],
-    ["released app no longer uploads contacts", "privacy words describe that release", "not yet updated still can"],
+    ["**Open**", "released app no longer uploads contacts","privacy words describe that release", "not yet updated still can"],
   ];
   assert.equal(conditions.length, expected.length);
   expected.forEach((phrases, i) => has(conditions[i], phrases));
@@ -122,14 +129,16 @@ test("city prayer times go live only when they match the released app", () => {
 
 test("both views on العصر, and never a change of one hour", () => {
   has(plan, ["Abu Yusuf and Muhammad ibn al-Hasan", "twice the length", "Never say the choice changes العصر by one hour"]);
-  assert.doesNotMatch(plan, /بساعة واحدة/);
+  const fixedGap = /بساعة واحدة|(?:Asr|العصر)[^.\n]{0,60}(?:by (?:one|an|1) hour|exactly (?:one|an|1) hour)/i;
+  assert.match("Changing Asr moves it by one hour.", fixedGap);
+  assert.doesNotMatch(plan.replace("Never say the choice changes العصر by one hour.", ""), fixedGap);
 });
 
 test("each named method has its differences and what is not verified", () => {
   for (const name of ["Umm al-Qura", "Egypt's Survey Authority", "Jordan's Ministry of Awqaf"]) {
     const row = plan.split("\n").find((line) => line.startsWith(`| ${name}`));
     assert.ok(row, name);
-    assert.equal(row.split("|").filter((cell) => cell.trim()).length, 3, name);
+    assert.equal(row.split("|").filter((cell) => cell.trim()).length, 4, name);
   }
 });
 
@@ -138,7 +147,7 @@ test("the Hijri label and the sacred text rule are there", () => {
 });
 
 test("what waits for the founder is marked", () => {
-  has(section("Waiting for the founder"), ["web address", "print and riwayah", "contacts already uploaded"]);
+  has(section("Waiting for the founder"), ["Required updates: answered, not open", "stay open unless the fault is in them", "web address","print and riwayah", "contacts already uploaded"]);
 });
 
 test("the minute figures of Cairo and Amman wait for a dated record", () => {
@@ -159,8 +168,8 @@ test("every difference bullet is there", () => {
   const expected = [
     ["a full hour wrong after a clock change", "not verified"],
     [
-      "one clock for all days, so days across a clock change are an hour wrong (read in code, not run)",
-      "approved Google Play month-times sentence, in both languages", "don't write a new one",
+      "one clock for all days across a clock change (not verified on a phone)",
+      "approved Google Play month-times sentence, in both languages", "Don't write a new one",
     ],
     ["Summer times in northern countries can be wrong"],
     [
@@ -168,7 +177,7 @@ test("every difference bullet is there", () => {
       "«وإن لم يكن بلدك في القائمة فلا تعتمد على المواقيت»",
       "“If your country is not on the list, do not rely on the times”",
     ],
-    ["picked by hand uses the phone's clock, so faraway countries show wrong times"],
+    ["picked by hand uses the phone's clock, so faraway countries may show wrong times"],
     ["Italy, Afghanistan and Kosovo", "So does Kuwait"],
     ["After travel, the old method and time zone can stay"],
     [
@@ -183,7 +192,7 @@ test("every difference bullet is there", () => {
 test("each named method keeps its recorded difference", () => {
   const rows = section("Calculation methods").split("\n").filter((line) => line.startsWith("| "));
   const expected = [
-    ["Umm al-Qura", "العشاء 90 minutes after المغرب, the calendar 120"],
+    ["Umm al-Qura", "with the minute settings unchanged", "the app shows العشاء 90 minutes after المغرب. The Umm al-Qura calendar shows 120"],
     ["Egypt's Survey Authority", "Cairo: الظهر 2 minutes late", "Comparison date"],
     ["Jordan's Ministry of Awqaf", "المغرب 3 minutes early, الشروق 7 minutes late", "Comparison date"],
   ];
@@ -243,4 +252,48 @@ test("the privacy page says what 2.1.0 collects and is rewritten at the release"
     "hosting logs",
     "wait for the founder's decision on contacts already uploaded",
   ]);
+});
+
+test("each method row says what may be published", () => {
+  const rows = section("Calculation methods").split("\n").filter((line) => line.startsWith("| "));
+  has(rows[0], ["May be published"]);
+  const may = (name) => rows.find((row) => row.startsWith(`| ${name}`)).split("|").at(-2);
+  has(may("Umm al-Qura"), ["Yes: this difference", "unchanged minute settings"]);
+  has(may("Egypt's Survey Authority"), ["**Not** “2 minutes late” until the dated record exists"]);
+  has(may("Jordan's Ministry of Awqaf"), ["**Not** “3 minutes early” or “7 minutes late” until the dated record exists"]);
+});
+
+test("crash reports: the founder's answer, what waits, and the 2.1.0 fact", () => {
+  has(section("Waiting for the founder"), [
+    "Crash reports: answered, not open",
+    "keep them and say so on the privacy page",
+    "Waits for evidence: any statement that Android actually sends reports",
+  ]);
+  const privacy = section("Pages and words").split("\n").find((line) => line.startsWith("**Privacy**"));
+  has(privacy, ["may send crash reports, and the app has no setting to turn it off", "website_facts_2.1.0.md", "Android sending is not certain"]);
+});
+
+test("the greeting and Saa'i corrections carry their notes", () => {
+  const corrections = section("Religious text corrections").split("\n");
+  has(corrections.find((line) => line.startsWith("- **Hisn al-Muslim")), ["non-Muslim's greeting matches the Arabic, with a short note naming both views"]);
+  has(corrections.find((line) => line.startsWith("- **Hajj and Umrah")), ["“the Saa'i for Hajj”, with a short note on the second view"]);
+});
+
+test("the founder's answer on contact uploads is not shown as open", () => {
+  has(section("Waiting for the founder"), ["no i need to keep it even for the new version", "condition 7"]);
+  assert.doesNotMatch(plan, /block uploads from older phones now is open|nine disputed rulings/i);
+});
+
+test("Marketing can find both languages and distinguish open decisions from facts", () => {
+  const methods = section("Calculation methods");
+  has(methods, [
+    "وقد يظهر الخطأ مسبقًا في جدول الشهر للأيام التالية لتغيير الساعة.",
+    "The monthly timetable can already show the wrong hour for dates after the next clock change.",
+    "قارن أولًا المغرب والعشاء", "First check local official Maghrib and Isha times.",
+    "may not include them", "Fully close and reopen the app twice", "Before Save",
+  ]);
+  assert.doesNotMatch(methods, /not quoted here yet|matches Kuwait's official calendar/i);
+  has(section("Waiting for the founder"), ["block uploads", "retention and deletion", "Pending facts"]);
+  has(section("For Marketing"), ["Write now", "Wait", "Islamic review"]);
+  assert.doesNotMatch(plan, /(?:publish|enable|show) (?:the )?download buttons (?:now|before|immediately)/i);
 });
