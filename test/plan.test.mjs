@@ -121,3 +121,101 @@ test("the Hijri label and the sacred text rule are there", () => {
 test("what waits for the founder is marked", () => {
   has(section("Waiting for the founder"), ["web address", "print and riwayah", "contacts already uploaded"]);
 });
+
+test("the minute figures of Cairo and Amman wait for a dated record", () => {
+  has(section("Calculation methods"), [
+    "The Cairo and Amman minute figures need a dated record before production (`main`)",
+    "date, city, app version, settings, app time, official time and source",
+    "Without it they are not published there",
+  ]);
+});
+
+// Every bullet under "also say", in order, so none can be dropped, emptied or added unseen.
+test("every difference bullet is there", () => {
+  const bullets = section("Calculation methods")
+    .split("For every method, also say:")[1]
+    .split("And for every method")[0]
+    .split("\n")
+    .filter((line) => line.startsWith("- "));
+  const expected = [
+    ["a full hour wrong after a clock change", "not verified"],
+    ["Summer times in northern countries can be wrong"],
+    [
+      "one fixed city, Jordan's method and «الشافعي»",
+      "«وإن لم يكن بلدك في القائمة فلا تعتمد على المواقيت»",
+      "“If your country is not on the list, do not rely on the times”",
+    ],
+    ["picked by hand uses the phone's clock, so faraway countries show wrong times"],
+    ["Italy, Afghanistan and Kosovo", "So does Kuwait"],
+    ["After travel, the old method and time zone can stay"],
+    [
+      "«قد يظهر المغرب أبكر من الموعد الرسمي بعدة دقائق في بعض البلدان»",
+      "“In some countries, Maghrib may appear several minutes before the official time”",
+    ],
+  ];
+  assert.equal(bullets.length, expected.length);
+  expected.forEach((phrases, i) => has(bullets[i], phrases));
+});
+
+test("each named method keeps its recorded difference", () => {
+  const rows = section("Calculation methods").split("\n").filter((line) => line.startsWith("| "));
+  const expected = [
+    ["Umm al-Qura", "العشاء 90 minutes after المغرب, the calendar 120"],
+    ["Egypt's Survey Authority", "Cairo: الظهر 2 minutes late", "Comparison date"],
+    ["Jordan's Ministry of Awqaf", "المغرب 3 minutes early, الشروق 7 minutes late", "Comparison date"],
+  ];
+  for (const [name, ...phrases] of expected) has(rows.find((row) => row.startsWith(`| ${name}`)) ?? "", phrases);
+});
+
+test("the two views on العصر are the four Sunni schools'", () => {
+  has(section("Pages and words"), ["«عند المذاهب السنّية الأربعة»", "“among the four Sunni schools”"]);
+});
+
+test("Azerbaijan is among the countries where the app picks a Sunni method", () => {
+  has(section("Pages and words"), [
+    "(Iraq, Lebanon, Bahrain, Kuwait, Azerbaijan), say that «الجعفري» can be chosen",
+    "العصر stays on a Sunni rule",
+  ]);
+});
+
+test("both Umrah views are named with who holds them", () => {
+  has(section("Pages and words"), [
+    "Shafi‘is and Hanbalis cite",
+    "for an obligation once in a lifetime",
+    "Hanafis and Malikis hold it a confirmed Sunnah",
+    "requiring completion once begun",
+    "Keep the verse away from buttons",
+  ]);
+});
+
+test("months with a calculated start carry the note", () => {
+  has(section("Rules for all words and pictures"), [
+    "رمضان, شوال and ذو الحجة",
+    "«بداية الشهر هنا محسوبة، والمعتمد ما تعلنه الجهة الرسمية في بلدك»",
+    "«حسب إعلان بلدك»",
+  ]);
+});
+
+test("no promise about ads", () => {
+  has(section("Rules for all words and pictures"), [
+    "Make no promise about ads, on worship screens or anywhere",
+    "free with ads",
+  ]);
+});
+
+test("the privacy page says what 2.1.0 collects and is rewritten at the release", () => {
+  const privacy = section("Pages and words").split("\n").find((line) => line.startsWith("**Privacy**")) ?? "";
+  has(privacy, [
+    "uploads names, numbers and emails from invitations to Firestore, including contacts not selected",
+    "sends the calculation method and العصر school to Google on «حفظ»",
+    "At the release, rewrite these for the released app",
+    "Apple or Google",
+    "AdMob",
+    "Firebase Analytics",
+    "performance monitoring",
+    "crash reports",
+    "YouTube",
+    "hosting logs",
+    "wait for the founder's decision on contacts already uploaded",
+  ]);
+});

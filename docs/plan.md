@@ -16,7 +16,7 @@ Present the phone app. The only tool is prayer times for each city, from the app
 **How to use** `/how/` — Choose language, set location, allow notifications, reopen before reminders expire (roughly 5–14 days) and after travel. Explain downloading and opening a Mushaf.
 
 - Explain how to check the calculation method, and to change it only if the reader's official authority uses another. Include the reviewer's lines on travel, a country picked by hand, added minutes, closing the app completely, Kuwait (`kuwait_words.md`) and sunrise. Where the app picks a Sunni method (Iraq, Lebanon, Bahrain, Kuwait, Azerbaijan), say that «الجعفري» can be chosen, and beside it that العصر stays on a Sunni rule.
-- **العصر, both views.** The majority (Malikis, Shafi‘is, Hanbalis), with Abu Hanifa's students Abu Yusuf and Muhammad ibn al-Hasan al-Shaybani, start العصر when a shadow equals the object's length, beyond its noon shadow: «الشافعي» in the app. Abu Hanifa's known view is twice the length, beyond the noon shadow: «الحنفي». The gap between them varies. **Never say the choice changes العصر by one hour.**
+- **العصر, both views.** The majority (Malikis, Shafi‘is, Hanbalis), with Abu Hanifa's students Abu Yusuf and Muhammad ibn al-Hasan al-Shaybani, start العصر when a shadow equals the object's length, beyond its noon shadow: «الشافعي» in the app. Abu Hanifa's known view is twice the length, beyond the noon shadow: «الحنفي». Wherever the two views are given, say they are «عند المذاهب السنّية الأربعة» (“among the four Sunni schools”). The gap between them varies. **Never say the choice changes العصر by one hour.**
 - **Umrah**, only where a page speaks of it: Shafi‘is and Hanbalis cite ﴿وَأَتِمُّوا الْحَجَّ وَالْعُمْرَةَ لِلَّهِ﴾ (البقرة: 196) for an obligation once in a lifetime for whoever is able. Hanafis and Malikis hold it a confirmed Sunnah, and read the verse as requiring completion once begun. The Islamic Reviewer checks the final words. Keep the verse away from buttons.
 
 ### Calculation methods and known differences
@@ -29,14 +29,17 @@ Keep these names (the store text uses them) and show the differences beside each
 | Egypt's Survey Authority, «الهيئة المصرية العامة للمساحة» | Cairo: الظهر 2 minutes late | Comparison date, both times and settings; other prayers |
 | Jordan's Ministry of Awqaf, «وزارة الأوقاف الأردنية» | Amman: المغرب 3 minutes early, الشروق 7 minutes late | Comparison date, both times and settings; other dates |
 
+The Cairo and Amman minute figures need a dated record before production (`main`): date, city, app version, settings, app time, official time and source. Without it they are not published there.
+
 For every method, also say:
 
 - Prayer times may be a full hour wrong after a clock change (**not verified**).
 - Summer times in northern countries can be wrong.
-- A country picked by hand uses one fixed city, Jordan's method and «الشافعي» for العصر (read in code, not run).
+- A country picked by hand uses one fixed city, Jordan's method and «الشافعي» for العصر (read in code, not run). With it, require «وإن لم يكن بلدك في القائمة فلا تعتمد على المواقيت» and “If your country is not on the list, do not rely on the times”.
+- A country picked by hand uses the phone's clock, so faraway countries show wrong times (read in code, not run).
 - Italy, Afghanistan and Kosovo get Jordan's method and «الشافعي» even with location on (read in code, not run). So does Kuwait (`kuwait_words.md`).
 - After travel, the old method and time zone can stay (read in code, not run).
-- In some countries المغرب may show several minutes before the official time.
+- «قد يظهر المغرب أبكر من الموعد الرسمي بعدة دقائق في بعض البلدان» and “In some countries, Maghrib may appear several minutes before the official time”.
 
 And for every method, these three sentences, in this order and word for word:
 
