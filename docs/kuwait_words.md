@@ -25,10 +25,10 @@ The warning used is the last sentence of the reviewer's paragraph. A separate se
 > في العراق ولبنان والبحرين والكويت يختار التطبيق طريقة سنّية، ويمكنك اختيار «الجعفري» من طرق الحساب.
 
 ## Sunni sentence, English
-> In Iraq, Lebanon, Bahrain and Kuwait the app chooses a Sunni method, and you can choose “Jaafari” from the calculation methods.
+> In Iraq, Lebanon, Bahrain and Kuwait the app chooses a Sunni method, and you can choose “Jafari” from the calculation methods.
 
-## Other steps that touch the same sentences
-"Correct three wordings" (`docs/three_wordings.md`, not in this branch) still looks for the three-country Sunni sentence and writes "Jafari". When it is applied, keep the four countries, and change "Jaafari" to "Jafari" here too.
+## English spelling
+Use “Jafari” to match the app. Keep «الجعفري» in Arabic.
 
 ## Only for version 2.1.0
 The Kuwait paragraph describes 2.1.0 only.
