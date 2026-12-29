@@ -57,7 +57,7 @@ p { margin: 0 0 1rem; }
 .screen-times { padding-top: 0; }
 .screen-head { background: var(--teal); color: var(--white); margin-inline: -.5rem; padding: 1.5rem .5rem .75rem; border-radius: 0 0 var(--round) var(--round); }
 /* 18vw: with 200% text on a 320px phone, 3.75rem is wider than the drawn screen. */
-.digits { font-size: min(3.75rem, 18vw); font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.digits { font-size: min(3.75rem, 18vw);font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
 /* Columns as wide as their words, so a prayer name never breaks; large text wraps to a second row. */
 .screen .times { display: flex; flex-wrap: wrap; gap: .15rem; margin-block: 1rem; font-size: .75rem; }
 .times li { flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; padding: .5rem .1rem; border-radius: .6rem; }
@@ -101,6 +101,8 @@ p { margin: 0 0 1rem; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style-position: inside; }
 .tiles li { background: var(--white); border: 1px solid var(--line); border-radius: var(--round); padding: 1.25rem; }
 .tiles:not(.steps) { list-style: none; }
+.steps { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(16rem, 40%)), 1fr)); }
+.steps li:first-child { grid-column: 1 / -1; }
 .steps li::marker { color: var(--teal); font-weight: 700; font-size: 1.5rem; }
 details { background: var(--white); border: 1px solid var(--line); border-radius: var(--round); margin-bottom: .75rem; }
 summary { cursor: pointer; padding: 1rem; font-weight: 600; }

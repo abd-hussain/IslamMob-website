@@ -8,42 +8,138 @@ import { checkRelease } from "../build.mjs";
 const root = path.resolve(import.meta.dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 // In the English page Arabic words sit inside <span lang="ar">.
-const plain = (html) => html.replace(/<\/?span[^>]*>/g, "").replaceAll("&#39;", "'");
+const plain = (html) => html.replace(/<\/?span[^>]*>/g, "").replaceAll("&quot;", '"').replaceAll("&#39;", "'");
 const firstStep = (file) => read(file).split('<ol class="tiles steps">')[1].split("</li>")[0];
 const answerTo = (file, question) => read(file).split(`<summary>${question}`)[1].split("</details>")[0];
 
+// Reviewer documents, 29 December 2026. The later setup text supersedes the table.
 const needed = {
   "index.html": {
-    step: [/عند الإعداد الأول/, /قولي العصر حسب البلد/, /في العراق ولبنان والبحرين يختار التطبيق طريقة سنّية، ويمكنك اختيار «الجعفري» من طرق الحساب/, /بعد السفر/],
-    question: "ماذا لو اختلفت",
-    answer: [/يدويًا/, /لمدينة واحدة/, /طريقة الأردن/, /المغرب قبل وقته/, /رمضان/, /بنصف ساعة/, /الشمالية/, /تغيير التوقيت/, /في العراق ولبنان والبحرين/, /حسب البلد عند الإعداد الأول، ويمكنك تغييره/],
+    "question": "ماذا لو اختلفت",
+    "travel": "بعد السفر قد تبقى طريقة البلد السابق ومنطقته الزمنية، فتخطئ المواقيت ساعة أو أكثر، وقد يظهر المغرب مبكرًا والفجر متأخرًا. أغلق التطبيق تمامًا وأعد فتحه مرتين، ثم راجع الطريقة والتوقيت مع الجهة الرسمية في وجهتك.",
+    "schools": "(المالكية والشافعية والحنابلة)، ومنهم أبو يوسف ومحمد بن الحسن الشيباني",
+    "maghrib": "قد يظهر المغرب أبكر من الموعد الرسمي بعدة دقائق في بعض البلدان.",
+    "privacy": [/«حفظ».*إلى Google/, /إعلانات Google موقع هاتفك/, /حتى لو اخترت المكان بيدك/],
+    "method": "عند الإعداد الأول، إذا سمحت للتطبيق بمعرفة موقعك، يختار الإصدار 2.1.0 طريقة الحساب وقول العصر حسب بلدك. في الكويت، يستخدم الإصدار 2.1.0 طريقة حساب الأردن تلقائيًا، حتى مع تفعيل الموقع. إن كنت تتبع المواقيت الرسمية في الكويت، فاختر «الكويت» من «طريقة الحساب» في «حساب مواقيت الصلاة»، ثم اضغط «حفظ». ولم نتأكد بعد من مطابقة مواقيت التطبيق للتقويم الرسمي، فاعتمد في الصلاة والصيام تقويم الجهة الدينية الرسمية التي تتبعها. أما إذا اخترت بلدك بيدك، فيبدأ بطريقة الأردن وخيار «الشافعي» للعصر. ويحدث ذلك أيضًا في بعض البلدان حتى مع السماح بالموقع، مثل إيطاليا وأفغانستان وكوسوفو.",
+    "faq": "اتبع في الصلاة والصيام المواقيت التي تعلنها الجهة الدينية الرسمية التي تتبعها في بلدك. قد يختلف الإصدار 2.1.0 عنها بدقائق في بعض البلدان، وقد يصل الفرق إلى ساعة كاملة بعد تغيير الساعة في بلدك. افتح «حساب مواقيت الصلاة» في الإعدادات، وتأكد من «طريقة الحساب»، خاصة إذا اخترت بلدك يدويًا، ولا تغيّرها إلا إذا كانت جهتك تعتمد غيرها. وللعصر قولان عند المذاهب السنّية الأربعة، فاختر القول الذي تتبعه من «المذهب». ثم اضغط «حفظ»، وأغلق التطبيق تمامًا وافتحه من جديد. وإذا أضفت دقائق، فلن تظهر في الشاشة الرئيسية ولا في أعلى شاشة الصلاة.",
+    "isha": "في رمضان، يكون العشاء في السعودية بعد المغرب بساعتين (120 دقيقة) حسب تقويم أم القرى. أما الإصدار 2.1.0 من التطبيق، بطريقة «جامعة أم القرى بمكة المكرمة» ودون تعديل الدقائق، فيعرضه بعد المغرب بـ90 دقيقة، أي قبل موعد التقويم بنصف ساعة.",
+    "wait": "اعتمد للصلاة والصيام على مواقيت الجهة الدينية الرسمية التي تتبعها. وإذا كان المغرب في التطبيق أبكر منها، فانتظر الموعد الرسمي قبل أن تصلي أو تفطر.",
+    "sunrise": "وإذا كان الشروق في التطبيق متأخرًا عنها، فصلِّ الفجر قبل الموعد الرسمي للشروق.",
+    "calendar": "مواقيت الصلاة لكل يوم من الشهر الهجري: المواقيت بطريقة الحساب المختارة في إعداداتك، والتواريخ بتقويم أم القرى",
+    "old": [
+      "وعند الإعداد الأول يختار التطبيق طريقة الحساب وأحد قولي العصر حسب البلد، وقد تختلف المواقيت عن الرسمية",
+      "يأتي قبل وقته بنصف ساعة",
+      "أما الإصدار 2.1.0 من التطبيق فيعرضه بعد المغرب",
+      "عند الإعداد الأول يختار التطبيق طريقة الحساب حسب البلد، لكن مواقيته قد تختلف عن مواقيتها",
+      "يختار التطبيق أحدهما حسب البلد",
+      "تقويم لأيام الشهر الهجري",
+      "مواقيت الصلاة لشهر هجري (تقويم أم القرى)"
+    ]
   },
   "en/index.html": {
-    step: [/At first setup/, /views on Asr by country/, /In Iraq, Lebanon and Bahrain the app chooses a Sunni method, and you can choose “Jaafari” from the calculation methods/, /after you travel/],
-    question: "What if the times differ",
-    answer: [/by hand/, /one fixed city/, /Jordan's method/, /Maghrib is three minutes before/, /Ramadan/, /half an hour/, /northern/, /clock change/, /In Iraq, Lebanon and Bahrain/, /by country at first setup, and you can change it/],
-  },
+    "question": "What if the times differ",
+    "travel": "After travel, the old method and time zone may remain. Times can be off by an hour or more, with early Maghrib or late Fajr. Fully close and reopen the app twice, then check the method and times with the local authority.",
+    "schools": "(Malikis, Shafi‘is and Hanbalis), including Abu Yusuf and Muhammad ibn al-Hasan al-Shaybani",
+    "maghrib": "In some countries, Maghrib may appear several minutes before the official time.",
+    "privacy": [/tap “Save”.*sends your choices to Google/, /Google's ads may use your phone's location/, /even if you chose the place by hand/],
+    "method": "During first setup, if you allow location, version 2.1.0 chooses the calculation method and the Asr view for your country. In Kuwait, version 2.1.0 automatically uses Jordan's calculation method, even with location on. If you follow Kuwait's official times, choose \"Kuwait\" under \"Calculation Method\" in \"Prayer Calculation Settings\", then tap \"Save\". We have not yet confirmed that the app's times match the official calendar, so for prayer and fasting use the calendar of the official religious authority you follow. If you pick your country by hand, it starts with Jordan's method and the \"Shafi\" choice for Asr. This also happens in some countries even with location allowed, such as Italy, Afghanistan and Kosovo.",
+    "faq": "For prayer and fasting, follow the times announced by the official religious authority you follow in your country. Version 2.1.0 can differ from them by minutes in some countries, and by up to a full hour after the clocks change in your country. Open \"Prayer Calculation Settings\" in Settings and check \"Calculation Method\", especially if you picked your country by hand. Change it only if your authority uses another. Among the four Sunni schools there are two views on when Asr begins. Choose the one you follow under \"Mathhab\". Then tap \"Save\", close the app completely and open it again. If you add minutes, they don't show on Home or at the top of the Prayer screen.",
+    "isha": "In Ramadan, the Umm al-Qura calendar sets Isha in Saudi Arabia two hours (120 minutes) after Maghrib. With the “Umm Al-Qura University, Makkah” method and the minute settings unchanged, version 2.1.0 of the app shows it 90 minutes after Maghrib, half an hour before the calendar's time.",
+    "wait": "For prayer and fasting, rely on the times of the official religious authority you follow. If the app shows Maghrib earlier, wait for the official time before you pray or break your fast.",
+    "sunrise": "If the app shows sunrise later, pray Fajr before the official sunrise time.",
+    "calendar": "Prayer times for each day of a Hijri month: times use the calculation method in your settings, dates use the Umm al-Qura calendar",
+    "old": [
+      "Among the four Sunni schools there are two views on Asr.",
+      "The four Sunni schools have two views on Asr",
+      "At first setup the app picks the calculation method and one of the two views on Asr by country, and times may differ from official ones",
+      "Isha in Ramadan with the Umm al-Qura method is half an hour early",
+      "Version 2.1.0 of the app shows it 90",
+      "At first setup the app chooses a calculation method by country, but its times may differ from your authority's",
+      "The app picks one by country",
+      "A calendar of the Hijri month",
+      "Prayer times for a Hijri month (Umm al-Qura calendar)"
+    ]
+  }
 };
 
-for (const [file, { step, question, answer }] of Object.entries(needed)) {
-  test(`${file}: method, country and Asr are told in step 1 and in the answer`, () => {
-    for (const pattern of step) assert.match(plain(firstStep(file)), pattern);
-    for (const pattern of answer) assert.match(plain(answerTo(file, question)), pattern);
-    // The app picks the Asr view itself at first setup.
-    assert.doesNotMatch(read(file), /تختار بينهما|and you choose\./);
+for (const [file, expected] of Object.entries(needed)) {
+  test(`${file}: exact setup, FAQ and calendar wording`, () => {
+    const page = plain(read(file));
+    const step = plain(firstStep(file));
+    const answer = plain(answerTo(file, expected.question));
+    assert.ok(step.includes(expected.method));
+    assert.ok(answer.includes(expected.faq));
+    assert.ok(answer.includes(expected.isha));
+    assert.ok(answer.includes(expected.wait + " " + expected.sunrise));
+    assert.ok(page.includes(`<li>${expected.calendar}</li>`));
+    for (const key of ["method", "faq", "isha", "wait", "calendar"]) {
+      assert.equal(page.split(expected[key]).length - 1, 1, key);
+    }
+    for (const section of [step, answer]) {
+      assert.match(section, file === "index.html" ? /في العراق ولبنان والبحرين والكويت وأذربيجان/ : /In Iraq, Lebanon, Bahrain, Kuwait and Azerbaijan/);
+    }
+    assert.ok(step.includes(expected.travel));
+    assert.ok(step.includes(expected.schools));
+    assert.ok(answer.includes(expected.maghrib));
+    const privacy = page.match(/id="privacy">[\s\S]*?<\/ul>/)[0].replaceAll("&#39;", "'");
+    for (const line of expected.privacy) assert.match(privacy, line);
+    assert.match(answer, /الشمالية|northern/);
+    assert.match(answer, /تغيير التوقيت|clock change/);
+    assert.match(answer, /لمدينة واحدة|one fixed city/);
+    assert.doesNotMatch(page, /تختار بينهما|and you choose\./);
   });
 }
 
-test("the Umm al-Qura label is about the date, not the prayer times", () => {
-  assert.match(read("index.html"), /تخص التاريخ الهجري وحده، لا مواقيت الصلاة/);
-  assert.match(plain(read("en/index.html")), /refers to the Hijri date only, not to the prayer times/);
+test("neither page nor the plan repeats superseded wording", () => {
+  for (const file of [...Object.keys(needed), "docs/plan.md"]) {
+    const text = plain(read(file));
+    for (const { old } of Object.values(needed)) {
+      for (const phrase of old) assert.ok(!text.includes(phrase), phrase);
+    }
+  }
 });
 
 // The two views on Asr are the Sunni ones only, and the page also offers «الجعفري».
 test("the two views on Asr are said to be the Sunni schools'", () => {
-  assert.match(read("index.html"), /وللعصر قولان عند المذاهب السنّية الأربعة:/);
-  assert.match(read("en/index.html"), /Among the four Sunni schools there are two views on when Asr begins\. For the majority/);
+  assert.match(firstStep("index.html"), /وللعصر قولان عند المذاهب السنّية الأربعة:/);
+  const sentence = "Among the four Sunni schools there are two views on when Asr begins.";
+  assert.ok(firstStep("en/index.html").includes(sentence + " For the majority"));
+  const answer = answerTo("en/index.html", needed["en/index.html"].question);
+  assert.ok(answer.includes(sentence + " Choose the one you follow"));
+  assert.equal(read("en/index.html").split(sentence).length - 1, 2);
 });
+
+test("the app spelling is used throughout the English copy, including metadata", () => {
+  for (const file of ["words/en.mjs", "en/index.html", "404.html", "docs/kuwait_words.md"]) {
+    assert.doesNotMatch(read(file), /jaafari/i, file);
+  }
+});
+
+// No approved Amman comparison yet. Require an exact dated, sourced example
+// with version, method, Asr school and minute adjustments before allowing one.
+test("no unverified Amman comparison in either language", () => {
+  for (const file of ["words/ar.mjs", "words/en.mjs", "index.html", "en/index.html", "404.html"]) {
+    // Preserve the damma in عُمان (Oman). Catch عمّان with or without marks.
+    const copy = plain(read(file)).replace(/[\u064B-\u064E\u0650-\u065F]/g, "");
+    assert.doesNotMatch(copy, /\bAmman\b|عمان(?![ء-ي])/i, file);
+  }
+});
+
+// «الجعفري» changes the method only, and Asr stays on a Sunni rule. The founder decided to
+// say so beside each invitation to choose it. These two sentences are the Website
+// Developer's wording and still wait for the Islamic Reviewer's check.
+const asrLimit = {
+  "index.html": { invitation: "ويمكنك اختيار «الجعفري» من طرق الحساب.", note: "ومع «الجعفري» يبقى العصر محسوبًا بقاعدة سنّية، فخيارا العصر في التطبيق هما «الشافعي» و«الحنفي» فقط." },
+  "en/index.html": { invitation: "you can choose “Jafari” from the calculation methods.", note: "Even with “Jafari”, Asr is still calculated by a Sunni rule: the only Asr choices in the app are “Shafi” and “Hanafi”." },
+};
+
+for (const [file, { invitation, note }] of Object.entries(asrLimit)) {
+  test(`${file}: the Asr limit of «الجعفري» is beside both invitations`, () => {
+    for (const section of [firstStep(file), answerTo(file, needed[file].question)]) {
+      assert.ok(plain(section).includes(`${invitation} ${note}`));
+    }
+  });
+}
 
 // Six times in a row on a narrow phone, without cutting a prayer name in two.
 test("the drawn times take the width of their names", () => {

@@ -20,4 +20,4 @@ node --test
 
 Branches: `dev` for development, `main` for production.
 
-**Hosting.** `node build.mjs` also copies the site files, and nothing else, into `dist/`. In Cloudflare Pages set the build command to `node build.mjs` and the output folder to `dist`. A production (`main`) build fails on purpose while `wordingApproved` in `build.mjs` is `false`. Once the site has its address, set `origin` in `build.mjs` and build again.
+**Hosting.** `node build.mjs` also copies into `dist/` only the files listed in `publicFiles` in `build.mjs` (add a new page or picture there). It refuses links. Every build except `main` also tells search engines not to list it (`dist/_headers`). In Cloudflare Pages set the build command to `node build.mjs` and the output folder to `dist`. A production (`main`) build fails on purpose while `wordingApproved` in `build.mjs` is `false`. Once the site has its address, set `origin` in `build.mjs` and build again.
