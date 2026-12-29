@@ -16,4 +16,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test
+      - name: Check syntax
+        run: for file in build.mjs words/*.mjs test/*.mjs; do node --check "$file"; done
+      - name: Test
+        run: node --test
+      # After the tests: the build rewrites the pages, and the tests must see them as committed.
+      - name: Build
+        run: node build.mjs
