@@ -34,10 +34,10 @@ test("docs hold the instruction and its warning in both languages", () => {
 });
 
 test("the Sunni sentence names Kuwait, and the three-country one is caught", () => {
-  assert.match(sunniArabic, /^في العراق ولبنان والبحرين والكويت /);
-  assert.match(sunniEnglish, /^In Iraq, Lebanon, Bahrain and Kuwait /);
+  assert.match(sunniArabic, /^في العراق ولبنان والبحرين والكويت وأذربيجان /);
+  assert.match(sunniEnglish, /^In Iraq, Lebanon, Bahrain, Kuwait and Azerbaijan /);
   assert.deepEqual(oldSunni(`<p>${sunniArabic}</p><p>${sunniEnglish}</p>`), []);
-  for (const old of [sunniArabic.replace(" والكويت", ""), sunniEnglish.replace(", Bahrain and Kuwait", " and Bahrain")]) {
+  for (const old of [sunniArabic.replace(" والكويت", ""), sunniEnglish.replace(", Kuwait and", " and")]) {
     assert.deepEqual(oldSunni(`<p>${old}</p>`), [old]);
   }
 });

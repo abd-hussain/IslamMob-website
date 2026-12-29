@@ -16,6 +16,10 @@ const answerTo = (file, question) => read(file).split(`<summary>${question}`)[1]
 const needed = {
   "index.html": {
     "question": "ماذا لو اختلفت",
+    "travel": "بعد السفر قد تبقى طريقة البلد السابق ومنطقته الزمنية، فتخطئ المواقيت ساعة أو أكثر، وقد يظهر المغرب مبكرًا والفجر متأخرًا. أغلق التطبيق تمامًا وأعد فتحه مرتين، ثم راجع الطريقة والتوقيت مع الجهة الرسمية في وجهتك.",
+    "schools": "(المالكية والشافعية والحنابلة)، ومنهم أبو يوسف ومحمد بن الحسن الشيباني",
+    "maghrib": "قد يظهر المغرب أبكر من الموعد الرسمي بعدة دقائق في بعض البلدان.",
+    "privacy": [/«حفظ».*إلى Google/, /إعلانات Google موقع هاتفك/, /حتى لو اخترت المكان بيدك/],
     "method": "عند الإعداد الأول، إذا سمحت للتطبيق بمعرفة موقعك، يختار الإصدار 2.1.0 طريقة الحساب وقول العصر حسب بلدك. في الكويت، يستخدم الإصدار 2.1.0 طريقة حساب الأردن تلقائيًا، حتى مع تفعيل الموقع. إن كنت تتبع المواقيت الرسمية في الكويت، فاختر «الكويت» من «طريقة الحساب» في «حساب مواقيت الصلاة»، ثم اضغط «حفظ». ولم نتأكد بعد من مطابقة مواقيت التطبيق للتقويم الرسمي، فاعتمد في الصلاة والصيام تقويم الجهة الدينية الرسمية التي تتبعها. أما إذا اخترت بلدك بيدك، فيبدأ بطريقة الأردن وخيار «الشافعي» للعصر. ويحدث ذلك أيضًا في بعض البلدان حتى مع السماح بالموقع، مثل إيطاليا وأفغانستان وكوسوفو.",
     "faq": "اتبع في الصلاة والصيام المواقيت التي تعلنها الجهة الدينية الرسمية التي تتبعها في بلدك. قد يختلف الإصدار 2.1.0 عنها بدقائق في بعض البلدان، وقد يصل الفرق إلى ساعة كاملة بعد تغيير الساعة في بلدك. افتح «حساب مواقيت الصلاة» في الإعدادات، وتأكد من «طريقة الحساب»، خاصة إذا اخترت بلدك يدويًا، ولا تغيّرها إلا إذا كانت جهتك تعتمد غيرها. وللعصر قولان عند المذاهب السنّية الأربعة، فاختر القول الذي تتبعه من «المذهب». ثم اضغط «حفظ»، وأغلق التطبيق تمامًا وافتحه من جديد. وإذا أضفت دقائق، فلن تظهر في الشاشة الرئيسية ولا في أعلى شاشة الصلاة.",
     "isha": "في رمضان، يكون العشاء في السعودية بعد المغرب بساعتين (120 دقيقة) حسب تقويم أم القرى. أما الإصدار 2.1.0 من التطبيق، بطريقة «جامعة أم القرى بمكة المكرمة» ودون تعديل الدقائق، فيعرضه بعد المغرب بـ90 دقيقة، أي قبل موعد التقويم بنصف ساعة.",
@@ -34,6 +38,10 @@ const needed = {
   },
   "en/index.html": {
     "question": "What if the times differ",
+    "travel": "After travel, the old method and time zone may remain. Times can be off by an hour or more, with early Maghrib or late Fajr. Fully close and reopen the app twice, then check the method and times with the local authority.",
+    "schools": "(Malikis, Shafi‘is and Hanbalis), including Abu Yusuf and Muhammad ibn al-Hasan al-Shaybani",
+    "maghrib": "In some countries, Maghrib may appear several minutes before the official time.",
+    "privacy": [/tap “Save”.*sends your choices to Google/, /Google's ads may use your phone's location/, /even if you chose the place by hand/],
     "method": "During first setup, if you allow location, version 2.1.0 chooses the calculation method and the Asr view for your country. In Kuwait, version 2.1.0 automatically uses Jordan's calculation method, even with location on. If you follow Kuwait's official times, choose \"Kuwait\" under \"Calculation Method\" in \"Prayer Calculation Settings\", then tap \"Save\". We have not yet confirmed that the app's times match the official calendar, so for prayer and fasting use the calendar of the official religious authority you follow. If you pick your country by hand, it starts with Jordan's method and the \"Shafi\" choice for Asr. This also happens in some countries even with location allowed, such as Italy, Afghanistan and Kosovo.",
     "faq": "For prayer and fasting, follow the times announced by the official religious authority you follow in your country. Version 2.1.0 can differ from them by minutes in some countries, and by up to a full hour after the clocks change in your country. Open \"Prayer Calculation Settings\" in Settings and check \"Calculation Method\", especially if you picked your country by hand. Change it only if your authority uses another. Among the four Sunni schools there are two views on when Asr begins. Choose the one you follow under \"Mathhab\". Then tap \"Save\", close the app completely and open it again. If you add minutes, they don't show on Home or at the top of the Prayer screen.",
     "isha": "In Ramadan, the Umm al-Qura calendar sets Isha in Saudi Arabia two hours (120 minutes) after Maghrib. With the “Umm Al-Qura University, Makkah” method and the minute settings unchanged, version 2.1.0 of the app shows it 90 minutes after Maghrib, half an hour before the calendar's time.",
@@ -68,9 +76,13 @@ for (const [file, expected] of Object.entries(needed)) {
       assert.equal(page.split(expected[key]).length - 1, 1, key);
     }
     for (const section of [step, answer]) {
-      assert.match(section, file === "index.html" ? /في العراق ولبنان والبحرين والكويت/ : /In Iraq, Lebanon, Bahrain and Kuwait/);
+      assert.match(section, file === "index.html" ? /في العراق ولبنان والبحرين والكويت وأذربيجان/ : /In Iraq, Lebanon, Bahrain, Kuwait and Azerbaijan/);
     }
-    assert.match(step, /بعد السفر|after you travel/);
+    assert.ok(step.includes(expected.travel));
+    assert.ok(step.includes(expected.schools));
+    assert.ok(answer.includes(expected.maghrib));
+    const privacy = page.match(/id="privacy">[\s\S]*?<\/ul>/)[0].replaceAll("&#39;", "'");
+    for (const line of expected.privacy) assert.match(privacy, line);
     assert.match(answer, /الشمالية|northern/);
     assert.match(answer, /تغيير التوقيت|clock change/);
     assert.match(answer, /لمدينة واحدة|one fixed city/);

@@ -3,7 +3,7 @@
 From the Islamic Reviewer (29 December 2026). **On the pages in this branch** (`words/ar.mjs` and `words/en.mjs`), not published. `test/kuwait.test.mjs` reads the words from here (the four `>` lines, in this order), so change them here and in `words/` together.
 
 ## What the founder decided
-- Add Kuwait to the Sunni and «الجعفري» sentence, in both languages.
+- Add Kuwait to the Sunni and «الجعفري» sentence, in both languages. A later decision adds Azerbaijan.
 - Tell people in Kuwait to choose «الكويت», with the warning text. This final answer replaces the earlier "wait for the official comparison".
 
 The warning used is the last sentence of the reviewer's paragraph. A separate sentence about checking Maghrib first was not found in either language. Don't write one here: ask the Islamic Reviewer.
@@ -22,10 +22,10 @@ The warning used is the last sentence of the reviewer's paragraph. A separate se
 > In Kuwait, version 2.1.0 automatically uses Jordan's calculation method, even with location on. If you follow Kuwait's official times, choose "Kuwait" under "Calculation Method" in "Prayer Calculation Settings", then tap "Save". We have not yet confirmed that the app's times match the official calendar, so for prayer and fasting use the calendar of the official religious authority you follow.
 
 ## Sunni sentence, Arabic
-> في العراق ولبنان والبحرين والكويت يختار التطبيق طريقة سنّية، ويمكنك اختيار «الجعفري» من طرق الحساب.
+> في العراق ولبنان والبحرين والكويت وأذربيجان يختار التطبيق طريقة سنّية، ويمكنك اختيار «الجعفري» من طرق الحساب.
 
 ## Sunni sentence, English
-> In Iraq, Lebanon, Bahrain and Kuwait the app chooses a Sunni method, and you can choose “Jafari” from the calculation methods.
+> In Iraq, Lebanon, Bahrain, Kuwait and Azerbaijan the app chooses a Sunni method, and you can choose “Jafari” from the calculation methods.
 
 ## English spelling
 Use “Jafari” to match the app. Keep «الجعفري» in Arabic.
