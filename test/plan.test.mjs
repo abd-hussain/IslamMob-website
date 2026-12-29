@@ -44,6 +44,16 @@ const corrections = {
   ],
   "Times, dates and names": ["“one hour”", "Hijri label", "«منتصف الليل»", "surah names"],
   "Terms and Quran copies": ["no ownership claim", "Mushaf copy checked"],
+  "Calculation and qibla texts": [
+    "no «لا أحد»", "«منتصف الليل» shown as the rule in use, with the note that scholars differ",
+    "«تغيير طريقة الحساب قد يغيّر مواقيت الصلاة كلها، ومنها المغرب»",
+    "Iraq, Lebanon, Bahrain, Kuwait and Azerbaijan, with the العصر limit",
+    "«يُحسب اتجاه القبلة من موقعك»",
+  ],
+  "Adhan and recordings": [
+    "«الصلاة خير من النوم» for الفجر only, and one الفجر recording without it",
+    "end after a complete phrase", "«لم يدخل الوقت بعد»", "istikhara recording's words checked",
+  ],
 };
 
 test("every correction heading is there, with what it holds", () => {
@@ -139,6 +149,10 @@ test("every difference bullet is there", () => {
     .filter((line) => line.startsWith("- "));
   const expected = [
     ["a full hour wrong after a clock change", "not verified"],
+    [
+      "one clock for all days, so days across a clock change are an hour wrong (read in code, not run)",
+      "approved Google Play month-times sentence",
+    ],
     ["Summer times in northern countries can be wrong"],
     [
       "one fixed city, Jordan's method and «الشافعي»",
@@ -182,7 +196,7 @@ test("both Umrah views are named with who holds them", () => {
   has(section("Pages and words"), [
     "Shafi‘is and Hanbalis cite",
     "for an obligation once in a lifetime",
-    "Hanafis and Malikis hold it a confirmed Sunnah",
+    "Malikis and most Hanafis hold it a confirmed Sunnah",
     "requiring completion once begun",
     "Keep the verse away from buttons",
   ]);

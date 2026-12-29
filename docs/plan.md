@@ -17,7 +17,7 @@ Present the phone app. The only tool is prayer times for each city, from the app
 
 - Explain how to check the calculation method, and to change it only if the reader's official authority uses another. Include the reviewer's lines on travel, a country picked by hand, added minutes, closing the app completely, Kuwait (`kuwait_words.md`) and sunrise. Where the app picks a Sunni method (Iraq, Lebanon, Bahrain, Kuwait, Azerbaijan), say that «الجعفري» can be chosen, and beside it that العصر stays on a Sunni rule.
 - **العصر, both views.** The majority (Malikis, Shafi‘is, Hanbalis), with Abu Hanifa's students Abu Yusuf and Muhammad ibn al-Hasan al-Shaybani, start العصر when a shadow equals the object's length, beyond its noon shadow: «الشافعي» in the app. Abu Hanifa's known view is twice the length, beyond the noon shadow: «الحنفي». Wherever the two views are given, say they are «عند المذاهب السنّية الأربعة» (“among the four Sunni schools”). The gap between them varies. **Never say the choice changes العصر by one hour.**
-- **Umrah**, only where a page speaks of it: Shafi‘is and Hanbalis cite ﴿وَأَتِمُّوا الْحَجَّ وَالْعُمْرَةَ لِلَّهِ﴾ (البقرة: 196) for an obligation once in a lifetime for whoever is able. Hanafis and Malikis hold it a confirmed Sunnah, and read the verse as requiring completion once begun. The Islamic Reviewer checks the final words. Keep the verse away from buttons.
+- **Umrah**, only where a page speaks of it: Shafi‘is and Hanbalis cite ﴿وَأَتِمُّوا الْحَجَّ وَالْعُمْرَةَ لِلَّهِ﴾ (البقرة: 196) for an obligation once in a lifetime for whoever is able. Malikis and most Hanafis hold it a confirmed Sunnah, and read the verse as requiring completion once begun. The Islamic Reviewer checks the final words. Keep the verse away from buttons.
 
 ### Calculation methods and known differences
 
@@ -34,6 +34,7 @@ The Cairo and Amman minute figures need a dated record before production (`main`
 For every method, also say:
 
 - Prayer times may be a full hour wrong after a clock change (**not verified**).
+- The month screen uses one clock for all days, so days across a clock change are an hour wrong (read in code, not run). For the public words, use the approved Google Play month-times sentence.
 - Summer times in northern countries can be wrong.
 - A country picked by hand uses one fixed city, Jordan's method and «الشافعي» for العصر (read in code, not run). With it, require «وإن لم يكن بلدك في القائمة فلا تعتمد على المواقيت» and “If your country is not on the list, do not rely on the times”.
 - A country picked by hand uses the phone's clock, so faraway countries show wrong times (read in code, not run).
@@ -79,6 +80,8 @@ The founder's decisions hold the exact choice; the Islamic Reviewer holds the ex
 - **Reminders and sharing:** sharing from Hisn al-Muslim sends exactly the dua on screen, with its count and source; al-Kahf; both views on the Friday hour; the Friday dua (Muslim 852); the night hadith's source; the complete sourced «مَنْ دَلَّ عَلَى خَيْرٍ»; no promise of reward for sharing the app.
 - **Times, dates and names:** the العصر sentence without “one hour”; Hijri label and calculated-date, sunset and Arafah notes; «منتصف الليل» and Saudi العشاء notes; calculation method names; surah names, numbers and Makkah/Madinah pictures.
 - **Terms and Quran copies:** no ownership claim over Quran or hadith; Tanzil named where used; every Mushaf copy checked and any wrong one removed.
+- **Calculation and qibla texts:** no «لا أحد», «منتصف الليل» shown as the rule in use, with the note that scholars differ; «تغيير طريقة الحساب قد يغيّر مواقيت الصلاة كلها، ومنها المغرب»; the Sunni and «الجعفري» line in Iraq, Lebanon, Bahrain, Kuwait and Azerbaijan, with the العصر limit; «يُحسب اتجاه القبلة من موقعك».
+- **Adhan and recordings:** «الصلاة خير من النوم» for الفجر only, and one الفجر recording without it; shortened adhans end after a complete phrase; early reminders say «لم يدخل الوقت بعد»; the istikhara recording's words checked.
 
 ### Other conditions for the buttons
 
