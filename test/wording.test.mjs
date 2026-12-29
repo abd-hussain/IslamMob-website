@@ -1,0 +1,140 @@
+// What the method, Asr and Hijri wording must say, the production gate and contrast:  node --test
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { test } from "node:test";
+import { checkRelease } from "../build.mjs";
+
+const root = path.resolve(import.meta.dirname, "..");
+const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
+// In the English page Arabic words sit inside <span lang="ar">.
+const plain = (html) => html.replace(/<\/?span[^>]*>/g, "").replaceAll("&quot;", '"').replaceAll("&#39;", "'");
+const firstStep = (file) => read(file).split('<ol class="tiles steps">')[1].split("</li>")[0];
+const answerTo = (file, question) => read(file).split(`<summary>${question}`)[1].split("</details>")[0];
+
+// Reviewer documents, 29 December 2026. The later setup text supersedes the table.
+const needed = {
+  "index.html": {
+    "question": "ماذا لو اختلفت",
+    "method": "عند الإعداد الأول، إذا سمحت للتطبيق بمعرفة موقعك، يختار الإصدار 2.1.0 طريقة الحساب وقول العصر حسب بلدك. في الكويت، يستخدم الإصدار 2.1.0 طريقة حساب الأردن تلقائيًا، حتى مع تفعيل الموقع. إن كنت تتبع المواقيت الرسمية في الكويت، فاختر «الكويت» من «طريقة الحساب» في «حساب مواقيت الصلاة»، ثم اضغط «حفظ». ولم نتأكد بعد من مطابقة مواقيت التطبيق للتقويم الرسمي، فاعتمد في الصلاة والصيام تقويم الجهة الدينية الرسمية التي تتبعها. أما إذا اخترت بلدك بيدك، فيبدأ بطريقة الأردن وخيار «الشافعي» للعصر. ويحدث ذلك أيضًا في بعض البلدان حتى مع السماح بالموقع، مثل إيطاليا وأفغانستان وكوسوفو.",
+    "faq": "اتبع في الصلاة والصيام المواقيت التي تعلنها الجهة الدينية الرسمية التي تتبعها في بلدك. قد يختلف الإصدار 2.1.0 عنها بدقائق في بعض البلدان، وقد يصل الفرق إلى ساعة كاملة بعد تغيير الساعة في بلدك. افتح «حساب مواقيت الصلاة» في الإعدادات، وتأكد من «طريقة الحساب»، خاصة إذا اخترت بلدك يدويًا، ولا تغيّرها إلا إذا كانت جهتك تعتمد غيرها. وللعصر قولان عند المذاهب السنّية الأربعة، فاختر القول الذي تتبعه من «المذهب». ثم اضغط «حفظ»، وأغلق التطبيق تمامًا وافتحه من جديد. وإذا أضفت دقائق، فلن تظهر في الشاشة الرئيسية ولا في أعلى شاشة الصلاة.",
+    "isha": "في رمضان، يكون العشاء في السعودية بعد المغرب بساعتين (120 دقيقة) حسب تقويم أم القرى. أما الإصدار 2.1.0 من التطبيق، بطريقة «جامعة أم القرى بمكة المكرمة» ودون تعديل الدقائق، فيعرضه بعد المغرب بـ90 دقيقة، أي قبل موعد التقويم بنصف ساعة.",
+    "amman": "ومن فروق طريقة الأردن المعروفة في عمّان: المغرب قبل وقته الرسمي بثلاث دقائق، والشروق بعده بسبع.",
+    "wait": "اعتمد للصلاة والصيام على مواقيت الجهة الدينية الرسمية التي تتبعها. وإذا كان المغرب في التطبيق أبكر منها، فانتظر الموعد الرسمي قبل أن تصلي أو تفطر.",
+    "calendar": "مواقيت الصلاة لكل يوم من الشهر الهجري: المواقيت بطريقة الحساب المختارة في إعداداتك، والتواريخ بتقويم أم القرى",
+    "old": [
+      "وعند الإعداد الأول يختار التطبيق طريقة الحساب وأحد قولي العصر حسب البلد، وقد تختلف المواقيت عن الرسمية",
+      "يأتي قبل وقته بنصف ساعة",
+      "أما الإصدار 2.1.0 من التطبيق فيعرضه بعد المغرب",
+      "عند الإعداد الأول يختار التطبيق طريقة الحساب حسب البلد، لكن مواقيته قد تختلف عن مواقيتها",
+      "يختار التطبيق أحدهما حسب البلد",
+      "تقويم لأيام الشهر الهجري",
+      "مواقيت الصلاة لشهر هجري (تقويم أم القرى)"
+    ]
+  },
+  "en/index.html": {
+    "question": "What if the times differ",
+    "method": "During first setup, if you allow location, version 2.1.0 chooses the calculation method and the Asr view for your country. In Kuwait, version 2.1.0 automatically uses Jordan's calculation method, even with location on. If you follow Kuwait's official times, choose \"Kuwait\" under \"Calculation Method\" in \"Prayer Calculation Settings\", then tap \"Save\". We have not yet confirmed that the app's times match the official calendar, so for prayer and fasting use the calendar of the official religious authority you follow. If you pick your country by hand, it starts with Jordan's method and the \"Shafi\" choice for Asr. This also happens in some countries even with location allowed, such as Italy, Afghanistan and Kosovo.",
+    "faq": "For prayer and fasting, follow the times announced by the official religious authority you follow in your country. Version 2.1.0 can differ from them by minutes in some countries, and by up to a full hour after the clocks change in your country. Open \"Prayer Calculation Settings\" in Settings and check \"Calculation Method\", especially if you picked your country by hand. Change it only if your authority uses another. The four Sunni schools have two views on Asr: choose the one you follow under \"Mathhab\". Then tap \"Save\", close the app completely and open it again. If you add minutes, they don't show on Home or at the top of the Prayer screen.",
+    "isha": "In Ramadan, the Umm al-Qura calendar sets Isha in Saudi Arabia two hours (120 minutes) after Maghrib. With the “Umm Al-Qura University, Makkah” method and the minute settings unchanged, version 2.1.0 of the app shows it 90 minutes after Maghrib, half an hour before the calendar's time.",
+    "amman": "Known differences of Jordan's method in Amman: Maghrib is three minutes before the official time and sunrise seven minutes after it.",
+    "wait": "For prayer and fasting, rely on the times of the official religious authority you follow. If the app shows Maghrib earlier, wait for the official time before you pray or break your fast.",
+    "calendar": "Prayer times for each day of a Hijri month: times use the calculation method in your settings, dates use the Umm al-Qura calendar",
+    "old": [
+      "At first setup the app picks the calculation method and one of the two views on Asr by country, and times may differ from official ones",
+      "Isha in Ramadan with the Umm al-Qura method is half an hour early",
+      "Version 2.1.0 of the app shows it 90",
+      "At first setup the app chooses a calculation method by country, but its times may differ from your authority's",
+      "The app picks one by country",
+      "A calendar of the Hijri month",
+      "Prayer times for a Hijri month (Umm al-Qura calendar)"
+    ]
+  }
+};
+
+for (const [file, expected] of Object.entries(needed)) {
+  test(`${file}: exact setup, FAQ and calendar wording`, () => {
+    const page = plain(read(file));
+    const step = plain(firstStep(file));
+    const answer = plain(answerTo(file, expected.question));
+    assert.ok(step.includes(expected.method));
+    assert.ok(answer.includes(expected.faq));
+    assert.ok(answer.includes(expected.isha));
+    assert.ok(answer.includes(expected.amman + " " + expected.wait));
+    assert.ok(page.includes(`<li>${expected.calendar}</li>`));
+    for (const key of ["method", "faq", "isha", "wait", "calendar"]) {
+      assert.equal(page.split(expected[key]).length - 1, 1, key);
+    }
+    for (const section of [step, answer]) {
+      assert.match(section, file === "index.html" ? /في العراق ولبنان والبحرين والكويت/ : /In Iraq, Lebanon, Bahrain and Kuwait/);
+    }
+    assert.match(step, /بعد السفر|after you travel/);
+    assert.match(answer, /الشمالية|northern/);
+    assert.match(answer, /تغيير التوقيت|clock change/);
+    assert.match(answer, /لمدينة واحدة|one fixed city/);
+    assert.doesNotMatch(page, /تختار بينهما|and you choose\./);
+  });
+}
+
+test("neither page nor the plan repeats superseded wording", () => {
+  for (const file of [...Object.keys(needed), "docs/plan.md"]) {
+    const text = plain(read(file));
+    for (const { old } of Object.values(needed)) {
+      for (const phrase of old) assert.ok(!text.includes(phrase), phrase);
+    }
+  }
+});
+
+// The two views on Asr are the Sunni ones only, and the page also offers «الجعفري».
+test("the two views on Asr are said to be the Sunni schools'", () => {
+  assert.match(read("index.html"), /وللعصر قولان عند المذاهب السنّية الأربعة:/);
+  assert.match(read("en/index.html"), /Among the four Sunni schools there are two views on when Asr begins\. For the majority/);
+});
+
+// «الجعفري» changes the method only, and Asr stays on a Sunni rule. The founder decided to
+// say so beside each invitation to choose it. These two sentences are the Website
+// Developer's wording and still wait for the Islamic Reviewer's check.
+const asrLimit = {
+  "index.html": { invitation: "ويمكنك اختيار «الجعفري» من طرق الحساب.", note: "ومع «الجعفري» يبقى العصر محسوبًا بقاعدة سنّية، فخيارا العصر في التطبيق هما «الشافعي» و«الحنفي» فقط." },
+  "en/index.html": { invitation: "you can choose “Jaafari” from the calculation methods.", note: "Even with “Jaafari”, Asr is still calculated by a Sunni rule: the only Asr choices in the app are “Shafi” and “Hanafi”." },
+};
+
+for (const [file, { invitation, note }] of Object.entries(asrLimit)) {
+  test(`${file}: the Asr limit of «الجعفري» is beside both invitations`, () => {
+    for (const section of [firstStep(file), answerTo(file, needed[file].question)]) {
+      assert.ok(plain(section).includes(`${invitation} ${note}`));
+    }
+  });
+}
+
+// Six times in a row on a narrow phone, without cutting a prayer name in two.
+test("the drawn times take the width of their names", () => {
+  assert.match(read("css/site.css"), /\.times li \{ flex: 1 0 auto;/);
+});
+
+// The countdown must fit the drawn screen with 200% text on a 320px phone.
+test("the large digits are limited by the screen width", () => {
+  assert.match(read("css/site.css"), /\.digits \{ font-size: min\(3\.75rem, 18vw\);/);
+});
+
+test("production does not build while the wording is unapproved", () => {
+  assert.throws(() => checkRelease("main", false), /not approved/);
+  assert.doesNotThrow(() => checkRelease("main", true));
+  for (const branch of ["dev", undefined]) assert.doesNotThrow(() => checkRelease(branch, false));
+});
+
+test("text colours have strong contrast", () => {
+  const css = read("css/site.css");
+  const light = (name) => {
+    let hex = css.match(new RegExp(`--${name}: #([0-9a-f]+)`))[1];
+    if (hex.length === 3) hex = [...hex].map((c) => c + c).join("");
+    const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const pairs = [["ink", "page"], ["ink", "white"], ["ink", "tint"], ["ink", "soft"], ["muted", "page"], ["muted", "white"], ["muted", "tint"], ["teal", "page"], ["teal", "white"], ["white", "teal"]];
+  for (const [text, back] of pairs) {
+    const [low, high] = [light(text), light(back)].sort((a, b) => a - b);
+    const ratio = (high + 0.05) / (low + 0.05);
+    assert.ok(ratio >= 4.5, `${text} on ${back} is ${ratio.toFixed(2)}`);
+  }
+});
