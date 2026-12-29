@@ -21,7 +21,7 @@ Present the phone app. The only tool is prayer times for each city, from the app
 
 ### Calculation methods and known differences
 
-Keep these names (the store text uses them) and show the differences beside each, wherever it is named. Differences are for version 2.1.0.
+Keep these names (the store text uses them) and show the differences beside each, wherever it is named. Differences are for version 2.1.0, and are checked again against the released app (button condition 6).
 
 | Method | Recorded difference | Not verified |
 |---|---|---|
@@ -33,17 +33,30 @@ For every method, also say:
 
 - Prayer times may be a full hour wrong after a clock change (**not verified**).
 - Summer times in northern countries can be wrong.
-- A country picked by hand uses one fixed city and Jordan's method (read in code, not run).
+- A country picked by hand uses one fixed city, Jordan's method and «الشافعي» for العصر (read in code, not run).
+- Italy, Afghanistan and Kosovo get Jordan's method and «الشافعي» even with location on (read in code, not run). So does Kuwait (`kuwait_words.md`).
 - After travel, the old method and time zone can stay (read in code, not run).
 - In some countries المغرب may show several minutes before the official time.
 
+And for every method, these three sentences, in this order and word for word:
+
+1. Follow the official authority for prayer and fasting:
+   - «اعتمد للصلاة والصيام على مواقيت الجهة الدينية الرسمية التي تتبعها.»
+   - “For prayer and fasting, rely on the times of the official religious authority you follow.”
+2. Wait for Maghrib:
+   - «وإذا كان المغرب في التطبيق أبكر منها، فانتظر الموعد الرسمي قبل أن تصلي أو تفطر.»
+   - “If the app shows Maghrib earlier, wait for the official time before you pray or break your fast.”
+3. Pray Fajr before the official sunrise:
+   - «وإذا كان الشروق في التطبيق متأخرًا عنها، فصلِّ الفجر قبل الموعد الرسمي للشروق.»
+   - “If the app shows sunrise later, pray Fajr before the official sunrise time.”
+
 For «الشروق», «المغرب» and «الظهر», publish a dated example: date, city, app version, settings, app time, official time and source. No number goes up as an example until all of these are recorded.
 
-**Privacy** `/privacy/` — Verify against releases and store disclosures; the app's own privacy screen shows terms. Say plainly that 2.1.0, with permission, uploads names, numbers and emails from invitations to Firestore, including contacts not selected. Say that 2.1.0 sends the calculation method and العصر school to Google on «حفظ». Include purposes, recipients, effective date, location/address lookup (Apple or Google), AdMob, Firebase Analytics, performance monitoring, messaging, storage, crash reports, YouTube, email attachments and hosting logs. Retention and deletion instructions wait for the founder's decision on contacts already uploaded.
+**Privacy** `/privacy/` — Verify against releases and store disclosures; the app's own privacy screen shows terms. Until the corrected app is released, say plainly that 2.1.0, with permission, uploads names, numbers and emails from invitations to Firestore, including contacts not selected. Say that 2.1.0 sends the calculation method and العصر school to Google on «حفظ». At the release, rewrite these for the released app (button conditions 6 and 7). Include purposes, recipients, effective date, location/address lookup (Apple or Google), AdMob, Firebase Analytics, performance monitoring, messaging, storage, crash reports, YouTube, email attachments and hosting logs. Retention and deletion instructions wait for the founder's decision on contacts already uploaded.
 
 **Contact** `/contact/` — Invite reports by a visible email link to abd.alhaj.hussain@gmail.com, shown here and on the privacy page.
 
-**City prayer times** — Beside each timetable show the method, العصر rule and any high-latitude rule. Show a clear “not yet confirmed” note for the countries listed below.
+**City prayer times** — They go live only when they match the released app: the same minutes for the same city, date and settings. Beside each timetable show the method, العصر rule and any high-latitude rule. Show a clear “not yet confirmed” note for the countries listed below.
 
 ## Download buttons
 
@@ -60,7 +73,7 @@ The founder's decisions hold the exact choice; the Islamic Reviewer holds the ex
 - **Hisn al-Muslim:** all 136 chapters checked, with grading notes where scholars differ; chapter 27 sources and meanings; the broken «ﷺ» and words of respect; alternative duas without counters; the closing statement about the book; the English on returning a non-Muslim's greeting.
 - **Hajj and Umrah:** every ayah copied from Tanzil; both Umrah views named; the English corrections (the Prophet's words, Saa'i, four Umrahs, sanctity, Haram boundary, Talbiyah, ذو الحليفة, shaving supplication); Umrah timing limits and both pillar classifications; the miqat sentence after a scholar's answer.
 - **Istikhara:** explanation moved into a labelled note; disliked times; the note on «فما خاب من استخار»; both views on when the dua is said; remove «وهذا هو دعاء الاستخارة»; the two transliteration spellings; «الاستخارة»; softer consultation and outcome wording; the whole dua visible.
-- **Reminders and sharing:** al-Kahf; both views on the Friday hour; the Friday dua (Muslim 852); the night hadith's source; the complete sourced «مَنْ دَلَّ عَلَى خَيْرٍ»; no promise of reward for sharing the app.
+- **Reminders and sharing:** sharing from Hisn al-Muslim sends exactly the dua on screen, with its count and source; al-Kahf; both views on the Friday hour; the Friday dua (Muslim 852); the night hadith's source; the complete sourced «مَنْ دَلَّ عَلَى خَيْرٍ»; no promise of reward for sharing the app.
 - **Times, dates and names:** the العصر sentence without “one hour”; Hijri label and calculated-date, sunset and Arafah notes; «منتصف الليل» and Saudi العشاء notes; calculation method names; surah names, numbers and Makkah/Madinah pictures.
 - **Terms and Quran copies:** no ownership claim over Quran or hadith; Tanzil named where used; every Mushaf copy checked and any wrong one removed.
 
@@ -71,6 +84,8 @@ The founder's decisions hold the exact choice; the Islamic Reviewer holds the ex
 3. The scholar has answered on the miqat sentence «فإن أحرم بعده فعليه الفدية».
 4. A clear list of countries not yet confirmed is published: Iraq, Bahrain, Qatar, Yemen, Syria, Lebanon, Libya, Sudan, Mauritania, Somalia, Djibouti, Comoros, Tunisia (including summer), Palestine, Morocco, Kuwait, Algeria, United Arab Emirates, Jordan and Oman, plus one line for non-Arab countries. Remove a country only when the released app matches its official timetable.
 5. The founder confirms the corrected release is in both stores.
+6. Every word on the site, in both languages, that describes only 2.1.0 is replaced with words checked against the released app: the setup steps, the Kuwait paragraph (`kuwait_words.md`), the known differences and the dated examples.
+7. The released app no longer uploads contacts (checked in the released app), and the privacy words describe that release. They still say that 2.1.0 uploaded contacts, and that a phone not yet updated still can.
 
 These don't hold the buttons: the istikhara story of the burned hand, and the English “His Throne” for «كُرْسِيُّهُ».
 
@@ -92,7 +107,7 @@ Already answered, so not open: hosting is Cloudflare Pages (free); the contact e
 1. Privacy and Contact.
 2. Home without downloads, then How to use.
 3. Canonicals, sitemap, robots.txt, share image. Check keyboard, narrow phones and 200% text.
-4. City prayer times.
+4. City prayer times, live only when they match the released app.
 5. Real screenshots of the released redesign in the founder's confirmed style. Islamic Reviewer checks both languages and images.
 6. Download buttons, when every condition above is met.
 
