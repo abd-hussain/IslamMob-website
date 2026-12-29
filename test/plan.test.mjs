@@ -40,19 +40,28 @@ const corrections = {
   "Istikhara": ["disliked times", "«فما خاب من استخار»", "«وهذا هو دعاء الاستخارة»"],
   "Reminders and sharing": [
     "sharing from Hisn al-Muslim sends exactly the dua on screen, with its count and source",
-    "al-Kahf", "Muslim 852", "«مَنْ دَلَّ عَلَى خَيْرٍ»",
+    "«ما بين الجمعتين» wording, its source and gradings", "both views on the Friday hour",
+    "«إن في الجمعة لساعةً لا يوافقها مسلمٌ يسأل الله فيها خيرًا إلا أعطاه إياه» «رواه مسلم (852)»",
+    "«أقربُ ما يكون الرَّبُّ من العبدِ في جوفِ اللَّيلِ الآخِر»",
+    "«فإن استطعت أن تكون ممن يذكر الله في تلك الساعة فكن»", "«رواه الترمذي (3579) وقال: حسن صحيح غريب»",
+    "each in both languages", "«لا تنسَ فتح التطبيق لقراءة الأذكار والأدعية بعد صلاتك»",
+    "no «الختمة» or «الأذكار» in notification texts", "«مَنْ دَلَّ عَلَى خَيْرٍ»",
   ],
-  "Times, dates and names": ["“one hour”", "Hijri label", "«منتصف الليل»", "surah names"],
+  "Times, dates and names": ["“one hour”", "Hijri label", "«من المغرب إلى الفجر» (not for the two methods", "surah names"],
   "Terms and Quran copies": ["no ownership claim", "Mushaf copy checked"],
   "Calculation and qibla texts": [
     "no «لا أحد»", "«منتصف الليل» shown as the rule in use, with the note that scholars differ",
     "«تغيير طريقة الحساب قد يغيّر مواقيت الصلاة كلها، ومنها المغرب»",
     "Iraq, Lebanon, Bahrain, Kuwait and Azerbaijan, with the العصر limit",
     "«يُحسب اتجاه القبلة من موقعك»",
+    "for «الجعفري» and «معهد الجيوفيزياء، جامعة طهران», the night starts at sunset, «من غروب الشمس إلى الفجر»",
+    "the Tehran method is marked «(طريقة شيعية)», with the same العصر note as «الجعفري»",
+    "«محسوبة بأقصر طريق إلى الكعبة»", "«استقبل الكعبة نفسها»",
   ],
   "Adhan and recordings": [
     "«الصلاة خير من النوم» for الفجر only, and one الفجر recording without it",
-    "end after a complete phrase", "«لم يدخل الوقت بعد»", "istikhara recording's words checked",
+    "end after a complete phrase", "different sound and vibration", "«بقي 15 دقيقة على المغرب، لم يدخل الوقت بعد»",
+    "«وإذا سافرت فافتح التطبيق لتتحدّث المواقيت»", "istikhara recording's words checked",
   ],
 };
 
@@ -151,7 +160,7 @@ test("every difference bullet is there", () => {
     ["a full hour wrong after a clock change", "not verified"],
     [
       "one clock for all days, so days across a clock change are an hour wrong (read in code, not run)",
-      "approved Google Play month-times sentence",
+      "approved Google Play month-times sentence, in both languages", "don't write a new one",
     ],
     ["Summer times in northern countries can be wrong"],
     [
@@ -222,6 +231,8 @@ test("the privacy page says what 2.1.0 collects and is rewritten at the release"
   has(privacy, [
     "uploads names, numbers and emails from invitations to Firestore, including contacts not selected",
     "sends the calculation method and العصر school to Google on «حفظ»",
+    "Google's ads may use the phone's location",
+    "ads and statistics can estimate it even when the place is chosen by hand",
     "At the release, rewrite these for the released app",
     "Apple or Google",
     "AdMob",
