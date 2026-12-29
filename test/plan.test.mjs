@@ -44,10 +44,10 @@ const corrections = {
     "«إن في الجمعة لساعةً لا يوافقها مسلمٌ يسأل الله فيها خيرًا إلا أعطاه إياه» «رواه مسلم (852)»",
     "«أقربُ ما يكون الرَّبُّ من العبدِ في جوفِ اللَّيلِ الآخِر»",
     "«فإن استطعت أن تكون ممن يذكر الله في تلك الساعة فكن»", "«رواه الترمذي (3579) وقال: حسن صحيح غريب»",
-    "each in both languages", "«لا تنسَ فتح التطبيق لقراءة الأذكار والأدعية بعد صلاتك»",
+    "each in both languages", "all three reminders shown in full on a real Android phone", "«لا تنسَ فتح التطبيق لقراءة الأذكار والأدعية بعد صلاتك»",
     "no «الختمة» or «الأذكار» in notification texts", "«مَنْ دَلَّ عَلَى خَيْرٍ»",
   ],
-  "Times, dates and names": ["“one hour”", "Hijri label", "«من المغرب إلى الفجر» (not for the two methods", "surah names"],
+  "Times, dates and names": ["“one hour”", "Hijri label", "Malik's view beside «أيام البيض»", "«عاشوراء» named only with no fasting words", "«من المغرب إلى الفجر» (not for the two methods", "surah names"],
   "Terms and Quran copies": ["no ownership claim", "Mushaf copy checked"],
   "Calculation and qibla texts": [
     "no «لا أحد»", "«منتصف الليل» shown as the rule in use, with the note that scholars differ",
@@ -122,7 +122,9 @@ test("city prayer times go live only when they match the released app", () => {
 
 test("both views on العصر, and never a change of one hour", () => {
   has(plan, ["Abu Yusuf and Muhammad ibn al-Hasan", "twice the length", "Never say the choice changes العصر by one hour"]);
-  assert.doesNotMatch(plan, /بساعة واحدة/);
+  const fixedGap = /بساعة واحدة|(?:Asr|العصر)[^.\n]{0,60}(?:by (?:one|an|1) hour|exactly (?:one|an|1) hour)/i;
+  assert.match("Changing Asr moves it by one hour.", fixedGap);
+  assert.doesNotMatch(plan.replace("Never say the choice changes العصر by one hour.", ""), fixedGap);
 });
 
 test("each named method has its differences and what is not verified", () => {
@@ -159,8 +161,8 @@ test("every difference bullet is there", () => {
   const expected = [
     ["a full hour wrong after a clock change", "not verified"],
     [
-      "one clock for all days, so days across a clock change are an hour wrong (read in code, not run)",
-      "approved Google Play month-times sentence, in both languages", "don't write a new one",
+      "one clock for all days across a clock change (not verified on a phone)",
+      "approved Google Play month-times sentence, in both languages", "Don't write a new one",
     ],
     ["Summer times in northern countries can be wrong"],
     [
@@ -168,7 +170,7 @@ test("every difference bullet is there", () => {
       "«وإن لم يكن بلدك في القائمة فلا تعتمد على المواقيت»",
       "“If your country is not on the list, do not rely on the times”",
     ],
-    ["picked by hand uses the phone's clock, so faraway countries show wrong times"],
+    ["picked by hand uses the phone's clock, so faraway countries may show wrong times"],
     ["Italy, Afghanistan and Kosovo", "So does Kuwait"],
     ["After travel, the old method and time zone can stay"],
     [
@@ -183,7 +185,7 @@ test("every difference bullet is there", () => {
 test("each named method keeps its recorded difference", () => {
   const rows = section("Calculation methods").split("\n").filter((line) => line.startsWith("| "));
   const expected = [
-    ["Umm al-Qura", "العشاء 90 minutes after المغرب, the calendar 120"],
+    ["Umm al-Qura", "with the minute settings unchanged", "the app shows العشاء 90 minutes after المغرب. The Umm al-Qura calendar shows 120"],
     ["Egypt's Survey Authority", "Cairo: الظهر 2 minutes late", "Comparison date"],
     ["Jordan's Ministry of Awqaf", "المغرب 3 minutes early, الشروق 7 minutes late", "Comparison date"],
   ];
@@ -243,4 +245,18 @@ test("the privacy page says what 2.1.0 collects and is rewritten at the release"
     "hosting logs",
     "wait for the founder's decision on contacts already uploaded",
   ]);
+});
+
+test("Marketing can find both languages and distinguish open decisions from facts", () => {
+  const methods = section("Calculation methods");
+  has(methods, [
+    "وقد يظهر الخطأ مسبقًا في جدول الشهر للأيام التالية لتغيير الساعة.",
+    "The monthly timetable can already show the wrong hour for dates after the next clock change.",
+    "قارن أولًا المغرب والعشاء", "First check local official Maghrib and Isha times.",
+    "may not include them", "Fully close and reopen the app twice", "Before Save",
+  ]);
+  assert.doesNotMatch(methods, /not quoted here yet|matches Kuwait's official calendar/i);
+  has(section("Waiting for the founder"), ["block uploads", "retention and deletion", "Pending facts"]);
+  has(section("For Marketing"), ["Write now", "Wait", "Islamic review"]);
+  assert.doesNotMatch(plan, /(?:publish|enable|show) (?:the )?download buttons (?:now|before|immediately)/i);
 });
