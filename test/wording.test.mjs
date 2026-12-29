@@ -42,12 +42,17 @@ test("the Umm al-Qura label is about the date, not the prayer times", () => {
 // The two views on Asr are the Sunni ones only, and the page also offers «الجعفري».
 test("the two views on Asr are said to be the Sunni schools'", () => {
   assert.match(read("index.html"), /وللعصر قولان عند المذاهب السنّية الأربعة:/);
-  assert.match(read("en/index.html"), /Among the four Sunni schools there are two views on Asr\./);
+  assert.match(read("en/index.html"), /Among the four Sunni schools there are two views on when Asr begins\. For the majority/);
 });
 
 // Six times in a row on a narrow phone, without cutting a prayer name in two.
 test("the drawn times take the width of their names", () => {
   assert.match(read("css/site.css"), /\.times li \{ flex: 1 0 auto;/);
+});
+
+// The countdown must fit the drawn screen with 200% text on a 320px phone.
+test("the large digits are limited by the screen width", () => {
+  assert.match(read("css/site.css"), /\.digits \{ font-size: min\(3\.75rem, 18vw\);/);
 });
 
 test("production does not build while the wording is unapproved", () => {

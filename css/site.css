@@ -56,7 +56,8 @@ p { margin: 0 0 1rem; }
 .screen .note { margin-top: auto; }
 .screen-times { padding-top: 0; }
 .screen-head { background: var(--teal); color: var(--white); margin-inline: -.5rem; padding: 1.5rem .5rem .75rem; border-radius: 0 0 var(--round) var(--round); }
-.digits { font-size: 3.75rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+/* 18vw: with 200% text on a 320px phone, 3.75rem is wider than the drawn screen. */
+.digits { font-size: min(3.75rem, 18vw); font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
 /* Columns as wide as their words, so a prayer name never breaks; large text wraps to a second row. */
 .screen .times { display: flex; flex-wrap: wrap; gap: .15rem; margin-block: 1rem; font-size: .75rem; }
 .times li { flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; padding: .5rem .1rem; border-radius: .6rem; }
