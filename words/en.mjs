@@ -51,7 +51,7 @@ export default {
       "Version 2.1.0 has known differences. In Ramadan, the Umm al-Qura calendar sets Isha in Saudi Arabia two hours (120 minutes) after Maghrib. Version 2.1.0 of the app shows it 90 minutes after Maghrib, half an hour before the calendar's time.",
       "Summer times in northern countries can be wrong, and times may be an hour off after a clock change (not verified).",
       "If you pick your country by hand, times are calculated for one fixed city, which may be far from you, and with Jordan's method even for another country. Known differences of Jordan's method in Amman: Maghrib is three minutes before the official time and sunrise seven minutes after it. For prayer and fasting, rely on the times of the official religious authority you follow. If the app shows Maghrib earlier, wait for the official time before you pray or break your fast. If your country is not on the list, do not rely on the times.",
-      "Among the four Sunni schools there are two views on Asr. For the majority, including Abu Yusuf and Muhammad, it starts when an object's shadow equals its length, beyond its noon shadow: the “Shafi” choice in the app. In Abu Hanifa's well-known view it starts when the shadow is twice the length, beyond the noon shadow, so later: the “Hanafi” choice.",
+      "Among the four Sunni schools there are two views on when Asr begins. For the majority, including Abu Yusuf and Muhammad, it starts when an object's shadow equals its length, beyond its noon shadow: the “Shafi” choice in the app. In Abu Hanifa's well-known view it starts when the shadow is twice the length, beyond the noon shadow, so later: the “Hanafi” choice.",
     ] },
     { q: "Is there a version for the browser?", a: "No. IslamMob is a phone app." },
   ],
