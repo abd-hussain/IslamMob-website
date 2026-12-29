@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
-import { checkRelease } from "../build.mjs";
+import { checkRelease, wordingApproved } from "../build.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
@@ -88,6 +88,23 @@ test("the two views on Asr are said to be the Sunni schools'", () => {
   assert.match(read("index.html"), /وللعصر قولان عند المذاهب السنّية الأربعة:/);
   assert.match(read("en/index.html"), /Among the four Sunni schools there are two views on when Asr begins\. For the majority/);
 });
+
+// «الجعفري» changes the method only, and Asr stays on a Sunni rule. The founder decided to
+// say so beside each invitation to choose it. The Islamic Reviewer's sentence goes here,
+// word for word; while one is missing, the wording cannot be marked approved.
+const asrLimit = {
+  "index.html": { invitation: "ويمكنك اختيار «الجعفري» من طرق الحساب.", note: "" },
+  "en/index.html": { invitation: "you can choose “Jaafari” from the calculation methods.", note: "" },
+};
+
+for (const [file, { invitation, note }] of Object.entries(asrLimit)) {
+  test(`${file}: the Asr limit of «الجعفري» is beside both invitations, or production stays blocked`, () => {
+    if (!note) return assert.equal(wordingApproved, false, "the «الجعفري» Asr sentence is missing");
+    for (const section of [firstStep(file), answerTo(file, needed[file].question)]) {
+      assert.ok(plain(section).includes(`${invitation} ${note}`));
+    }
+  });
+}
 
 // Six times in a row on a narrow phone, without cutting a prayer name in two.
 test("the drawn times take the width of their names", () => {
