@@ -39,6 +39,17 @@ test("the Umm al-Qura label is about the date, not the prayer times", () => {
   assert.match(plain(read("en/index.html")), /refers to the Hijri date only, not to the prayer times/);
 });
 
+// The two views on Asr are the Sunni ones only, and the page also offers «الجعفري».
+test("the two views on Asr are said to be the Sunni schools'", () => {
+  assert.match(read("index.html"), /وللعصر قولان عند المذاهب السنّية الأربعة:/);
+  assert.match(read("en/index.html"), /Among the four Sunni schools there are two views on Asr\./);
+});
+
+// Six times in a row on a narrow phone, without cutting a prayer name in two.
+test("the drawn times take the width of their names", () => {
+  assert.match(read("css/site.css"), /\.times li \{ flex: 1 0 auto;/);
+});
+
 test("production does not build while the wording is unapproved", () => {
   assert.throws(() => checkRelease("main", false), /not approved/);
   assert.doesNotThrow(() => checkRelease("main", true));
