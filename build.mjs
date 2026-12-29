@@ -134,7 +134,7 @@ ${list(w.also, (a) => `    <li>${text(a)}</li>`)}
 <div class="wrap">
   <h2 id="how">${esc(w.howTitle)}</h2>
   <ol class="tiles steps">
-${list(w.steps, (step) => `    <li><h3>${esc(step.title)}</h3><p>${text(step.text)}</p></li>`)}
+${list(w.steps, (step) => `    <li><h3>${esc(step.title)}</h3>${[step.text].flat().map((p) => `<p>${text(p)}</p>`).join("")}</li>`)}
   </ol>
 </div>
 </section>
@@ -194,12 +194,28 @@ export const pages = { "index.html": ar, "en/index.html": en };
 // Cloudflare Pages serves the nearest 404.html; without one it answers every address with the home page.
 export const notFoundPages = { "404.html": ar, "en/404.html": en };
 
-// Only these are published: never docs/, test/, words/ or this file.
-export function publish(to) {
+// Only these files are published: never docs/, test/, words/ or this file. Add a new file here.
+export const publicFiles = ["404.html", "css/site.css", "en/404.html", "en/index.html", "img/star.svg", "index.html"];
+
+// A link could lead to any file on the build machine, so every part of the path is checked.
+function mustBeRegular(root, file) {
+  const parts = file.split("/");
+  parts.forEach((_, i) => {
+    const stat = fs.lstatSync(path.join(root, ...parts.slice(0, i + 1)));
+    const right = i === parts.length - 1 ? stat.isFile() : stat.isDirectory();
+    if (!right) throw new Error(`Not published, not a regular file: ${file}`);
+  });
+}
+
+export function publish(to, { branch, root = import.meta.dirname } = {}) {
+  for (const file of publicFiles) mustBeRegular(root, file);
   fs.rmSync(to, { recursive: true, force: true });
-  for (const name of ["index.html", "404.html", "en", "css", "img"]) {
-    fs.cpSync(path.join(import.meta.dirname, name), path.join(to, name), { recursive: true });
+  for (const file of publicFiles) {
+    fs.mkdirSync(path.join(to, path.dirname(file)), { recursive: true });
+    fs.copyFileSync(path.join(root, file), path.join(to, file));
   }
+  // Only production may be found by search engines. Cloudflare Pages reads _headers.
+  if (branch !== "main") fs.writeFileSync(path.join(to, "_headers"), "/*\n  X-Robots-Tag: noindex\n");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -208,5 +224,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const write = (file, html) => fs.writeFileSync(path.join(import.meta.dirname, file), html);
   for (const [file, words] of Object.entries(pages)) write(file, render(words));
   for (const [file, words] of Object.entries(notFoundPages)) write(file, renderNotFound(words));
-  publish(path.join(import.meta.dirname, "dist"));
+  publish(path.join(import.meta.dirname, "dist"), { branch: process.env.CF_PAGES_BRANCH });
 }

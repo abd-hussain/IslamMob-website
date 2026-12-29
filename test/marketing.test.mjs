@@ -13,7 +13,14 @@ const has = (text, phrases) => {
 test("the tasbeeh targets are decided, not open", () => {
   has(line("- **Tasbeeh"), ["eight entries without a hadith for 100 show no target and only count up"]);
   assert.doesNotMatch(plan, /tasbeeh targets|eight targets/i);
-  has(line("- **Arafah hadiths, forgiveness dua**"), ["two Arafah hadiths and that dua's reward are open"]);
+});
+
+test("only the two contact questions are open", () => {
+  const open = plan.split("**Open decisions**")[1].split("\n\n")[0].split("\n").filter((l) => l.startsWith("- "));
+  assert.deepEqual(open.map((l) => l.match(/^- \*\*(.+?)\*\*/)[1]), [
+    "What to do with contacts already uploaded",
+    "Contact uploads in the new version",
+  ]);
 });
 
 test("what the new version does about contact uploading is open", () => {

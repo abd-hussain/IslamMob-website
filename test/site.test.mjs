@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { notFoundPages, origin, pages as built, publish, render, renderNotFound } from "../build.mjs";
+import { notFoundPages, origin, pages as built, publicFiles, publish, render, renderNotFound } from "../build.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
@@ -30,17 +30,49 @@ for (const [file, words] of Object.entries(notFoundPages)) {
   });
 }
 
-test("the published folder holds the site and nothing else", () => {
-  const to = fs.mkdtempSync(path.join(os.tmpdir(), "islammob-site-"));
+const temporary = (run) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "islammob-site-"));
   try {
-    publish(to);
-    const published = fs.readdirSync(to, { recursive: true }).map(String).filter((f) => fs.statSync(path.join(to, f)).isFile());
-    const expected = ["404.html", "css/site.css", "en/404.html", "en/index.html", "img/star.svg", "index.html"];
-    assert.deepEqual(published.map((f) => f.split(path.sep).join("/")).sort(), expected);
+    run(dir);
   } finally {
-    fs.rmSync(to, { recursive: true, force: true });
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+};
+const filesIn = (dir) => fs.readdirSync(dir, { recursive: true }).map(String)
+  .filter((f) => fs.statSync(path.join(dir, f)).isFile()).map((f) => f.split(path.sep).join("/")).sort();
+
+test("production publishes the approved files and nothing else", () => temporary((to) => {
+  publish(to, { branch: "main" });
+  assert.deepEqual(filesIn(to), ["404.html", "css/site.css", "en/404.html", "en/index.html", "img/star.svg", "index.html"]);
+}));
+
+test("dev and unnamed branches are kept out of search", () => {
+  for (const branch of ["dev", "a-preview", undefined]) {
+    temporary((to) => {
+      publish(to, { branch });
+      assert.equal(fs.readFileSync(path.join(to, "_headers"), "utf8"), "/*\n  X-Robots-Tag: noindex\n");
+    });
   }
 });
+
+test("a file nobody approved stays out, and a link is refused", () => temporary((copy) => temporary((to) => {
+  for (const file of publicFiles) fs.cpSync(path.join(root, file), path.join(copy, file));
+  fs.writeFileSync(path.join(copy, "en", "notes.txt"), "private");
+  publish(to, { branch: "main", root: copy });
+  assert.deepEqual(filesIn(to), [...publicFiles].sort());
+
+  // A linked file.
+  fs.rmSync(path.join(copy, "index.html"));
+  fs.symlinkSync(path.join(copy, "en", "notes.txt"), path.join(copy, "index.html"));
+  assert.throws(() => publish(to, { root: copy }), /not a regular file: index\.html/);
+  fs.rmSync(path.join(copy, "index.html"));
+  fs.cpSync(path.join(root, "index.html"), path.join(copy, "index.html"));
+
+  // A linked folder.
+  fs.renameSync(path.join(copy, "css"), path.join(copy, "elsewhere"));
+  fs.symlinkSync(path.join(copy, "elsewhere"), path.join(copy, "css"));
+  assert.throws(() => publish(to, { root: copy }), /not a regular file: css\/site\.css/);
+})));
 
 test("both languages have the same parts, with nothing left empty", () => {
   const shape = (value) => {

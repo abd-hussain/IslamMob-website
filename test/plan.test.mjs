@@ -34,9 +34,16 @@ const corrections = {
   "Morning and evening azkar": ["evening wording", "vowel mark", "Muslim 2692", "«حَسْبِيَ اللهُ»"],
   "After prayer": ["«النَّارِ»", "Tanzil", "remove «ٱللَّهُمَّ تَقَبَّلْ»"],
   "Adhan dua and tashahhud": ["«وأن محمدًا»", "«وبمحمدٍ رسولًا»", "«وابعثه»", "«عِبَادِ اللهِ»"],
-  "Tasbeeh": ["tahlil", "«عشرًا»", "all wording checked"],
+  "Tasbeeh": [
+    "tahlil", "«عشرًا»", "all wording checked",
+    "«اللَّهُمَّ اغْفِرْ لِي، اللَّهُمَّ ارْحَمْنِي، اللَّهُمَّ ارْزُقْنِي»", "use the dua from Sahih Muslim with its own reward",
+  ],
   "Hisn al-Muslim": ["all 136 chapters", "grading notes", "without counters"],
-  "Hajj and Umrah": ["Tanzil", "both Umrah views", "miqat sentence"],
+  "Hajj and Umrah": [
+    "Tanzil", "both Umrah views", "miqat sentence",
+    "«معاشر الناس، أتاني جبرائيل آنفاً… وضمن عنهم التبعات» is removed",
+    "«خير الدعاء دعاء يوم عرفة» stays, with its gradings",
+  ],
   "Istikhara": ["disliked times", "«فما خاب من استخار»", "«وهذا هو دعاء الاستخارة»"],
   "Reminders and sharing": [
     "sharing from Hisn al-Muslim sends exactly the dua on screen, with its count and source",
@@ -81,7 +88,7 @@ test("each condition for the buttons is there", () => {
     ["countries not yet confirmed", "one line for non-Arab countries", "matches its official timetable"],
     ["founder confirms", "both stores"],
     ["in both languages, that describes only 2.1.0 is replaced", "released app", "Kuwait paragraph"],
-    ["released app no longer uploads contacts", "privacy words describe that release", "not yet updated still can"],
+    ["**Open**", "released app no longer uploads contacts","privacy words describe that release", "not yet updated still can"],
   ];
   assert.equal(conditions.length, expected.length);
   expected.forEach((phrases, i) => has(conditions[i], phrases));
@@ -140,7 +147,7 @@ test("the Hijri label and the sacred text rule are there", () => {
 });
 
 test("what waits for the founder is marked", () => {
-  has(section("Waiting for the founder"), ["web address", "print and riwayah", "contacts already uploaded"]);
+  has(section("Waiting for the founder"), ["Required updates: answered, not open", "stay open unless the fault is in them", "web address","print and riwayah", "contacts already uploaded"]);
 });
 
 test("the minute figures of Cairo and Amman wait for a dated record", () => {
