@@ -73,6 +73,7 @@ const corrections = {
   ],
   "Hajj and Umrah": [
     "the pilgrim chooses the type of Hajj and sees its steps in that type's order",
+    "the English فدية condition, “If he passes it without entering Ihram”, is corrected to match the Arabic «وإن أحرم بعده فعليه الفدية» (founder, 30 December; exact English from the Islamic Reviewer)",
     "Tanzil, with surah and number", "both Umrah views", "miqat sentence after a scholar's answer",
     "seventeen disputed rulings", "stoning times", "the qarin’s sa‘i", "idtiba‘", "farewell tawaf",
     "fasting during Tashriq", "women’s gloves", "face covering", "Jamarat order",
@@ -150,6 +151,7 @@ test("every other decided correction has its own tick line", () => {
     [
       "Hijri date the selected country announced", "choose the authority",
       "Leave out the authorities of Sanaa, the Kurdistan Region, Libya's second fatwa committee, Djibouti and Comoros until confirmed; Djibouti and Comoros show Umm al-Qura with its label.",
+      "Add neither of Yemen's two authorities and neither of Libya's yet.",
     ],
     [
       "Remove the blanket disclaimer from the app's terms",
@@ -276,18 +278,17 @@ test("every difference bullet is there", () => {
     .split("\n")
     .filter((line) => line.startsWith("- "));
   const expected = [
-    ["a full hour wrong after a clock change", "not verified"],
+    ["«بعد تغيير الساعة قد تخطئ المواقيت ساعة كاملة أو أكثر.»", "“After a clock change, times may be off by an hour or more.” (not verified on a phone)"],
     [
       "one clock for all days across a clock change (not verified on a phone)",
       "approved Google Play month-times sentence, in both languages", "Don't write a new one",
     ],
     ["Summer times in northern countries can be wrong"],
     [
-      "one fixed city, Jordan's method and «الشافعي»",
+      "A country picked by hand (read in code, not run): use text 3 of `confirmed_texts.md` whole, in both languages. With it, require",
       "«وإن لم يكن بلدك في القائمة فلا تعتمد على المواقيت»",
       "“If your country is not on the list, do not rely on the times”",
     ],
-    ["picked by hand uses the phone's clock, so faraway countries may show wrong times"],
     ["Italy, Afghanistan and Kosovo", "So does Kuwait"],
     ["After travel, the saved method, Asr school and time zone stay"],
     [
