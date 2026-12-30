@@ -1,5 +1,14 @@
 // Home page words. Edit here, then run:  node build.mjs
 // Draft words. The Marketing Manager's final words replace these; keep the same keys.
+// Used on the home page and in the privacy policy, so written once.
+const location = "the app uses it to calculate prayer times, and it may be sent to Apple or Google to find the name of the place.";
+const save = "In version 2.1.0, when you tap “Save” in “Prayer Calculation Settings” while online, the app sends Google all your prayer calculation settings, including the calculation method and your chosen school for Asr. They can reveal your religious school.";
+const adsLocation = "Google's ads may use your phone's location, and ads and statistics can estimate where you are even if you chose the place by hand.";
+const contacts = "in version 2.1.0, if you open the invite friends screen and allow access to contacts, the app uploads their names, numbers and email addresses to Firebase servers, including people you did not select.";
+const youtube = "Some content inside the app is shown from YouTube, a Google service, which may collect data when you open it.";
+const website = "no cookies and no trackers. The hosting company may log visits to the site.";
+const sentence = (words) => words[0].toUpperCase() + words.slice(1);
+
 export default {
   lang: "en", dir: "ltr", path: "/en/",
   other: { lang: "ar", path: "/", name: "العربية" },
@@ -62,17 +71,45 @@ export default {
   ],
   privacyTitle: "Privacy in plain words",
   privacy: [
-    "Location: the app uses it to calculate prayer times, and it may be sent to Apple or Google to find the name of the place.",
-    "In version 2.1.0, when you tap “Save” in “Prayer Calculation Settings” while online, the app sends Google all your prayer calculation settings, including the calculation method and your chosen school for Asr. They can reveal your religious school.",
-    "Google's ads may use your phone's location, and ads and statistics can estimate where you are even if you chose the place by hand.",
+    `Location: ${location}`,
+    save,
+    adsLocation,
     "The app shows ads from Google AdMob, and uses Google's Firebase services for usage statistics, crash reports, performance measurement, messages and the Mushaf download.",
-    "Contacts: in version 2.1.0, if you open the invite friends screen and allow access to contacts, the app uploads their names, numbers and email addresses to Firebase servers, including people you did not select.",
-    "Some content inside the app is shown from YouTube, a Google service, which may collect data when you open it.",
-    "This website: no cookies and no trackers. The hosting company may log visits to the site.",
+    `Contacts: ${contacts}`,
+    youtube,
+    `This website: ${website}`,
   ],
-  privacyNote: "This is a summary. The full privacy policy page is being prepared.",
+  privacyNote: "Read the privacy policy",
   drawingLabel: "Drawing of the screen",
   notFound: { title: "IslamMob: page not found", heading: "Page not found", text: "The address may have changed or been mistyped.", home: "Go to the home page" },
   contactTitle: "Contact us",
   contactText: "Found a mistake, or have a suggestion? Write to us:",
+  // Draft: the Marketing Manager's final words replace these.
+  policy: {
+    path: "/en/privacy/",
+    title: "IslamMob: privacy policy",
+    description: "What IslamMob 2.1.0 sends from your phone: contacts, location, prayer settings, ads and statistics. Also what this website collects.",
+    heading: "Privacy policy",
+    updated: "Last updated: 30 December 2026",
+    intro: "This page is about the IslamMob app, version 2.1.0, on iPhone and Android, and about this website.",
+    sections: [
+      { title: "Contacts", text: [sentence(contacts), "If you do not want this, do not allow the app to access your contacts."] },
+      { title: "Location", text: [`Your location: ${location}`] },
+      { title: "Prayer calculation settings", text: [save, "These settings also include the time zone, the minutes you add and the high-latitude rule."] },
+      { title: "Ads", text: ["The app shows ads from Google AdMob. Google may receive data about your phone, such as its IP address and device information.", adsLocation] },
+      { title: "Usage statistics", text: ["The app uses Google's Firebase Analytics, and sends it the screens you open and some of what you do, such as choosing a language or a Mushaf and changing prayer reminders."] },
+      { title: "Crashes and performance", text: ["The app includes Google's Firebase Crashlytics, which may send crash reports, and the app has no setting to turn it off.", "It also includes Google's Firebase Performance Monitoring, which may collect data about the app's speed."] },
+      { title: "Messages and the Mushaf download", text: ["The app's messages reach you through Google's Firebase Cloud Messaging, which uses an identifier for the copy of the app on your phone.", "The app reads the list of Mushafs, and whether it needs an update, from Firebase servers, and downloads the Mushaf from them."] },
+      { title: "YouTube", text: [youtube] },
+      { title: "Reports and suggestions", text: ["Sending a report or suggestion from the app opens your phone's email app. What you write and the pictures you attach reach us by email, with your email address."] },
+      { title: "This website", text: [sentence(website)] },
+    ],
+  },
+  contact: {
+    path: "/en/contact/",
+    title: "IslamMob: contact us",
+    description: "Email IslamMob if you found a mistake in the app or on this website, or if you have a suggestion or a question.",
+    heading: "Contact us",
+    text: ["If your message is about prayer times, tell us your city and the date.", "When you write to us, we receive your email address and your message."],
+  },
 };

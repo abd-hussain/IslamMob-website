@@ -107,6 +107,13 @@ p { margin: 0 0 1rem; }
 details { background: var(--white); border: 1px solid var(--line); border-radius: var(--round); margin-bottom: .75rem; }
 summary { cursor: pointer; padding: 1rem; font-weight: 600; }
 .missing { padding-block: 4rem; }
+/* Privacy, contact and the footer links */
+.page { padding-block: 2.5rem; }
+.page h1 { font-size: clamp(1.75rem, 1.2rem + 3vw, 3rem); }
+.page h2 { font-size: 1.35rem; margin-top: 2rem; }
+.address { font-size: 1.25rem; }
+.links { display: flex; flex-wrap: wrap; column-gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.links a { display: inline-block; padding-block: .4rem; }
 details p { margin: 0; padding: 0 1rem 1rem; }
 footer { background: var(--white); border: 0; }
 
