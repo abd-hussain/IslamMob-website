@@ -15,23 +15,13 @@ test("the tasbeeh targets are decided, not open", () => {
   assert.doesNotMatch(plan, /tasbeeh targets|eight targets/i);
 });
 
-test("only the two contact questions are open", () => {
-  const open = plan.split("**Open decisions**")[1].split("\n\n")[0].split("\n").filter((l) => l.startsWith("- "));
-  assert.deepEqual(open.map((l) => l.match(/^- \*\*(.+?)\*\*/)[1]), [
-    "What to do with contacts already uploaded",
-    "Contact uploads in the new version",
+test("contact decisions are settled but implementation still needs checking", () => {
+  has(plan, [
+    "declined to block uploads from 2.1.0", "unticked box explaining the purpose and duration",
+    "Implementation is **not verified**", "decision on contacts already uploaded is complete",
+    "exact retention and deletion terms are **not verified**",
   ]);
-});
-
-test("what the new version does about contact uploading is open", () => {
-  const open = plan.split("**Open decisions**")[1].split("\n\n")[0];
-  const contacts = open.split("\n").find((l) => l.startsWith("- **Contact uploads in the new version**")) ?? "";
-  has(contacts, [
-    "— open.",
-    "block uploads from the store app now was answered “no”",
-    "“no i need to keep it even for the new version , ask me why seperatly”",
-    "Waits: the new version's contact wording and button condition 7",
-  ]);
+  assert.doesNotMatch(plan, /contacts?.*(?:— open|founder's answer)|\*\*Open decisions\*\*/i);
 });
 
 test("Marketing knows which Home text to draft now", () => {
@@ -39,6 +29,10 @@ test("Marketing knows which Home text to draft now", () => {
     "Draft now", "prayer times, adhan reminders, Quran, post-prayer azkar, tasbeeh, istikhara and Hijri calendar",
     "free with ads", "without downloads", "Hisn al-Muslim",
   ]);
-  has(line("| Privacy"), ["New version's contacts: the founder's answer"]);
+  has(line("| Privacy"), ["Verified 2.1.0 facts", "recorded decision", "released app"]);
+  has(line("| Contact"), ["Yes, all of it", "Nothing"]);
+  has(line("| How to use"), ["Qualified 2.1.0 instructions", "full prayer-time warnings", "Mushaf names: the founder's print and riwayah"]);
+  has(line("| Method warnings"), ["Hold all unsupported figures", "dated evidence"]);
+  has(line("| Download buttons"), ["| No |", "Every condition"]);
   assert.doesNotMatch(plan, /the founder's reason/);
 });
