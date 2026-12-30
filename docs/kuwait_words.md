@@ -6,7 +6,7 @@ From the Islamic Reviewer (29 December 2026). **On the pages in this branch** (`
 - Add Kuwait to the Sunni and «الجعفري» sentence, in both languages. A later decision adds Azerbaijan.
 - Tell people in Kuwait to choose «الكويت», with the warning text. This final answer replaces the earlier "wait for the official comparison".
 
-The warning used is the last sentence of the reviewer's paragraph. A separate sentence about checking Maghrib first was not found in either language. Don't write one here: ask the Islamic Reviewer.
+Before the instruction to switch, the paragraph holds two more sentences (30 December): the compare-first warning, copied from the table in `plan.md`, and the notice about what "Save" sends to Google. The notice is the Website Developer's wording and waits for the Islamic Reviewer's check. So do the minute figures in the warning: `plan.md` also asks for a dated record before numbers.
 
 ## Where they are
 - **Kuwait paragraph:** step 1 of the setup instructions, directly after its first sentence. Kuwait is no longer in that step's list of exceptions.
@@ -16,10 +16,10 @@ The warning used is the last sentence of the reviewer's paragraph. A separate se
 - **"Not yet confirmed" list:** the pages don't have one yet. When it is written, Kuwait is on it, in both languages.
 
 ## Kuwait paragraph, Arabic
-> في الكويت، يستخدم الإصدار 2.1.0 طريقة حساب الأردن تلقائيًا، حتى مع تفعيل الموقع. إن كنت تتبع المواقيت الرسمية في الكويت، فاختر «الكويت» من «طريقة الحساب» في «حساب مواقيت الصلاة»، ثم اضغط «حفظ». ولم نتأكد بعد من مطابقة مواقيت التطبيق للتقويم الرسمي، فاعتمد في الصلاة والصيام تقويم الجهة الدينية الرسمية التي تتبعها.
+> في الكويت، يستخدم الإصدار 2.1.0 طريقة حساب الأردن تلقائيًا، حتى مع تفعيل الموقع. قارن أولًا المغرب والعشاء بالتقويم الرسمي المحلي، فتغيير الطريقة إلى «الكويت» يقدّم المغرب أربع دقائق والعشاء دقيقتين أو ثلاثًا تقريبًا. في الإصدار 2.1.0، حين تضغط «حفظ» في «حساب مواقيت الصلاة»، يرسل التطبيق ما اخترته إلى Google: كل إعدادات حساب المواقيت، ومنها طريقة الحساب وقول العصر. إن كنت تتبع المواقيت الرسمية في الكويت، فاختر «الكويت» من «طريقة الحساب» في «حساب مواقيت الصلاة»، ثم اضغط «حفظ». ولم نتأكد بعد من مطابقة مواقيت التطبيق للتقويم الرسمي، فاعتمد في الصلاة والصيام تقويم الجهة الدينية الرسمية التي تتبعها.
 
 ## Kuwait paragraph, English
-> In Kuwait, version 2.1.0 automatically uses Jordan's calculation method, even with location on. If you follow Kuwait's official times, choose "Kuwait" under "Calculation Method" in "Prayer Calculation Settings", then tap "Save". We have not yet confirmed that the app's times match the official calendar, so for prayer and fasting use the calendar of the official religious authority you follow.
+> In Kuwait, version 2.1.0 automatically uses Jordan's calculation method, even with location on. First check local official Maghrib and Isha times. Switching to Kuwait moves Maghrib four minutes earlier and Isha about two or three minutes earlier. In version 2.1.0, when you tap “Save” in “Prayer Calculation Settings”, the app sends your choices to Google: all the calculation settings, including the calculation method and the Asr view. If you follow Kuwait's official times, choose "Kuwait" under "Calculation Method" in "Prayer Calculation Settings", then tap "Save". We have not yet confirmed that the app's times match the official calendar, so for prayer and fasting use the calendar of the official religious authority you follow.
 
 ## Sunni sentence, Arabic
 > في العراق ولبنان والبحرين والكويت وأذربيجان يختار التطبيق طريقة سنّية، ويمكنك اختيار «الجعفري» من طرق الحساب.
