@@ -9,9 +9,11 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const lines = read("docs/confirmed_texts.md").split("\n").filter((l) => l.startsWith("> ")).map((l) => l.slice(2));
 const [arabic, english, adsArabic, adsEnglish] = lines;
 
-test("texts 1 and 6 are recorded in both languages; text 1 is the plan's row", () => {
+test("texts 1 and 6 are recorded in both languages and are word for word in the plan", () => {
   assert.equal(lines.length, 4);
-  assert.ok(read("docs/plan.md").includes(`| ${arabic} | ${english} |`));
+  const plan = read("docs/plan.md");
+  assert.ok(plan.includes(`| ${arabic} | ${english} |`));
+  assert.ok(plan.includes(`«${adsArabic}» and “${adsEnglish}”`));
 });
 
 for (const [file, question, words] of [
