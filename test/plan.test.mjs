@@ -145,6 +145,11 @@ test("every other decided correction has its own tick line", () => {
     ["Block the forbidden ad types", "no ads if the ad setup fails", "wait 24 hours"],
     ["«اللَّهُمَّ أَعِنِّي", "«يُقال قبل السلام أو بعده، على خلاف بين العلماء»"],
     ["Hijri date the selected country announced", "choose the authority"],
+    [
+      "Remove the blanket disclaimer from the app's terms",
+      "«نحن لسنا مسؤولين عن أي أضرار ناجمة عن استخدام التطبيق أو عدم القدرة على استخدامه.»",
+      "“We are not liable for any damages arising from the use or inability to use the app.”",
+    ],
   ];
   assert.equal(lines.length, expected.length);
   lines.forEach((line, i) => {
@@ -226,11 +231,23 @@ test("the Hijri label and the sacred text rule are there", () => {
   has(section("Rules for all words and pictures"), ["«تقويم أم القرى»", "Sacred text is kept away from buttons, ads and donations"]);
 });
 
+test("the blanket disclaimer is recorded as removed and is on no page", () => {
+  has(section("Waiting for the founder"), [
+    "Blanket disclaimer: answered, not open",
+    "Founder, 30 December: remove the blanket disclaimer",
+  ]);
+  assert.doesNotMatch(plan, /Should the disclaimer cover every harm/);
+  const disclaimer = /لسنا\s+مسؤولين|not\s+(?:liable|responsible)\s+for\s+any/i;
+  assert.match("We are not liable for any damages", disclaimer);
+  assert.match("نحن لسنا مسؤولين عن أي أضرار", disclaimer);
+  for (const file of ["index.html", "en/index.html", "404.html", "words/ar.mjs", "words/en.mjs"]) {
+    assert.doesNotMatch(fs.readFileSync(path.resolve(import.meta.dirname, "..", file), "utf8"), disclaimer, file);
+  }
+});
+
 test("what waits for the founder is marked", () => {
   has(section("Waiting for the founder"), [
     "**Open questions**",
-    "Should the disclaimer cover every harm («لسنا مسؤولين عن أي أضرار»)? Any such sentence on the site waits for the answer.",
-    "The Project Manager is to confirm this question's status",
     "Invite link service: answered, not open",
     "AppsFlyer OneLink, free plan",
   ]);

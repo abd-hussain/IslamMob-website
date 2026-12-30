@@ -136,6 +136,7 @@ Tick a line only after it is checked in the released app.
 - [ ] Block the forbidden ad types, show no ads if the ad setup fails, and wait 24 hours after blocking before release.
 - [ ] Add to «اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ» the note «يُقال قبل السلام أو بعده، على خلاف بين العلماء».
 - [ ] Show the Hijri date the selected country announced, and let people choose the authority where a country has more than one.
+- [ ] Remove the blanket disclaimer from the app's terms: «نحن لسنا مسؤولين عن أي أضرار ناجمة عن استخدام التطبيق أو عدم القدرة على استخدامه.» and “We are not liable for any damages arising from the use or inability to use the app.”
 
 ### Other conditions for the buttons
 
@@ -157,8 +158,10 @@ Store destinations **not verified** online. Check before linking (from mobile `a
 ## Waiting for the founder
 
 **Open questions**
-- Should the disclaimer cover every harm («لسنا مسؤولين عن أي أضرار»)? Any such sentence on the site waits for the answer.
-- The Project Manager is to confirm this question's status: the founder's 30 December decisions include “Remove the blanket disclaimer”, but the team board still lists it as open.
+- None.
+
+**Blanket disclaimer: answered, not open**
+- Founder, 30 December: remove the blanket disclaimer («لسنا مسؤولين عن أي أضرار», “We are not liable for any damages”). The site says it in neither language. The app's terms are checked under “Other decided corrections”.
 
 **Contacts decided on 29 December**
 - The founder declined to block uploads from 2.1.0. The new version requires an unticked box explaining the purpose and duration before contacts can be saved. Implementation is **not verified**. Check it under condition 7.
