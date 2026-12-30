@@ -20,6 +20,23 @@ const has = (text, phrases) => {
   for (const phrase of phrases) assert.ok(text.includes(phrase), `missing: ${phrase}`);
 };
 
+test("Home keeps a short warning and links to the full instructions in each language", () => {
+  const home = section("Pages and words").split("**How to use**")[0];
+  has(home, [
+    "short warning on Home", "full prayer-time warnings in How to use",
+    "قد يظهر المغرب أبكر من الموعد الرسمي بعدة دقائق في بعض البلدان. اعتمد للصلاة والصيام على مواقيت الجهة الدينية الرسمية التي تتبعها.» [طريقة الاستخدام](/how/)",
+    "In some countries, Maghrib may appear several minutes before the official time. For prayer and fasting, rely on the times of the official religious authority you follow.” [How to use](/en/how/)",
+  ]);
+});
+
+test("the pilgrimage guide names its scope in both languages", () => {
+  const guide = section("Religious text corrections").split("- **Hajj and Umrah:**")[1].split("- **Istikhara:**")[0];
+  has(guide, [
+    "«هذا الدليل على المذاهب السنّية الأربعة، ومن يتبع المذهب الجعفري فليرجع إلى مناسك مرجعه»",
+    "“This guide follows the four Sunni schools. If you follow the Jafari school, use your own authority's guide”",
+  ]);
+});
+
 test("download buttons wait for both stores and the religious corrections", () => {
   has(section("Download buttons"), [
     "Off until the corrected app is live in both stores",
@@ -40,7 +57,9 @@ const corrections = {
   ],
   "Hisn al-Muslim": ["all 136 chapters", "grading notes", "without counters"],
   "Hajj and Umrah": [
-    "Tanzil", "both Umrah views", "miqat sentence",
+    "Tanzil", "both Umrah views", "miqat sentence after a scholar's answer",
+    "seventeen disputed rulings", "stoning times", "the qarin’s sa‘i", "idtiba‘", "farewell tawaf",
+    "fasting during Tashriq", "women’s gloves", "face covering", "Jamarat order",
     "«معاشر الناس، أتاني جبرائيل آنفاً… وضمن عنهم التبعات» is removed",
     "«خير الدعاء دعاء يوم عرفة» stays, with its gradings",
   ],
@@ -88,7 +107,7 @@ test("each condition for the buttons is there", () => {
     ["countries not yet confirmed", "one line for non-Arab countries", "matches its official timetable"],
     ["founder confirms", "both stores"],
     ["in both languages, that describes only 2.1.0 is replaced", "released app", "Kuwait paragraph"],
-    ["**Open**", "released app no longer uploads contacts","privacy words describe that release", "not yet updated still can"],
+    ["contacts are saved only after the user ticks a box explaining why and for how long", "privacy words describe that release", "not yet updated still can"],
   ];
   assert.equal(conditions.length, expected.length);
   expected.forEach((phrases, i) => has(conditions[i], phrases));
@@ -250,7 +269,7 @@ test("the privacy page says what 2.1.0 collects and is rewritten at the release"
     "crash reports",
     "YouTube",
     "hosting logs",
-    "wait for the founder's decision on contacts already uploaded",
+    "Verify retention and deletion instructions against the recorded decision on contacts already uploaded",
   ]);
 });
 
@@ -280,7 +299,7 @@ test("the greeting and Saa'i corrections carry their notes", () => {
 });
 
 test("the founder's answer on contact uploads is not shown as open", () => {
-  has(section("Waiting for the founder"), ["no i need to keep it even for the new version", "condition 7"]);
+  has(section("Waiting for the founder"), ["declined to block uploads from 2.1.0", "condition 7"]);
   assert.doesNotMatch(plan, /block uploads from older phones now is open|nine disputed rulings/i);
 });
 
