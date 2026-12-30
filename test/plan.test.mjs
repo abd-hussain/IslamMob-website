@@ -86,7 +86,7 @@ const corrections = {
     "no «الختمة» or «الأذكار» in notification texts", "«مَنْ دَلَّ عَلَى خَيْرٍ»",
   ],
   "Times, dates and names": [
-    "the Ready page shows «وقت العصر: الشافعي (قول الجمهور)» or «وقت العصر: الحنفي (قول أبي حنيفة)» and «قد تختلف المواقيت عن مواقيت الجهة الدينية الرسمية التي تتبعها، فقارنها بها»",
+    "the Ready page shows «وقت العصر: الشافعي (قول الجمهور)» or «وقت العصر: الحنفي (قول أبي حنيفة)», the high-latitude rule where used, and «قد تختلف المواقيت عن مواقيت الجهة الدينية الرسمية التي تتبعها، فقارنها بها»",
     "“one hour”", "Hijri label", "Malik's view beside «أيام البيض»", "«عاشوراء» named only with no fasting words", "«من المغرب إلى الفجر» (not for the two methods", "surah names",
   ],
   "Terms and Quran copies": ["no ownership claim", "Mushaf copy checked"],
