@@ -19,8 +19,8 @@ const rows = read("docs/plan.md").split("**2.1.0 wording for Marketing**")[1].sp
 const stop = (s) => (s.endsWith(".") ? s : `${s}.`);
 const warnings = (i) => ({ month: rows[0][i], minutes: rows[1][i], compare: rows[4][i], hand: stop(rows[5][i]) });
 const save = [
-  "في الإصدار 2.1.0، عندما تضغط «حفظ» في «حساب مواقيت الصلاة» وأنت متصل بالإنترنت، يرسل التطبيق إلى Google جميع إعدادات حساب المواقيت، ومنها طريقة الحساب والمذهب الذي اخترته للعصر.",
-  "In version 2.1.0, when you tap “Save” in “Prayer Calculation Settings” while online, the app sends Google all your prayer calculation settings, including the calculation method and your chosen school for Asr.",
+  "في الإصدار 2.1.0، عندما تضغط «حفظ» في «حساب مواقيت الصلاة» وأنت متصل بالإنترنت، يرسل التطبيق إلى Google جميع إعدادات حساب المواقيت، ومنها طريقة الحساب والمذهب الذي اخترته للعصر. وقد يدلّان على مذهبك الديني.",
+  "In version 2.1.0, when you tap “Save” in “Prayer Calculation Settings” while online, the app sends Google all your prayer calculation settings, including the calculation method and your chosen school for Asr. They can reveal your religious school.",
 ];
 
 const needed = {
@@ -30,7 +30,7 @@ const needed = {
     "schools": "وهم المالكية والشافعية والحنابلة، ومعهم أبو يوسف ومحمد بن الحسن الشيباني من الحنفية",
     "maghrib": "قد يظهر المغرب أبكر من الموعد الرسمي بعدة دقائق في بعض البلدان.",
     "privacy": [/«حفظ».*إلى Google/, /إعلانات Google موقع هاتفك/, /حتى لو اخترت المكان بيدك/],
-    "method": "عند الإعداد الأول، إذا سمحت للتطبيق بمعرفة موقعك، يختار الإصدار 2.1.0 طريقة الحساب وقول العصر حسب بلدك. في الكويت، يستخدم الإصدار 2.1.0 طريقة حساب الأردن تلقائيًا، حتى مع تفعيل الموقع. " + warnings(0).compare + " " + save[0] + " إن كنت تتبع المواقيت الرسمية في الكويت، فاختر «الكويت» من «طريقة الحساب» في «حساب مواقيت الصلاة»، ثم اضغط «حفظ». ولم نتأكد بعد من مطابقة مواقيت التطبيق للتقويم الرسمي، فاعتمد في الصلاة والصيام تقويم الجهة الدينية الرسمية التي تتبعها. أما إذا اخترت بلدك بيدك، فيبدأ بطريقة الأردن وخيار «الشافعي» للعصر. ويحدث ذلك أيضًا في بعض البلدان حتى مع السماح بالموقع، مثل إيطاليا وأفغانستان وكوسوفو.",
+    "method": "عند الإعداد الأول، إذا سمحت للتطبيق بمعرفة موقعك، يختار الإصدار 2.1.0 طريقة الحساب وقول العصر حسب بلدك. " + warnings(0).compare + " أما إذا اخترت بلدك بيدك، فيبدأ بطريقة الأردن وخيار «الشافعي» للعصر. ويحدث ذلك أيضًا في بعض البلدان حتى مع السماح بالموقع، مثل إيطاليا وأفغانستان وكوسوفو.",
     "faq": "اتبع في الصلاة والصيام المواقيت التي تعلنها الجهة الدينية الرسمية التي تتبعها في بلدك. قد يختلف الإصدار 2.1.0 عنها بدقائق في بعض البلدان. " + warnings(0).month + " " + save[0] + " " + rows[2][0] + " وللعصر قولان عند المذاهب السنّية الأربعة، فاختر القول الذي تتبعه من «المذهب». " + rows[3][0] + " " + warnings(0).minutes,
     ...warnings(0),
     "save": save[0],
@@ -63,7 +63,7 @@ const needed = {
     "schools": "(the Maliki, Shafi'i and Hanbali schools, with Abu Yusuf and Muhammad ibn al-Hasan al-Shaybani of the Hanafi school)",
     "maghrib": "In some countries, Maghrib may appear several minutes before the official time.",
     "privacy": [/tap “Save”.*while online, the app sends Google/, /Google's ads may use your phone's location/, /even if you chose the place by hand/],
-    "method": "During first setup, if you allow location, version 2.1.0 chooses the calculation method and the Asr view for your country. In Kuwait, version 2.1.0 automatically uses Jordan's calculation method, even with location on. " + warnings(1).compare + " " + save[1] + " If you follow Kuwait's official times, choose \"Kuwait\" under \"Calculation Method\" in \"Prayer Calculation Settings\", then tap \"Save\". We have not yet confirmed that the app's times match the official calendar, so for prayer and fasting use the calendar of the official religious authority you follow. If you pick your country by hand, it starts with Jordan's method and the \"Shafi\" choice for Asr. This also happens in some countries even with location allowed, such as Italy, Afghanistan and Kosovo.",
+    "method": "During first setup, if you allow location, version 2.1.0 chooses the calculation method and the Asr view for your country. " + warnings(1).compare + " If you pick your country by hand, it starts with Jordan's method and the \"Shafi\" choice for Asr. This also happens in some countries even with location allowed, such as Italy, Afghanistan and Kosovo.",
     "faq": "For prayer and fasting, follow the times announced by the official religious authority you follow in your country. Version 2.1.0 can differ from them by minutes in some countries. " + warnings(1).month + " " + save[1] + " " + rows[2][1] + " Among the four Sunni schools there are two views on when Asr begins. Choose the one you follow under \"Mathhab\". " + rows[3][1] + " " + warnings(1).minutes,
     ...warnings(1),
     "save": save[1],
@@ -113,10 +113,10 @@ for (const [file, expected] of Object.entries(needed)) {
       }
     }
     assert.ok(step.includes(expected.travel));
-    // Both warnings come before the Kuwait switch, and the "Save" notice before every Save instruction.
-    const change = step.indexOf(file === "index.html" ? "فاختر «الكويت»" : 'choose "Kuwait"');
-    for (const first of [expected.compare, expected.save]) assert.ok(step.includes(first) && step.indexOf(first) < change, first);
-    const tap = file === "index.html" ? /ثم اضغط «حفظ»/ : /[Tt]hen tap "Save"/;
+    // Keep the complete Kuwait paragraph together and disclose sharing before Save.
+    const change = step.indexOf(file === "index.html" ? "فيمكنك اختيار «الكويت»" : 'choose "Kuwait"');
+    assert.ok(step.includes(expected.compare) && step.indexOf(expected.save) < change);
+    const tap = file === "index.html" ? /ثم (?:اضغط|الضغط على) «حفظ»/ : /[Tt]hen tap "Save"/;
     for (const section of [step, answer]) assert.ok(section.includes(expected.save) && section.indexOf(expected.save) < section.search(tap));
     for (const key of ["month", "minutes", "hand"]) assert.ok(answer.includes(expected[key]), key);
     assert.ok(step.includes(expected.schools));

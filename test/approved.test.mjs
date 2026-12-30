@@ -39,7 +39,9 @@ for (const [lang, file] of [["ar", "index.html"], ["en", "en/index.html"]]) {
 
   test(`${file}: step 1 is the approved text`, () => {
     const [location, byHand] = of("1A");
-    assert.deepEqual(paragraphs(step), [[location, ...of("1B"), byHand].join(" "), sunni, ...of("1D"), ...of("1E")]);
+    const notice = read("docs/confirmed_texts.md").split("## 5. ")[1].split("## 6. ")[0]
+      .split("\n").filter(line => line.startsWith(`> ${lang}: `)).map(line => line.slice(6)).join(" ");
+    assert.deepEqual(paragraphs(step), [notice, [location, ...of("1B"), byHand].join(" "), sunni, ...of("1D"), ...of("1E")]);
   });
 
   test(`${file}: the "times differ" answer is the approved text`, () => {
