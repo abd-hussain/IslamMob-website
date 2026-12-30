@@ -99,9 +99,12 @@ for (const page of pages) {
 
   test(`${page}: language, direction, title and description`, () => {
     assert.match(html, english ? /<html lang="en" dir="ltr">/ : /<html lang="ar" dir="rtl">/);
-    assert.match(html, english ? /<title>IslamMob: [^<]+<\/title>/ : /<title>إسلام موب: [^<]+<\/title>/);
     const description = html.match(/<meta name="description" content="([^"]+)">/)?.[1] ?? "";
-    assert.ok(description.length >= 50 && description.length <= 170, `description is ${description.length} long`);
+    // The contact pages carry Marketing's own short title and description, checked word for word below.
+    if (!page.includes("contact")) {
+      assert.match(html, english ? /<title>IslamMob: [^<]+<\/title>/ : /<title>إسلام موب: [^<]+<\/title>/);
+      assert.ok(description.length >= 50 && description.length <= 170, `description is ${description.length} long`);
+    }
     assert.equal(html.match(/<h1/g)?.length, 1);
   });
   test(`${page}: hreflang names both languages and the default`, () => {
@@ -182,6 +185,64 @@ test("the privacy page names what 2.1.0 sends, and promises nothing about old up
     const main = read(file).split("<main")[1].split("</main>")[0].replaceAll("&#39;", "'").replace(/<\/?span[^>]*>/g, "");
     for (const pattern of patterns) assert.match(main, pattern, file);
     assert.doesNotMatch(main, /erase|delet|retain|kept for|not shared|only on your (phone|device)|نحذف|حذف|نحتفظ|لا نشارك|على جهازك فقط/i, file);
+  }
+});
+
+// The text a visitor reads, without tags.
+const plain = (html) => html.replace(/<[^>]+>/g, "").replaceAll("&#39;", "'").replaceAll("&quot;", '"');
+const mainOf = (file) => plain(read(file).split("<main")[1].split("</main>")[0]);
+
+// Marketing's words, draft 2 of 30 December, section 3.
+test("the contact pages use Marketing's words", () => {
+  const words = {
+    "contact/index.html": ["تواصل معنا", "أبلغ عن مشكلة أو أرسل اقتراحًا.", [
+      "راسلنا: abd.alhaj.hussain@gmail.com",
+      "إذا بدا لك وقت صلاة خاطئًا، فأرسل مدينتك والتاريخ ووقت التطبيق والوقت الرسمي.",
+      "في التطبيق: «الاعدادات»، ثم «الإبلاغ عن مشكلة أو اقتراحها في التطبيق». ويرسل الإصدار 2.1.0 نسخة من الرسالة إلى عنوان ثانٍ.",
+    ]],
+    "en/contact/index.html": ["Contact IslamMob", "Report a problem or send a suggestion.", [
+      "Write to us: abd.alhaj.hussain@gmail.com",
+      "If a prayer time looks wrong, send your city, date, the app's time and the official time.",
+      'In the app: "Settings", then "Report or Suggest issue in the app". Version 2.1.0 also copies the message to a second address.',
+    ]],
+  };
+  for (const [file, [title, description, lines]] of Object.entries(words)) {
+    assert.ok(read(file).includes(`<title>${title}</title>`), file);
+    assert.ok(read(file).includes(`<meta name="description" content="${description}">`), file);
+    for (const line of lines) assert.ok(mainOf(file).includes(line), `${file}: ${line}`);
+  }
+});
+
+test("the privacy page names the second address, ad identifiers, the font and how to stop contact uploads", () => {
+  const needed = {
+    "privacy/index.html": [
+      "أسماءها وأرقامها وعناوين بريدها",
+      "ويرسل الإصدار 2.1.0 نسخة من الرسالة إلى عنوان ثانٍ.",
+      "معرّف الإعلانات ومعرّفات الجهاز",
+      "Google Fonts",
+      "فأوقف إذن جهات الاتصال للتطبيق من إعدادات هاتفك",
+    ],
+    "en/privacy/index.html": [
+      "names, numbers and email addresses",
+      "Version 2.1.0 also copies the message to a second address.",
+      "advertising ID, device identifiers",
+      "Google Fonts",
+      "turn off the app's contacts permission in your phone's settings",
+    ],
+  };
+  for (const [file, lines] of Object.entries(needed)) {
+    for (const line of lines) assert.ok(mainOf(file).includes(line), `${file}: ${line}`);
+  }
+  // Ad identifiers belong under Ads.
+  for (const [file, title, words] of [["privacy/index.html", "الإعلانات", "معرّف الإعلانات"], ["en/privacy/index.html", "Ads", "advertising ID"]]) {
+    const ads = read(file).split(`<h2>${title}</h2>`)[1]?.split("<h2>")[0] ?? "";
+    assert.ok(ads.includes(words), file);
+  }
+});
+
+test("no page shows any other email address", () => {
+  for (const file of all) {
+    for (const [address] of read(file).matchAll(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g)) assert.equal(address, "abd.alhaj.hussain@gmail.com", file);
   }
 });
 

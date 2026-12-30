@@ -122,8 +122,7 @@ export function renderContact(w) {
   const c = w.contact, text = textIn(w);
   return layout(w, "contact", `<main id="main" class="wrap narrow page">
 <h1>${esc(c.heading)}</h1>
-<p>${esc(w.contactText)}</p>
-<p class="address">${mail}</p>
+<p class="address">${esc(c.write)} ${mail}</p>
 ${list(c.text, (t) => `<p>${text(t)}</p>`)}
 <p><a href="${w.policy.path}">${esc(w.policy.heading)}</a></p>
 </main>`);
