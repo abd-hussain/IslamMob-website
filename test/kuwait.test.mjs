@@ -29,6 +29,11 @@ const oldSunni = (html) => text(html).split(/(?<=[.!?؟]) /)
   .filter((s) => /طريقة سنّية|\bSunni method\b/.test(s) && !/الكويت|\bKuwait\b/.test(s));
 
 test("docs hold the instruction and its warning in both languages", () => {
+  assert.ok(arabic.includes("قارن أولًا وقتَي المغرب والعشاء في التطبيق بالتقويم الرسمي لمنطقتك، فقد يظهران أبكر عند الانتقال من طريقة الأردن إلى «الكويت»."));
+  assert.ok(english.includes("First compare the app’s Maghrib and Isha times with your local official timetable, as switching from Jordan’s method to “Kuwait” may show both prayers earlier."));
+  for (const file of ["docs/plan.md", "docs/kuwait_words.md", "index.html", "en/index.html"]) {
+    assert.doesNotMatch(text(read(file)), /أربع دقائق|دقيقتين أو ثلاثًا|four minutes earlier|two or three minutes earlier/i, file);
+  }
   assert.match(arabic, /^في الكويت، يستخدم الإصدار 2\.1\.0 .*فاختر «الكويت» من «طريقة الحساب».*تتبعها\.$/);
   assert.match(english, /^In Kuwait, version 2\.1\.0 .*choose "Kuwait" under "Calculation Method".*you follow\.$/);
 });
