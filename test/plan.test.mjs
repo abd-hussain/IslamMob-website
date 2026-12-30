@@ -115,6 +115,7 @@ const corrections = {
     "«الصلاة خير من النوم» for الفجر only, and one الفجر recording without it",
     "end after a complete phrase", "different sound and vibration", "«بقي 15 دقيقة على المغرب، لم يدخل الوقت بعد»",
     "«وإذا سافرت فافتح التطبيق لتتحدّث المواقيت»", "istikhara recording's words checked",
+    "a warning before each adhan test and sound preview; the real adhan all year (founder, 30 December)",
   ],
 };
 
@@ -177,7 +178,7 @@ test("each condition for the buttons is there", () => {
   const expected = [
     ["official authority", "before it begins or after it has ended", "never excused"],
     ["every current Quran copy is recorded"],
-    ["scholar has answered", "«فإن أحرم بعده فعليه الفدية»"],
+    ["scholar has answered", "«وإن أحرم بعده فعليه الفدية»"],
     ["countries not yet confirmed", "one line for non-Arab countries", "matches its official timetable"],
     ["founder confirms", "both stores"],
     ["in both languages, that describes only 2.1.0 is replaced", "released app", "Kuwait paragraph"],
@@ -278,7 +279,7 @@ test("every difference bullet is there", () => {
     .split("\n")
     .filter((line) => line.startsWith("- "));
   const expected = [
-    ["«بعد تغيير الساعة قد تخطئ المواقيت ساعة كاملة أو أكثر.»", "“After a clock change, times may be off by an hour or more.” (not verified on a phone)"],
+    ["«بعد تغيير الساعة قد تخطئ المواقيت ساعة كاملة أو أكثر. وقد يظهر الخطأ مسبقًا في جدول الشهر للأيام التالية لتغيير الساعة.»", "“After a clock change, times may be off by an hour or more. The monthly timetable can already show the wrong hour for dates after the next clock change.” (not verified on a phone)"],
     [
       "one clock for all days across a clock change (not verified on a phone)",
       "approved Google Play month-times sentence, in both languages", "Don't write a new one",

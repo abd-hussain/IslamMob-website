@@ -40,7 +40,7 @@ The following are 2.1.0 risks. Exact behaviour on a phone is **not verified** he
 
 For every method, also say:
 
-- «بعد تغيير الساعة قد تخطئ المواقيت ساعة كاملة أو أكثر.» / “After a clock change, times may be off by an hour or more.” (not verified on a phone)
+- «بعد تغيير الساعة قد تخطئ المواقيت ساعة كاملة أو أكثر. وقد يظهر الخطأ مسبقًا في جدول الشهر للأيام التالية لتغيير الساعة.» / “After a clock change, times may be off by an hour or more. The monthly timetable can already show the wrong hour for dates after the next clock change.” (not verified on a phone)
 - The month screen may use one clock for all days across a clock change (not verified on a phone). Use the approved Google Play month-times sentence, in both languages, below. Don't write a new one.
 - مواقيت الصيف في البلاد الشمالية قد تكون خاطئة (لم نتحقق من ذلك). / Summer times in northern countries can be wrong (not verified).
 - A country picked by hand (read in code, not run): use text 3 of `confirmed_texts.md` whole, in both languages. With it, require «وإن لم يكن بلدك في القائمة فلا تعتمد على المواقيت» and “If your country is not on the list, do not rely on the times”.
@@ -109,7 +109,7 @@ The founder's decisions hold the exact choice; the Islamic Reviewer holds the ex
 - **Times, dates and names:** the العصر sentence without “one hour”; Hijri label and calculated-date, sunset and Arafah notes, Malik's view beside «أيام البيض», «عاشوراء» named only with no fasting words; the «منتصف الليل» note «من المغرب إلى الفجر» (not for the two methods under calculation texts) and the Saudi العشاء note; calculation method names; surah names; the Ready page shows «وقت العصر: الشافعي (قول الجمهور)» or «وقت العصر: الحنفي (قول أبي حنيفة)», the high-latitude rule where used, and «قد تختلف المواقيت عن مواقيت الجهة الدينية الرسمية التي تتبعها، فقارنها بها».
 - **Terms and Quran copies:** no ownership claim over Quran or hadith; Tanzil named where used; every Mushaf copy checked and any wrong one removed.
 - **Calculation and qibla texts:** no «لا أحد», «منتصف الليل» shown as the rule in use, with the note that scholars differ; «تغيير طريقة الحساب قد يغيّر مواقيت الصلاة كلها، ومنها المغرب»; the Sunni and «الجعفري» line in Iraq, Lebanon, Bahrain, Kuwait and Azerbaijan, with the العصر limit; for «الجعفري» and «معهد الجيوفيزياء، جامعة طهران», the night starts at sunset, «من غروب الشمس إلى الفجر»; the Tehran method is marked «(طريقة شيعية)», with the same العصر note as «الجعفري»; «يُحسب اتجاه القبلة من موقعك»; «محسوبة بأقصر طريق إلى الكعبة»; near the Grand Mosque the arrow, shadow note and vibration are hidden and the app shows «استقبل الكعبة نفسها»; the facing-the-qibla message is hidden in all of Makkah, and elsewhere waits for the scholar's answer.
-- **Adhan and recordings:** «الصلاة خير من النوم» for الفجر only, and one الفجر recording without it; shortened adhans end after a complete phrase; early reminders use a different sound and vibration and say, for example, «بقي 15 دقيقة على المغرب، لم يدخل الوقت بعد»; the adhan screen adds «وإذا سافرت فافتح التطبيق لتتحدّث المواقيت»; the istikhara recording's words checked; the Ready page adds «افتح التطبيق كل بضعة أيام، وكلما سافرت، ليستمر الأذان في وقته».
+- **Adhan and recordings:** «الصلاة خير من النوم» for الفجر only, and one الفجر recording without it; shortened adhans end after a complete phrase; early reminders use a different sound and vibration and say, for example, «بقي 15 دقيقة على المغرب، لم يدخل الوقت بعد»; the adhan screen adds «وإذا سافرت فافتح التطبيق لتتحدّث المواقيت»; the istikhara recording's words checked; the Ready page adds «افتح التطبيق كل بضعة أيام، وكلما سافرت، ليستمر الأذان في وقته»; a warning before each adhan test and sound preview; the real adhan all year (founder, 30 December).
 
 ### Other decided corrections the release must hold
 
@@ -141,7 +141,7 @@ Tick a line only after it is checked in the released app.
 
 1. Prayer times are judged by each country's official authority. An unsafe time (before it begins or after it has ended) is never excused.
 2. A check of every current Quran copy is recorded.
-3. The scholar has answered on the miqat sentence «فإن أحرم بعده فعليه الفدية».
+3. The scholar has answered on the miqat sentence «وإن أحرم بعده فعليه الفدية».
 4. A clear list of countries not yet confirmed is published: Iraq, Bahrain, Qatar, Yemen, Syria, Lebanon, Libya, Sudan, Mauritania, Somalia, Djibouti, Comoros, Tunisia (including summer), Palestine, Morocco, Kuwait, Algeria, United Arab Emirates, Jordan and Oman, plus one line for non-Arab countries. Remove a country only when the released app matches its official timetable.
 5. The founder confirms the corrected release is in both stores.
 6. Every word on the site, in both languages, that describes only 2.1.0 is replaced with words checked against the released app: the setup steps, the Kuwait paragraph (`kuwait_words.md`), the known differences and the dated examples.
