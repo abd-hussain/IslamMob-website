@@ -219,7 +219,7 @@ test("every difference bullet is there", () => {
     ],
     ["picked by hand uses the phone's clock, so faraway countries may show wrong times"],
     ["Italy, Afghanistan and Kosovo", "So does Kuwait"],
-    ["After travel, the old method and time zone can stay"],
+    ["After travel, the saved method, Asr school and time zone stay"],
     [
       "«قد يظهر المغرب أبكر من الموعد الرسمي بعدة دقائق في بعض البلدان»",
       "“In some countries, Maghrib may appear several minutes before the official time”",
@@ -279,7 +279,7 @@ test("the privacy page says what 2.1.0 collects and is rewritten at the release"
   const privacy = section("Pages and words").split("\n").find((line) => line.startsWith("**Privacy**")) ?? "";
   has(privacy, [
     "uploads names, numbers and emails from invitations to Firestore, including contacts not selected",
-    "sends the calculation method and العصر school to Google on «حفظ»",
+    "while online, the app sends Google all your prayer calculation settings",
     "Google's ads may use the phone's location",
     "ads and statistics can estimate it even when the place is chosen by hand",
     "At the release, rewrite these for the released app",
@@ -329,8 +329,8 @@ test("Marketing can find both languages and distinguish open decisions from fact
   has(methods, [
     "وقد يظهر الخطأ مسبقًا في جدول الشهر للأيام التالية لتغيير الساعة.",
     "The monthly timetable can already show the wrong hour for dates after the next clock change.",
-    "قارن أولًا المغرب والعشاء", "First check local official Maghrib and Isha times.",
-    "may not include them", "Fully close and reopen the app twice", "Before Save",
+    "قارن أولًا وقتَي المغرب والعشاء", "First compare the app’s Maghrib and Isha times",
+    "may not include them", "After travelling, check", "Before Save",
   ]);
   assert.doesNotMatch(methods, /not quoted here yet|matches Kuwait's official calendar/i);
   has(section("Waiting for the founder"), ["block uploads", "retention and deletion", "Pending facts"]);

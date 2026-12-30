@@ -19,14 +19,14 @@ const rows = read("docs/plan.md").split("**2.1.0 wording for Marketing**")[1].sp
 const stop = (s) => (s.endsWith(".") ? s : `${s}.`);
 const warnings = (i) => ({ month: rows[0][i], minutes: rows[1][i], compare: rows[4][i], hand: stop(rows[5][i]) });
 const save = [
-  "في الإصدار 2.1.0، حين تضغط «حفظ» في «حساب مواقيت الصلاة»، يرسل التطبيق ما اخترته إلى Google: كل إعدادات حساب المواقيت، ومنها طريقة الحساب وقول العصر.",
-  "In version 2.1.0, when you tap “Save” in “Prayer Calculation Settings”, the app sends your choices to Google: all the calculation settings, including the calculation method and the Asr view.",
+  "في الإصدار 2.1.0، عندما تضغط «حفظ» في «حساب مواقيت الصلاة» وأنت متصل بالإنترنت، يرسل التطبيق إلى Google جميع إعدادات حساب المواقيت، ومنها طريقة الحساب والمذهب الذي اخترته للعصر.",
+  "In version 2.1.0, when you tap “Save” in “Prayer Calculation Settings” while online, the app sends Google all your prayer calculation settings, including the calculation method and your chosen school for Asr.",
 ];
 
 const needed = {
   "index.html": {
     "question": "ماذا لو اختلفت",
-    "travel": "بعد السفر قد تبقى طريقة البلد السابق ومنطقته الزمنية، فتخطئ المواقيت ساعة أو أكثر، وقد يظهر المغرب مبكرًا والفجر متأخرًا. أغلق التطبيق تمامًا وأعد فتحه مرتين، ثم راجع الطريقة والتوقيت مع الجهة الرسمية في وجهتك.",
+    "travel": "وفي الإصدار 2.1.0 تبقى بعد السفر طريقة الحساب ومذهب العصر والمنطقة الزمنية المحفوظة من قبل، فقد تخطئ المواقيت ساعة أو أكثر إذا اختلف التوقيت. بعد السفر راجع «المنطقة الزمنية» و«طريقة الحساب» و«المذهب» في «حساب مواقيت الصلاة»، وقارن المواقيت بمواقيت الجهة الدينية الرسمية التي تتبعها.",
     "schools": "(المالكية والشافعية والحنابلة)، ومنهم أبو يوسف ومحمد بن الحسن الشيباني",
     "maghrib": "قد يظهر المغرب أبكر من الموعد الرسمي بعدة دقائق في بعض البلدان.",
     "privacy": [/«حفظ».*إلى Google/, /إعلانات Google موقع هاتفك/, /حتى لو اخترت المكان بيدك/],
@@ -39,6 +39,9 @@ const needed = {
     "sunrise": "وإذا كان الشروق في التطبيق متأخرًا عنها، فصلِّ الفجر قبل الموعد الرسمي للشروق.",
     "calendar": "مواقيت الصلاة لكل يوم من الشهر الهجري: المواقيت بطريقة الحساب المختارة في إعداداتك، والتواريخ بتقويم أم القرى",
     "old": [
+      "أعد فتحه مرتين",
+      "يرسل التطبيق ما اخترته إلى Google",
+      "وقد يصل الخطأ إلى ساعة بعد تغيير التوقيت",
       "وعند الإعداد الأول يختار التطبيق طريقة الحساب وأحد قولي العصر حسب البلد، وقد تختلف المواقيت عن الرسمية",
       "يأتي قبل وقته بنصف ساعة",
       "أما الإصدار 2.1.0 من التطبيق فيعرضه بعد المغرب",
@@ -53,10 +56,10 @@ const needed = {
   },
   "en/index.html": {
     "question": "What if the times differ",
-    "travel": "After travel, the old method and time zone may remain. Times can be off by an hour or more, with early Maghrib or late Fajr. Fully close and reopen the app twice, then check the method and times with the local authority.",
+    "travel": "In version 2.1.0, the calculation method, Asr school and time zone saved earlier stay after you travel, so times can be wrong by an hour or more where the clock is different. After travelling, check \"Time Zone\", \"Calculation Method\" and \"Mathhab\" in \"Prayer Calculation Settings\", and compare the times with the official religious authority you follow.",
     "schools": "(Malikis, Shafi‘is and Hanbalis), including Abu Yusuf and Muhammad ibn al-Hasan al-Shaybani",
     "maghrib": "In some countries, Maghrib may appear several minutes before the official time.",
-    "privacy": [/tap “Save”.*sends your choices to Google/, /Google's ads may use your phone's location/, /even if you chose the place by hand/],
+    "privacy": [/tap “Save”.*while online, the app sends Google/, /Google's ads may use your phone's location/, /even if you chose the place by hand/],
     "method": "During first setup, if you allow location, version 2.1.0 chooses the calculation method and the Asr view for your country. In Kuwait, version 2.1.0 automatically uses Jordan's calculation method, even with location on. " + warnings(1).compare + " " + save[1] + " If you follow Kuwait's official times, choose \"Kuwait\" under \"Calculation Method\" in \"Prayer Calculation Settings\", then tap \"Save\". We have not yet confirmed that the app's times match the official calendar, so for prayer and fasting use the calendar of the official religious authority you follow. If you pick your country by hand, it starts with Jordan's method and the \"Shafi\" choice for Asr. This also happens in some countries even with location allowed, such as Italy, Afghanistan and Kosovo.",
     "faq": "For prayer and fasting, follow the times announced by the official religious authority you follow in your country. Version 2.1.0 can differ from them by minutes in some countries. " + warnings(1).month + " " + save[1] + " " + rows[2][1] + " Among the four Sunni schools there are two views on when Asr begins. Choose the one you follow under \"Mathhab\". " + rows[3][1] + " " + warnings(1).minutes,
     ...warnings(1),
@@ -66,6 +69,9 @@ const needed = {
     "sunrise": "If the app shows sunrise later, pray Fajr before the official sunrise time.",
     "calendar": "Prayer times for each day of a Hijri month: times use the calculation method in your settings, dates use the Umm al-Qura calendar",
     "old": [
+      "Fully close and reopen the app twice",
+      "sends your choices to Google",
+      "times may be an hour off after a clock change",
       "Among the four Sunni schools there are two views on Asr.",
       "The four Sunni schools have two views on Asr",
       "At first setup the app picks the calculation method and one of the two views on Asr by country, and times may differ from official ones",
@@ -110,7 +116,7 @@ for (const [file, expected] of Object.entries(needed)) {
     const privacy = page.match(/id="privacy">[\s\S]*?<\/ul>/)[0].replaceAll("&#39;", "'");
     for (const line of expected.privacy) assert.match(privacy, line);
     assert.match(answer, /الشمالية|northern/);
-    assert.match(answer, /تغيير التوقيت|clock change/);
+    assert.match(answer, /بعد تغيير الساعة|After a clock change/);
     assert.match(answer, /لمدينة واحدة|one fixed city/);
     assert.doesNotMatch(page, /تختار بينهما|and you choose\./);
   });
