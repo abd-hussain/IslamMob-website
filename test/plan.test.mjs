@@ -48,23 +48,23 @@ test("download buttons wait for both stores and the religious corrections", () =
 
 // Phrases from each correction heading, so none can be emptied or dropped unseen.
 const corrections = {
-  "Morning and evening azkar": ["evening wording", "vowel mark", "Muslim 2692", "«حَسْبِيَ اللهُ»"],
+  "Morning and evening azkar": ["evening wording in the evening chapter, «أمسينا وأمسى الملك لله»", "vowel mark", "Muslim 2692", "«حَسْبِيَ اللهُ»"],
   "After prayer": ["«النَّارِ»", "Tanzil", "remove «ٱللَّهُمَّ تَقَبَّلْ»"],
   "Adhan dua and tashahhud": ["«وأن محمدًا»", "«وبمحمدٍ رسولًا»", "«وابعثه»", "«عِبَادِ اللهِ»"],
   "Tasbeeh": [
     "«هذا العدد لتذكيرك فقط، وليس سنّة» beside a number people set themselves",
-    "tahlil", "«عشرًا»", "all wording checked",
+    "the tahlil, «وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ»", "«عشرًا»", "all wording checked",
     "«اللَّهُمَّ اغْفِرْ لِي، اللَّهُمَّ ارْحَمْنِي، اللَّهُمَّ ارْزُقْنِي»", "use the dua from Sahih Muslim with its own reward",
   ],
   "Hisn al-Muslim": [
     "the book's words stay, with a short note giving the hadith's wording, for «سُبْحَانَكَ اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي», «أَسْأَلُكَ خَيْرَ هَذِهِ الْقَرْيَةِ… وَخَيْرَ مَا فِيهَا» and «فَتَعَوَّذُوا بِاللَّهِ مِنْهُنَّ»",
     "no counter on a whole hadith: where counters of 70, 100, 10 and 100 stood, a counter stays only on the two dhikr, without the hadith around them",
     "a short note naming the views on «الْبَاقِيَاتُ الصَّالِحَاتُ» and on «لَيُغَانُ عَلَى قَلْبِي»",
-    "all 136 chapters", "grading notes", "without counters",
+    "all 136 chapters", "“the Prophet j§”, “Abu Hurayrah «fe”", "grading notes", "without counters",
   ],
   "Hajj and Umrah": [
     "the pilgrim chooses the type of Hajj and sees its steps in that type's order",
-    "Tanzil", "both Umrah views", "miqat sentence after a scholar's answer",
+    "Tanzil, with surah and number", "both Umrah views", "miqat sentence after a scholar's answer",
     "seventeen disputed rulings", "stoning times", "the qarin’s sa‘i", "idtiba‘", "farewell tawaf",
     "fasting during Tashriq", "women’s gloves", "face covering", "Jamarat order",
     "«معاشر الناس، أتاني جبرائيل آنفاً… وضمن عنهم التبعات» is removed",
@@ -74,7 +74,7 @@ const corrections = {
     "«واقدر لي الخير» instead of «وقدر لي الخير»",
     "step 2 «ثم يُستحب أن يحمد الله ويصلي على نبيه» and “Then it is recommended to praise Allah and send blessings upon the Prophet”",
     "the English page shows al-Bukhari's Arabic (1162)",
-    "disliked times", "«فما خاب من استخار»", "«وهذا هو دعاء الاستخارة»",
+    "«wa yassirhu lī» and «arḍinī»", "disliked times","«فما خاب من استخار»", "«وهذا هو دعاء الاستخارة»",
   ],
   "Reminders and sharing": [
     "sharing from Hisn al-Muslim sends exactly the dua on screen, with its count and source",
@@ -112,6 +112,37 @@ test("every correction heading is there, with what it holds", () => {
   const headings = lines.map((line) => line.match(/^- \*\*(.+?):\*\*/)[1]);
   assert.deepEqual(headings, Object.keys(corrections));
   lines.forEach((line, i) => has(line, corrections[headings[i]]));
+});
+
+// One tick line for each, in order, so none can be dropped, emptied or added unseen.
+test("every other decided correction has its own tick line", () => {
+  const lines = section("Other decided corrections").split("\n").filter((line) => line.startsWith("- "));
+  const expected = [
+    ["🛕 beside «البحث عن المساجد القريبة» with 🕌", "“Find Nearby Mosques”"],
+    ["Verify that the nearby-mosque search exists"],
+    ["Remove the accuracy claim «أوقات الصلاة الدقيقة»"],
+    ["«مقالات ومصادر إسلامية» only after verifying"],
+    ["crescent and star from the app icon"],
+    ["Kaaba icon without lettering"],
+    ["jar marked «تبرع» with a neutral one"],
+    ["collection-box picture with a neutral one"],
+    ["سورة الحجر", "سورة الحج."],
+    ["real number after a search"],
+    ["every approved correction", "136 Hisn al-Muslim chapters"],
+    ["decided prayer-time corrections"],
+    ["its own time zone", "that day's clock"],
+  ];
+  assert.equal(lines.length, expected.length);
+  lines.forEach((line, i) => {
+    assert.match(line, /^- \[[ x]\] /);
+    has(line, expected[i]);
+  });
+  has(section("Download buttons"), ["**and every line under “Other decided corrections”**"]);
+});
+
+test("what the founder decided doesn't hold the buttons is named", () => {
+  const line = section("Other conditions for the buttons").split("\n").find((l) => l.startsWith("These don't hold")) ?? "";
+  has(line, ["burned hand", "“His Throne” for «كُرْسِيُّهُ»", "countries without a confirmed timetable"]);
 });
 
 test("each condition for the buttons is there", () => {
