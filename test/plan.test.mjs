@@ -52,18 +52,30 @@ const corrections = {
   "After prayer": ["«النَّارِ»", "Tanzil", "remove «ٱللَّهُمَّ تَقَبَّلْ»"],
   "Adhan dua and tashahhud": ["«وأن محمدًا»", "«وبمحمدٍ رسولًا»", "«وابعثه»", "«عِبَادِ اللهِ»"],
   "Tasbeeh": [
+    "«هذا العدد لتذكيرك فقط، وليس سنّة» beside a number people set themselves",
     "tahlil", "«عشرًا»", "all wording checked",
     "«اللَّهُمَّ اغْفِرْ لِي، اللَّهُمَّ ارْحَمْنِي، اللَّهُمَّ ارْزُقْنِي»", "use the dua from Sahih Muslim with its own reward",
   ],
-  "Hisn al-Muslim": ["all 136 chapters", "grading notes", "without counters"],
+  "Hisn al-Muslim": [
+    "the book's words stay, with a short note giving the hadith's wording, for «سُبْحَانَكَ اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي», «أَسْأَلُكَ خَيْرَ هَذِهِ الْقَرْيَةِ… وَخَيْرَ مَا فِيهَا» and «فَتَعَوَّذُوا بِاللَّهِ مِنْهُنَّ»",
+    "no counter on a whole hadith: where counters of 70, 100, 10 and 100 stood, a counter stays only on the two dhikr, without the hadith around them",
+    "a short note naming the views on «الْبَاقِيَاتُ الصَّالِحَاتُ» and on «لَيُغَانُ عَلَى قَلْبِي»",
+    "all 136 chapters", "grading notes", "without counters",
+  ],
   "Hajj and Umrah": [
+    "the pilgrim chooses the type of Hajj and sees its steps in that type's order",
     "Tanzil", "both Umrah views", "miqat sentence after a scholar's answer",
     "seventeen disputed rulings", "stoning times", "the qarin’s sa‘i", "idtiba‘", "farewell tawaf",
     "fasting during Tashriq", "women’s gloves", "face covering", "Jamarat order",
     "«معاشر الناس، أتاني جبرائيل آنفاً… وضمن عنهم التبعات» is removed",
     "«خير الدعاء دعاء يوم عرفة» stays, with its gradings",
   ],
-  "Istikhara": ["disliked times", "«فما خاب من استخار»", "«وهذا هو دعاء الاستخارة»"],
+  "Istikhara": [
+    "«واقدر لي الخير» instead of «وقدر لي الخير»",
+    "step 2 «ثم يُستحب أن يحمد الله ويصلي على نبيه» and “Then it is recommended to praise Allah and send blessings upon the Prophet”",
+    "the English page shows al-Bukhari's Arabic (1162)",
+    "disliked times", "«فما خاب من استخار»", "«وهذا هو دعاء الاستخارة»",
+  ],
   "Reminders and sharing": [
     "sharing from Hisn al-Muslim sends exactly the dua on screen, with its count and source",
     "«ما بين الجمعتين» wording, its source and gradings", "both views on the Friday hour",
@@ -73,7 +85,10 @@ const corrections = {
     "each in both languages", "all three reminders shown in full on a real Android phone", "«لا تنسَ فتح التطبيق لقراءة الأذكار والأدعية بعد صلاتك»",
     "no «الختمة» or «الأذكار» in notification texts", "«مَنْ دَلَّ عَلَى خَيْرٍ»",
   ],
-  "Times, dates and names": ["“one hour”", "Hijri label", "Malik's view beside «أيام البيض»", "«عاشوراء» named only with no fasting words", "«من المغرب إلى الفجر» (not for the two methods", "surah names"],
+  "Times, dates and names": [
+    "the Ready page shows «وقت العصر: الشافعي (قول الجمهور)» or «وقت العصر: الحنفي (قول أبي حنيفة)» and «قد تختلف المواقيت عن مواقيت الجهة الدينية الرسمية التي تتبعها، فقارنها بها»",
+    "“one hour”", "Hijri label", "Malik's view beside «أيام البيض»", "«عاشوراء» named only with no fasting words", "«من المغرب إلى الفجر» (not for the two methods", "surah names",
+  ],
   "Terms and Quran copies": ["no ownership claim", "Mushaf copy checked"],
   "Calculation and qibla texts": [
     "no «لا أحد»", "«منتصف الليل» shown as the rule in use, with the note that scholars differ",
@@ -85,6 +100,7 @@ const corrections = {
     "«محسوبة بأقصر طريق إلى الكعبة»", "«استقبل الكعبة نفسها»",
   ],
   "Adhan and recordings": [
+    "the Ready page adds «افتح التطبيق كل بضعة أيام، وكلما سافرت، ليستمر الأذان في وقته»",
     "«الصلاة خير من النوم» for الفجر only, and one الفجر recording without it",
     "end after a complete phrase", "different sound and vibration", "«بقي 15 دقيقة على المغرب، لم يدخل الوقت بعد»",
     "«وإذا سافرت فافتح التطبيق لتتحدّث المواقيت»", "istikhara recording's words checked",
@@ -166,6 +182,11 @@ test("the Hijri label and the sacred text rule are there", () => {
 });
 
 test("what waits for the founder is marked", () => {
+  has(section("Waiting for the founder"), [
+    "**Open questions**",
+    "Should the disclaimer cover every harm («لسنا مسؤولين عن أي أضرار»)? Any such sentence on the site waits for the answer.",
+    "Which invite link service will carry the code? The privacy words for the next version wait for that choice.",
+  ]);
   has(section("Waiting for the founder"), ["Required updates: answered, not open", "stay open unless the fault is in them", "web address","print and riwayah", "contacts already uploaded"]);
 });
 
