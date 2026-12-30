@@ -83,7 +83,7 @@ For «الشروق», «المغرب» and «الظهر», publish a dated examp
 
 **Privacy** `/privacy/` — Verify against releases and store disclosures; the app's own privacy screen shows terms. Until the corrected app is released, say plainly that 2.1.0, with permission, uploads names, numbers and emails from invitations to Firestore, including contacts not selected. Use the same notice in setup, the times answer and privacy. «في الإصدار 2.1.0، عندما تضغط «حفظ» في «حساب مواقيت الصلاة» وأنت متصل بالإنترنت، يرسل التطبيق إلى Google جميع إعدادات حساب المواقيت، ومنها طريقة الحساب والمذهب الذي اخترته للعصر.» and “In version 2.1.0, when you tap “Save” in “Prayer Calculation Settings” while online, the app sends Google all your prayer calculation settings, including the calculation method and your chosen school for Asr.” The full policy should also name the time zone, added minutes and high-latitude rule. Say that Google's ads may use the phone's location, and that ads and statistics can estimate it even when the place is chosen by hand, in these confirmed words: «قد تستخدم إعلانات Google موقع هاتفك، وقد تقدّر الإعلانات والإحصاءات موقعك حتى لو اخترت المكان بيدك.» and “Google's ads may use your phone's location, and ads and statistics can estimate where you are even if you chose the place by hand.” At the release, rewrite these for the released app (button conditions 6 and 7). Include purposes, recipients, effective date, location/address lookup (Apple or Google), AdMob, Firebase Analytics, performance monitoring, messaging, storage, crash reports (say: “The app includes Google's Firebase Crashlytics, which may send crash reports, and the app has no setting to turn it off.” From `website_facts_2.1.0.md`; on Android sending is not certain. Founder, 29 December: the next update keeps them and the privacy page says so), YouTube, email attachments and hosting logs. Verify retention and deletion instructions against the recorded decision on contacts already uploaded.
 
-For the next version the founder chose personal ads with Apple's permission prompt. Implementation, removal of performance monitoring and stopping the two settings disclosures are **not verified**. Check before changing the policy. Distinguish app services from website hosting. Never imply that old uploads were erased.
+For the next version the founder chose personal ads with Apple's permission prompt. The next version is also to use AppsFlyer OneLink for invitations and keep a random install number on the phone. Implementation, removal of performance monitoring and stopping the two settings disclosures are **not verified**. Check before changing the policy. Distinguish app services from website hosting. Never imply that old uploads were erased.
 
 **Contact** `/contact/` — Invite reports by a visible email link to abd.alhaj.hussain@gmail.com, shown here and on the privacy page.
 
@@ -118,7 +118,7 @@ Tick a line only after it is checked in the released app.
 
 - [ ] Replace the Hindu temple symbol 🛕 beside «البحث عن المساجد القريبة» with 🕌, also in the English “Find Nearby Mosques”.
 - [ ] Verify that the nearby-mosque search exists.
-- [ ] Remove the accuracy claim «أوقات الصلاة الدقيقة», wherever it appears.
+- [ ] Remove the accuracy claim «أوقات الصلاة الدقيقة» and the English “Accurate Prayer Times”, wherever they appear.
 - [ ] Keep «مقالات ومصادر إسلامية» only after verifying that articles can be opened.
 - [ ] Remove the crescent and star from the app icon.
 - [ ] Use a Kaaba icon without lettering.
@@ -129,6 +129,13 @@ Tick a line only after it is checked in the released app.
 - [ ] Apply every approved correction from the check of all 136 Hisn al-Muslim chapters.
 - [ ] Apply the decided prayer-time corrections.
 - [ ] Apply the decided time-zone corrections: a city chosen by hand uses its own time zone, and each planned day uses that day's clock.
+- [ ] Use neutral objects instead of the detailed worshipper drawing, and a simple sharing symbol instead of the detailed human figure; any person still drawn has no face details.
+- [ ] Change «هذا البرنامج هوه غير ربحي», «تساعد تبرعاتكم» and the «جزاك الله خيرا» beside the ad button.
+- [ ] Disable the rewarded support video (also behind «ادعمنا»), and offer support only in Settings and About us.
+- [ ] Replace the Makkah video with a button that opens the official channel's verified live page in YouTube, with a note about ads.
+- [ ] Block the forbidden ad types, show no ads if the ad setup fails, and wait 24 hours after blocking before release.
+- [ ] Add to «اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ» the note «يُقال قبل السلام أو بعده، على خلاف بين العلماء».
+- [ ] Show the Hijri date the selected country announced, and let people choose the authority where a country has more than one.
 
 ### Other conditions for the buttons
 
@@ -151,11 +158,14 @@ Store destinations **not verified** online. Check before linking (from mobile `a
 
 **Open questions**
 - Should the disclaimer cover every harm («لسنا مسؤولين عن أي أضرار»)? Any such sentence on the site waits for the answer.
-- Which invite link service will carry the code? The privacy words for the next version wait for that choice.
+- The Project Manager is to confirm this question's status: the founder's 30 December decisions include “Remove the blanket disclaimer”, but the team board still lists it as open.
 
 **Contacts decided on 29 December**
 - The founder declined to block uploads from 2.1.0. The new version requires an unticked box explaining the purpose and duration before contacts can be saved. Implementation is **not verified**. Check it under condition 7.
 - The decision on contacts already uploaded is complete. The exact retention and deletion terms are **not verified** here. Check the decision record before publishing those details.
+
+**Invite link service: answered, not open**
+- Founder, 30 December: AppsFlyer OneLink, free plan, carries the invite code. Waits for evidence: that the released app uses it, and what it sends, before the privacy words for the next version are written.
 
 **Required updates: answered, not open**
 - Founder, 29 December: during a required update the downloaded Quran and the azkar stay open unless the fault is in them. Nothing waits for the founder. Waits for evidence: any statement that the released app does this.
@@ -188,7 +198,7 @@ Arabic first, then English. Every text needs Islamic review before publication. 
 
 | Page or text | Write now | Waits, and for what |
 |---|---|---|
-| Home | Draft now, without downloads: general introduction for daily worship, short warning and How to use link, free with ads, prayer times, adhan reminders, Quran, post-prayer azkar, tasbeeh, istikhara and Hijri calendar. Publish after Islamic review of the text and released screens | Hisn al-Muslim: all 136 chapters checked. Hajj and Umrah: kept off Home |
+| Home | Draft now, without downloads: general introduction for daily worship, short warning and How to use link, free with ads, prayer times, adhan reminders, Quran, post-prayer azkar, tasbeeh, istikhara and Hijri calendar. Publish after Islamic review of the text and released screens | Hisn al-Muslim: all 136 chapters checked and corrected in the released app. Hajj and Umrah: kept off Home |
 | How to use | Qualified 2.1.0 instructions for setup, Kuwait and العصر, with the full prayer-time warnings | Reminder duration: a test. Mushaf names: the founder's print and riwayah. Later Kuwait words: corrected app in both stores |
 | Method warnings | Yes: the 2.1.0 table, the three official-times sentences, the Saudi Ramadan difference | Hold all unsupported figures, including Kuwait, Cairo and Amman, until dated evidence is recorded |
 | Privacy | Verified 2.1.0 facts about contacts, method and العصر school, ads and location, crash reports and services | Check retention and deletion against the recorded decision and new behaviour against the released app |

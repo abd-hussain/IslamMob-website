@@ -120,7 +120,7 @@ test("every other decided correction has its own tick line", () => {
   const expected = [
     ["🛕 beside «البحث عن المساجد القريبة» with 🕌", "“Find Nearby Mosques”"],
     ["Verify that the nearby-mosque search exists"],
-    ["Remove the accuracy claim «أوقات الصلاة الدقيقة»"],
+    ["Remove the accuracy claim «أوقات الصلاة الدقيقة»", "“Accurate Prayer Times”"],
     ["«مقالات ومصادر إسلامية» only after verifying"],
     ["crescent and star from the app icon"],
     ["Kaaba icon without lettering"],
@@ -131,6 +131,13 @@ test("every other decided correction has its own tick line", () => {
     ["every approved correction", "136 Hisn al-Muslim chapters"],
     ["decided prayer-time corrections"],
     ["its own time zone", "that day's clock"],
+    ["neutral objects", "worshipper", "simple sharing symbol", "human figure", "no face details"],
+    ["«هذا البرنامج هوه غير ربحي»", "«تساعد تبرعاتكم»", "«جزاك الله خيرا»"],
+    ["Disable the rewarded support video", "only in Settings and About us"],
+    ["official channel's verified live page in YouTube", "note about ads"],
+    ["Block the forbidden ad types", "no ads if the ad setup fails", "wait 24 hours"],
+    ["«اللَّهُمَّ أَعِنِّي", "«يُقال قبل السلام أو بعده، على خلاف بين العلماء»"],
+    ["Hijri date the selected country announced", "choose the authority"],
   ];
   assert.equal(lines.length, expected.length);
   lines.forEach((line, i) => {
@@ -216,7 +223,9 @@ test("what waits for the founder is marked", () => {
   has(section("Waiting for the founder"), [
     "**Open questions**",
     "Should the disclaimer cover every harm («لسنا مسؤولين عن أي أضرار»)? Any such sentence on the site waits for the answer.",
-    "Which invite link service will carry the code? The privacy words for the next version wait for that choice.",
+    "The Project Manager is to confirm this question's status",
+    "Invite link service: answered, not open",
+    "AppsFlyer OneLink, free plan",
   ]);
   has(section("Waiting for the founder"), ["Required updates: answered, not open", "stay open unless the fault is in them", "web address","print and riwayah", "contacts already uploaded"]);
 });
