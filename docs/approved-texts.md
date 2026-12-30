@@ -1,9 +1,10 @@
 # The Islamic Reviewer's approved website texts
 
 ## How to read and check this file
-- A line starting with `> ar:` or `> en:` is **valid now** and is on the home page, letter for letter. `test/approved.test.mjs` compares every paragraph. Change the words here and in `words/` together.
-- `was ar:` and `was en:` lines are the 29 December wording that a later one replaced. Lines starting `ar:` or `en:` are not required on today's pages.
-- **Where this comes from:** the reviewer's document "Put every approved website text in one file" (29 December 2026), as an earlier run of this step copied it (commit `36688e5`, `drafts/website-approved-texts.md`). Later wording comes from `confirmed_texts.md`, `kuwait_words.md`, `plan.md` and that earlier run's record of the 30 December report. The reviewer's own reports were not reopened for this copy, so the tester should compare with them.
+- A line starting with `> ar:` or `> en:` is **valid now** and is on the home page, letter for letter. `test/approved.test.mjs` compares every paragraph, and the lines the plan quotes. Change the words here and in `words/` together.
+- `was ar:` and `was en:` lines are the 29 December wording that a later one replaced; no page or plan may bring them back. Lines starting `ar:` or `en:` are not required on today's pages.
+- **The reviewer's own file** is `test/reviewer-texts.md`: the box in the report `2026-12-30T08-07-54/t1-islamic.md` (texts T1 to T25, B1 to B4, C1 to C8), cut out by line number, unchanged. It sits in `test/` because its older T2 has figures that are banned everywhere else. Don't edit it, and don't copy from its T2 or T24.
+- **Later wording replaces two of its texts:** T2 (Kuwait, here 1B) and T24 (the "Save" notice). See `confirmed_texts.md` and `kuwait_words.md`. The tests compare every other home page text with the reviewer's file.
 - App facts describe version 2.1.0, read in code, not run.
 - `wordingApproved` stays `false` until the reviewer has checked the finished pages.
 
@@ -32,7 +33,7 @@ Page: paragraph 2, the first sentence before 1B and the rest after it.
 
 ### 1B. Kuwait paragraph and warning
 Source: S5 (2026-12-29), updated in the 30 December 13-28-27 handoff, text 2. Founder: "Add the instruction with my warning text".
-Page: after the method-by-country sentence. Place texts 5 and 5b in a separate paragraph before setup. Also in `kuwait_words.md`.
+Page: paragraph 2, after the method-by-country sentence. Texts 5 and 5b of `confirmed_texts.md` are paragraph 1, before setup. Also in `kuwait_words.md`.
 The replaced middle gave minute figures. It is not repeated here, because a test keeps those figures out of the project.
 Not verified: that the app's times match Kuwait's official calendar.
 > ar: في الكويت، يستخدم الإصدار 2.1.0 طريقة حساب الأردن تلقائيًا، حتى مع تفعيل الموقع. إن كنت تتبع المواقيت الرسمية في الكويت، فيمكنك اختيار «الكويت» من «طريقة الحساب» في «حساب مواقيت الصلاة»، ثم الضغط على «حفظ». قارن أولًا وقتَي المغرب والعشاء في التطبيق بالتقويم الرسمي لمنطقتك، فقد يظهران أبكر عند الانتقال من طريقة الأردن إلى «الكويت». وإن ظهر أحدهما في التطبيق أبكر من موعده الرسمي، فانتظر الموعد الرسمي قبل أن تصلي أو تفطر. ولم نتأكد بعد من مطابقة مواقيت التطبيق للتقويم الرسمي، فاعتمد في الصلاة والصيام تقويم الجهة الدينية الرسمية التي تتبعها.
@@ -66,14 +67,14 @@ Sources: S3, S7, S12. Founder: "Write only «عند المذاهب السنّي�
 > ar: وللعصر قولان عند المذاهب السنّية الأربعة: يدخل وقته عند الجمهور، وهم المالكية والشافعية والحنابلة، ومعهم أبو يوسف ومحمد بن الحسن الشيباني من الحنفية، إذا صار ظل الشيء مثله بعد ظل الزوال، وهو خيار «الشافعي» في التطبيق. وعلى القول المشهور عن أبي حنيفة يدخل إذا صار الظل مثليه بعد ظل الزوال، فيتأخر، وهو خيار «الحنفي».
 > en: Among the four Sunni schools there are two views on when Asr begins. For the majority (the Maliki, Shafi'i and Hanbali schools, with Abu Yusuf and Muhammad ibn al-Hasan al-Shaybani of the Hanafi school), it starts when an object's shadow equals its length, beyond its noon shadow: the "Shafi" choice in the app. In Abu Hanifa's well-known view it starts when the shadow is twice the length, beyond the noon shadow, so later: the "Hanafi" choice.
 
-A closing sentence in S6 may follow. It is not required:
-ar: يختار التطبيق أحدهما حسب البلد عند الإعداد الأول، ويمكنك تغييره لاحقًا من إعدادات الحساب.
-en: The app picks one by country at first setup, and you can change it later in the calculation settings.
+A closing sentence in S6, left out by the reviewer's file (part E) because it contradicts 1A:
+was ar: يختار التطبيق أحدهما حسب البلد عند الإعداد الأول، ويمكنك تغييره لاحقًا من إعدادات الحساب.
+was en: The app picks one by country at first setup, and you can change it later in the calculation settings.
 
 ## A2. Common questions: «ماذا لو اختلفت المواقيت عن مواقيت بلدي؟» / "What if the times differ from my country's?"
 
 ### 2A. First paragraph
-Sources: S4 and S7 (2026-12-29, founder: "Use my replacement texts"), then T9 to T14 and T5 (30 December).
+Sources: S4 and S7 (2026-12-29, founder: "Use my replacement texts"), then T9 to T14 and T24 (30 December).
 was ar: اتبع في الصلاة والصيام المواقيت التي تعلنها الجهة الدينية الرسمية التي تتبعها في بلدك. قد يختلف الإصدار 2.1.0 عنها بدقائق في بعض البلدان، وقد يصل الفرق إلى ساعة كاملة بعد تغيير الساعة في بلدك. افتح «حساب مواقيت الصلاة» في الإعدادات، وتأكد من «طريقة الحساب»، خاصة إذا اخترت بلدك يدويًا، ولا تغيّرها إلا إذا كانت جهتك تعتمد غيرها.
 was en: For prayer and fasting, follow the times announced by the official religious authority you follow in your country. Version 2.1.0 can differ from them by minutes in some countries, and by up to a full hour after the clocks change in your country. Open "Prayer Calculation Settings" in Settings and check "Calculation Method", especially if you picked your country by hand. Change it only if your authority uses another.
 was ar: ثم اضغط «حفظ»، وأغلق التطبيق تمامًا وافتحه من جديد. وإذا أضفت دقائق، فلن تظهر في الشاشة الرئيسية ولا في أعلى شاشة الصلاة.
@@ -83,7 +84,7 @@ was en: Then tap "Save", close the app completely and open it again. If you add 
 > en: For prayer and fasting, follow the times announced by the official religious authority you follow in your country. Version 2.1.0 can differ from them by minutes in some countries. After a clock change, times may be off by an hour or more. The monthly timetable can already show the wrong hour for dates after the next clock change. In version 2.1.0, when you tap “Save” in “Prayer Calculation Settings” while online, the app sends Google all your prayer calculation settings, including the calculation method and your chosen school for Asr. They can reveal your religious school. Open "Prayer Calculation Settings" in Settings and check "Calculation Method", especially if you picked your country by hand. Change it only if your authority uses another. Among the four Sunni schools there are two views on when Asr begins. Choose the one you follow under "Mathhab". Then tap "Save", close the app completely and open it again. Minutes you add by hand are used in the reminders and the prayer timetable, but the next prayer time on Home and at the top of the Prayer screen may not include them.
 
 ### 2B. Known differences and Saudi Arabia in Ramadan
-Page: paragraph 3 of the answer: the first pair, then "Early Maghrib" (2D) with a full stop, then the Saudi pair.
+Page: paragraph 3 of the answer: the first pair, then the Saudi pair.
 Lead: S3. 2026-12-29.
 > ar: في الإصدار 2.1.0 فروق معروفة.
 > en: Version 2.1.0 has known differences.
@@ -101,13 +102,17 @@ was en: Summer times in northern countries can be wrong, and times may be an hou
 > en: Summer times in northern countries can be wrong (not verified).
 
 ### 2D. Country picked by hand, and which times to follow
-Page: paragraph 5: hand-picked country, official times, sunrise, country not on the list.
+Page: paragraph 5: hand-picked country, early Maghrib (with a full stop), official times, sunrise, country not on the list.
 
 Hand-picked country: S3 (2026-12-29), replaced by T18 (T3 in `confirmed_texts.md`, 30 December).
 was ar: وإذا اخترت البلد يدويًا تُحسب المواقيت لمدينة واحدة محددة قد تكون بعيدة عنك، وبطريقة الأردن وخيار «الشافعي» للعصر ولو كان البلد غيره.
 was en: If you pick your country by hand, times are calculated for one fixed city, which may be far from you, with Jordan's method and the "Shafi" choice for Asr even for another country.
 > ar: إذا اخترت بلدك يدويًا عند الإعداد، تُحسب المواقيت لمدينة واحدة قد لا تكون مدينتك، بطريقة الأردن وخيار «الشافعي» للعصر وبتوقيت هاتفك. وقد تخطئ ساعات إذا كان البلد الذي اخترته بعيدًا عن مكانك. وقد يظهر المغرب قبل الغروب عندك، والفجر بعد دخول وقته. ومع «غير ذلك» تكون المواقيت خاطئة تمامًا. لا تعتمد على هذه المواقيت للصلاة أو الصيام.
 > en: If you pick your country by hand at setup, times are calculated for one fixed city, possibly not yours, with Jordan's method, the "Shafi" choice for Asr and your phone's time zone. They can be wrong by hours if the country you picked is far from where you are. Maghrib may appear before sunset where you are, and Fajr after its time has begun. With "Other", the times are completely wrong. Do not rely on these times for prayer or fasting.
+
+Early Maghrib (T19, directly before the official times): S8. Founder chose these words. 2026-12-29.
+> ar: قد يظهر المغرب أبكر من الموعد الرسمي بعدة دقائق في بعض البلدان
+> en: In some countries, Maghrib may appear several minutes before the official time
 
 Official times: S8. Founder: "Add my sentence about using the official times". 2026-12-29.
 > ar: اعتمد للصلاة والصيام على مواقيت الجهة الدينية الرسمية التي تتبعها. وإذا كان المغرب في التطبيق أبكر منها، فانتظر الموعد الرسمي قبل أن تصلي أو تفطر.
@@ -121,17 +126,13 @@ Sunrise: S10. Founder chose these words. 2026-12-29.
 > ar: وإذا كان الشروق في التطبيق متأخرًا عنها، فصلِّ الفجر قبل الموعد الرسمي للشروق.
 > en: If the app shows sunrise later, pray Fajr before the official sunrise time.
 
-Early Maghrib: S8. Founder chose these words. 2026-12-29.
-> ar: قد يظهر المغرب أبكر من الموعد الرسمي بعدة دقائق في بعض البلدان
-> en: In some countries, Maghrib may appear several minutes before the official time
-
 The answer also carries the three texts of 1C.
 
-Also approved in S3, not required:
-ar: بعض المواقيت تختلف دقائق.
-en: Some times are a few minutes off.
-ar: ويُستخدم الخياران نفسهما في الكويت وإيطاليا وأفغانستان وكوسوفو ولو سمحت بمعرفة موقعك.
-en: The same two settings are used in Kuwait, Italy, Afghanistan and Kosovo, even if you allow location.
+Approved in S3, left out by the reviewer's file (part E) because T2, T3 and T9 cover them:
+was ar: بعض المواقيت تختلف دقائق.
+was en: Some times are a few minutes off.
+was ar: ويُستخدم الخياران نفسهما في الكويت وإيطاليا وأفغانستان وكوسوفو ولو سمحت بمعرفة موقعك.
+was en: The same two settings are used in Kuwait, Italy, Afghanistan and Kosovo, even if you allow location.
 
 ## A3. "Also in the app" / «وفي التطبيق أيضًا»
 
@@ -158,9 +159,9 @@ ar: الدقائق التي تضيفها يدويًا تدخل في التنبي
 en: Minutes you add by hand are used in the reminders and the prayer timetable, but the next prayer time on Home and at the top of the Prayer screen may not include them.
 
 ### B3. Calculated start of رمضان، شوال، ذو الحجة
-Source: founder's decision, 29 December 2026.
+Source: founder's decision, 29 December 2026 (Arabic). The English is the reviewer's (its B1).
 ar: بداية الشهر هنا محسوبة، والمعتمد ما تعلنه الجهة الرسمية في بلدك
-en: NOT FOUND (no approved English)
+en: The start of the month here is calculated. The date to rely on is the one your country's official authority announces.
 
 ### B4. Hijri date labels
 Source: founder's decisions, 28 and 29 December 2026.
@@ -179,6 +180,7 @@ en: Maghrib ends when the twilight disappears, before this time.
 Source: report 2026-12-29T03-39-51. Founder: "Name who holds each view and explain how each reads the ayah".
 Not fully verified: only one source was opened for how the Hanafis divide (https://shamela.ws/book/433/468).
 Keep the ayah away from buttons.
+**To confirm (`islamic`):** `plan.md`, "Umrah", says "Malikis and most Hanafis" (29 December, report 16-08-16, point 3); the words below, the reviewer's B4, say "Malikis, and in the sound Hanafi view". The plan changes once the reviewer confirms.
 ar: اختلف العلماء في حكم العمرة. فهي واجبة مرة في العمر على المستطيع في الأظهر عند الشافعية والصحيح عند الحنابلة، ويستدلون بقوله تعالى: ﴿وَأَتِمُّوا الْحَجَّ وَالْعُمْرَةَ لِلَّهِ﴾ (البقرة: 196)، لأن الأمر فيها عندهم يفيد الوجوب. وهي سنة مؤكدة عند المالكية وفي الصحيح عند الحنفية، وقال بعض الحنفية بوجوبها. ويرى القائلون بأنها سنة أن الآية تأمر بإتمامها بعد الشروع فيها، لا بابتدائها.
 en: Scholars differ on Umrah. In the stronger Shafi'i view and the sound Hanbali view, it is obligatory once in a lifetime for those able. They cite 'And complete the Hajj and Umrah for Allah' (al-Baqarah 2:196), because they read its command as an obligation. For the Malikis, and in the sound Hanafi view, it is a confirmed Sunnah, though some Hanafis say it is obligatory. Those who call it a Sunnah read the verse as a command to complete Umrah once begun, not to begin it.
 
@@ -199,21 +201,22 @@ NOT FOUND: an approved Arabic or English page sentence, or the non-Arab line.
 
 ---
 
-# Comparison with the pages, 30 December 2026
-"Before" is the branch as this step found it (commit `58c0d37`).
+# Compared with the reviewer's file, 30 December 2026
+`test/approved.test.mjs` makes this comparison.
 
-| Entry | Before | Now |
-| --- | --- | --- |
-| 1A | Same | Same |
-| 1B | Same as the valid wording | Same |
-| 1C (step 1 and answer) | **Different:** one sentence for five countries, "not yet compared" missing for Azerbaijan, and a developer's Asr note | Corrected: same |
-| 1D | Same | Same |
-| 1E | **Different:** the schools in brackets and «ومنهم»; "of the Hanafi school" missing | Corrected: same |
-| 2A | Same | Same |
-| 2B | **Different in English only:** words of the Saudi example in another order | Corrected: same |
-| 2C | Same as T17 | Same |
-| 2D | Same as T18 and the other four lines | Same |
-| A3 Hijri line | **Different:** "may differ from the date announced in your country" missing | Corrected: same |
-| B1, B2 | Same, inside 2A | Same |
-| B3, B5, B6, B7 | Not on the home page | Unchanged |
-| B4 | Only the Umm al-Qura label applies; same | Same |
+| Reviewer's text | Pages |
+| --- | --- |
+| T1, T3 to T18, T20 to T23, T25 | Same words, in the reviewer's places |
+| T19 | Was after T15; now directly before T20. A full stop is added, as the reviewer asks |
+| T2 (Kuwait) | Differs: the pages have the later Kuwait paragraph. Not checked again here |
+| T24 ("Save" notice) | Differs: the pages have the later notice |
+| B1 (month start) | English added here and in the plan. On no page |
+| B2, B3 | Same. B2's "MISSING" English is our "NOT FOUND" |
+| B4 (Umrah) | On no page. The plan's line still differs: to confirm |
+| C1 to C8 | App texts. On no page |
+
+**Still missing (the reviewer's part D):**
+- English for «حسب إعلان بلدك».
+- The page sentence for countries not yet confirmed, with the line for non-Arab countries.
+- The note and labels beside each city's prayer times.
+- The dated examples for Cairo and Amman.
