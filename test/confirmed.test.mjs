@@ -42,3 +42,25 @@ for (const [language, file, question] of [
     for (const words of [save, ads]) assert.ok(privacy.includes(`<li>${words}</li>`));
   });
 }
+
+// Replaced on 30 December: the first "Save" notice and the Kuwait minute figures.
+const replaced = /يرسل التطبيق ما اخترته إلى Google|sends your choices to Google|أربع\s+دقائق|دقيقتين\s+أو\s+ثلاثًا|four\s+minutes\s+earlier|two\s+or\s+three\s+minutes\s+earlier/i;
+
+test("the old Google notice and Kuwait figures are recognised", () => {
+  for (const old of [
+    "يرسل التطبيق ما اخترته إلى Google: كل إعدادات حساب المواقيت",
+    "the app sends your choices to Google: all the calculation settings",
+    "فتغيير الطريقة إلى «الكويت» يقدّم المغرب أربع دقائق والعشاء دقيقتين أو ثلاثًا تقريبًا",
+    "Switching to Kuwait moves Maghrib four minutes earlier and Isha about two or three minutes earlier",
+  ]) assert.match(old, replaced);
+  for (const now of lines) assert.doesNotMatch(now, replaced);
+});
+
+test("no page, word file or document brings them back", () => {
+  const files = fs.readdirSync(root, { recursive: true }).map(String)
+    .filter((f) => /\.(html|md|mjs)$/.test(f) && !/^(\.git|dist|test)(\/|$)|node_modules/.test(f));
+  for (const file of ["index.html", "en/index.html", "words/ar.mjs", "words/en.mjs", "docs/plan.md", "docs/kuwait_words.md"]) {
+    assert.ok(files.includes(file), file);
+  }
+  for (const file of files) assert.doesNotMatch(read(file), replaced, file);
+});
