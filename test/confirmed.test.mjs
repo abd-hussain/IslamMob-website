@@ -6,10 +6,18 @@ import { test } from "node:test";
 
 const root = path.resolve(import.meta.dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
-const lines = read("docs/confirmed_texts.md").split("\n").filter((l) => l.startsWith("> ")).map((l) => l.slice(2));
+// Keep the reviewer's Markdown intact, including the separate opening and closing of text 2.
+const original = read("docs/confirmed_texts.md");
+const texts = ["ar", "en"].map(lang => {
+  const parts = original.split("\n").filter(line => line.startsWith(`> ${lang}: `)).map(line => line.slice(6));
+  assert.equal(parts.length, 10);
+  const [month, middle, opening, closing, manual, travel, save, warning, ads, summer] = parts;
+  return [month, [opening, middle, closing].join(" "), manual, travel, save + " " + warning, ads, summer];
+});
+const lines = texts[0].flatMap((ar, i) => [ar, texts[1][i]]);
 
 test("the plan records all six pairs in the method table and privacy paragraph", () => {
-  assert.equal(lines.length, 12);
+  assert.equal(lines.length, 14);
   const plan = read("docs/plan.md");
   const table = plan.split("**2.1.0 wording for Marketing**")[1].split("And for every method")[0];
   const privacy = plan.split("\n").find(line => line.startsWith("**Privacy**"));
@@ -18,6 +26,7 @@ test("the plan records all six pairs in the method table and privacy paragraph",
     assert.match(ar, /[\u0600-\u06ff]/);
     assert.match(en, /[a-z]/);
     if (i < 8) assert.ok(table.includes(`| ${ar} | ${en} |`), en);
+    else if (i === 12) assert.ok(plan.includes(ar) && plan.includes(en));
     else assert.ok(privacy.includes(`«${ar}» and “${en}”`), en);
   }
 });
@@ -31,9 +40,11 @@ for (const [language, file, question] of [
     const setup = page.split('<ol class="tiles steps">')[1].split("</li>")[0];
     const answer = page.split(`<summary>${question}`)[1].split("</details>")[0];
     const privacy = page.split('id="privacy">')[1].split("</ul>")[0];
-    const [month, kuwait, manual, travel, save, ads] = lines.filter((_, i) => i % 2 === language);
+    const [month, kuwait, manual, travel, save, ads, summer] = texts[language];
+    assert.ok(answer.indexOf(summer) < answer.indexOf(manual));
+    assert.ok(setup.indexOf(save) < setup.indexOf(kuwait));
     for (const [words, ...sections] of [
-      [month, answer], [kuwait, setup], [manual, answer], [travel, setup],
+      [month, answer], [summer, answer], [kuwait, setup], [manual, answer], [travel, setup],
       [save, setup, answer, privacy], [ads, privacy],
     ]) {
       for (const section of sections) assert.ok(section.includes(words), words);
