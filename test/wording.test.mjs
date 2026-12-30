@@ -27,7 +27,7 @@ const needed = {
   "index.html": {
     "question": "ماذا لو اختلفت",
     "travel": "وفي الإصدار 2.1.0 تبقى بعد السفر طريقة الحساب ومذهب العصر والمنطقة الزمنية المحفوظة من قبل، فقد تخطئ المواقيت ساعة أو أكثر إذا اختلف التوقيت. بعد السفر راجع «المنطقة الزمنية» و«طريقة الحساب» و«المذهب» في «حساب مواقيت الصلاة»، وقارن المواقيت بمواقيت الجهة الدينية الرسمية التي تتبعها.",
-    "schools": "(المالكية والشافعية والحنابلة)، ومنهم أبو يوسف ومحمد بن الحسن الشيباني",
+    "schools": "وهم المالكية والشافعية والحنابلة، ومعهم أبو يوسف ومحمد بن الحسن الشيباني من الحنفية",
     "maghrib": "قد يظهر المغرب أبكر من الموعد الرسمي بعدة دقائق في بعض البلدان.",
     "privacy": [/«حفظ».*إلى Google/, /إعلانات Google موقع هاتفك/, /حتى لو اخترت المكان بيدك/],
     "method": "عند الإعداد الأول، إذا سمحت للتطبيق بمعرفة موقعك، يختار الإصدار 2.1.0 طريقة الحساب وقول العصر حسب بلدك. في الكويت، يستخدم الإصدار 2.1.0 طريقة حساب الأردن تلقائيًا، حتى مع تفعيل الموقع. " + warnings(0).compare + " " + save[0] + " إن كنت تتبع المواقيت الرسمية في الكويت، فاختر «الكويت» من «طريقة الحساب» في «حساب مواقيت الصلاة»، ثم اضغط «حفظ». ولم نتأكد بعد من مطابقة مواقيت التطبيق للتقويم الرسمي، فاعتمد في الصلاة والصيام تقويم الجهة الدينية الرسمية التي تتبعها. أما إذا اخترت بلدك بيدك، فيبدأ بطريقة الأردن وخيار «الشافعي» للعصر. ويحدث ذلك أيضًا في بعض البلدان حتى مع السماح بالموقع، مثل إيطاليا وأفغانستان وكوسوفو.",
@@ -37,8 +37,11 @@ const needed = {
     "isha": "في رمضان، يكون العشاء في السعودية بعد المغرب بساعتين (120 دقيقة) حسب تقويم أم القرى. أما الإصدار 2.1.0 من التطبيق، بطريقة «جامعة أم القرى بمكة المكرمة» ودون تعديل الدقائق، فيعرضه بعد المغرب بـ90 دقيقة، أي قبل موعد التقويم بنصف ساعة.",
     "wait": "اعتمد للصلاة والصيام على مواقيت الجهة الدينية الرسمية التي تتبعها. وإذا كان المغرب في التطبيق أبكر منها، فانتظر الموعد الرسمي قبل أن تصلي أو تفطر.",
     "sunrise": "وإذا كان الشروق في التطبيق متأخرًا عنها، فصلِّ الفجر قبل الموعد الرسمي للشروق.",
-    "calendar": "مواقيت الصلاة لكل يوم من الشهر الهجري: المواقيت بطريقة الحساب المختارة في إعداداتك، والتواريخ بتقويم أم القرى",
+    "calendar": "مواقيت الصلاة لأيام الشهر الهجري. التواريخ الهجرية حسب تقويم أم القرى، وقد تختلف عن التاريخ المعلن في بلدك.",
     "old": [
+      "المواقيت بطريقة الحساب المختارة في إعداداتك",
+      "ومنهم أبو يوسف ومحمد",
+      "يبقى العصر محسوبًا بقاعدة سنّية",
       "أعد فتحه مرتين",
       "يرسل التطبيق ما اخترته إلى Google",
       "وقد يصل الخطأ إلى ساعة بعد تغيير التوقيت",
@@ -57,18 +60,21 @@ const needed = {
   "en/index.html": {
     "question": "What if the times differ",
     "travel": "In version 2.1.0, the calculation method, Asr school and time zone saved earlier stay after you travel, so times can be wrong by an hour or more where the clock is different. After travelling, check \"Time Zone\", \"Calculation Method\" and \"Mathhab\" in \"Prayer Calculation Settings\", and compare the times with the official religious authority you follow.",
-    "schools": "(Malikis, Shafi‘is and Hanbalis), including Abu Yusuf and Muhammad ibn al-Hasan al-Shaybani",
+    "schools": "(the Maliki, Shafi'i and Hanbali schools, with Abu Yusuf and Muhammad ibn al-Hasan al-Shaybani of the Hanafi school)",
     "maghrib": "In some countries, Maghrib may appear several minutes before the official time.",
     "privacy": [/tap “Save”.*while online, the app sends Google/, /Google's ads may use your phone's location/, /even if you chose the place by hand/],
     "method": "During first setup, if you allow location, version 2.1.0 chooses the calculation method and the Asr view for your country. In Kuwait, version 2.1.0 automatically uses Jordan's calculation method, even with location on. " + warnings(1).compare + " " + save[1] + " If you follow Kuwait's official times, choose \"Kuwait\" under \"Calculation Method\" in \"Prayer Calculation Settings\", then tap \"Save\". We have not yet confirmed that the app's times match the official calendar, so for prayer and fasting use the calendar of the official religious authority you follow. If you pick your country by hand, it starts with Jordan's method and the \"Shafi\" choice for Asr. This also happens in some countries even with location allowed, such as Italy, Afghanistan and Kosovo.",
     "faq": "For prayer and fasting, follow the times announced by the official religious authority you follow in your country. Version 2.1.0 can differ from them by minutes in some countries. " + warnings(1).month + " " + save[1] + " " + rows[2][1] + " Among the four Sunni schools there are two views on when Asr begins. Choose the one you follow under \"Mathhab\". " + rows[3][1] + " " + warnings(1).minutes,
     ...warnings(1),
     "save": save[1],
-    "isha": "In Ramadan, the Umm al-Qura calendar sets Isha in Saudi Arabia two hours (120 minutes) after Maghrib. With the “Umm Al-Qura University, Makkah” method and the minute settings unchanged, version 2.1.0 of the app shows it 90 minutes after Maghrib, half an hour before the calendar's time.",
+    "isha": "In Ramadan, the Umm al-Qura calendar sets Isha in Saudi Arabia two hours (120 minutes) after Maghrib. Version 2.1.0 of the app, with the “Umm Al-Qura University, Makkah” method and with the minute settings unchanged, shows it 90 minutes after Maghrib, half an hour before the calendar's time.",
     "wait": "For prayer and fasting, rely on the times of the official religious authority you follow. If the app shows Maghrib earlier, wait for the official time before you pray or break your fast.",
     "sunrise": "If the app shows sunrise later, pray Fajr before the official sunrise time.",
-    "calendar": "Prayer times for each day of a Hijri month: times use the calculation method in your settings, dates use the Umm al-Qura calendar",
+    "calendar": "Prayer times for each day of a Hijri month. Hijri dates follow the Umm al-Qura calendar («تقويم أم القرى») and may differ from the date announced in your country.",
     "old": [
+      "times use the calculation method in your settings",
+      "including Abu Yusuf",
+      "Asr is still calculated by a Sunni rule",
       "Fully close and reopen the app twice",
       "sends your choices to Google",
       "times may be an hour off after a clock change",
@@ -102,7 +108,9 @@ for (const [file, expected] of Object.entries(needed)) {
       assert.equal(page.split(expected[key]).length - 1, 1, key);
     }
     for (const section of [step, answer]) {
-      assert.match(section, file === "index.html" ? /في العراق ولبنان والبحرين والكويت وأذربيجان/ : /In Iraq, Lebanon, Bahrain, Kuwait and Azerbaijan/);
+      for (const words of file === "index.html" ? [/في العراق ولبنان والبحرين والكويت يختار/, /وكذلك في أذربيجان/] : [/In Iraq, Lebanon, Bahrain and Kuwait the app/, /In Azerbaijan, too/]) {
+        assert.match(section, words);
+      }
     }
     assert.ok(step.includes(expected.travel));
     // Both warnings come before the Kuwait switch, and the "Save" notice before every Save instruction.
@@ -158,17 +166,17 @@ test("no unverified Amman comparison in either language", () => {
 });
 
 // «الجعفري» changes the method only, and Asr stays on a Sunni rule. The founder decided to
-// say so beside each invitation to choose it. These two sentences are the Website
-// Developer's wording and still wait for the Islamic Reviewer's check.
+// say so beside each invitation to choose it. The reviewer's note follows the Azerbaijan sentence.
 const asrLimit = {
-  "index.html": { invitation: "ويمكنك اختيار «الجعفري» من طرق الحساب.", note: "ومع «الجعفري» يبقى العصر محسوبًا بقاعدة سنّية، فخيارا العصر في التطبيق هما «الشافعي» و«الحنفي» فقط." },
-  "en/index.html": { invitation: "you can choose “Jafari” from the calculation methods.", note: "Even with “Jafari”, Asr is still calculated by a Sunni rule: the only Asr choices in the app are “Shafi” and “Hanafi”." },
+  "index.html": { invitation: "ويمكنك اختيار «الجعفري» من طرق الحساب.", note: "لكن العصر يُحسب حتى مع «الجعفري» بأحد القولين السنّيين المذكورين في «المذهب»، فاعتمد للعصر مواقيت الجهة الدينية التي تتبعها." },
+  "en/index.html": { invitation: "you can choose “Jafari” from the calculation methods.", note: "But even with “Jafari”, Asr is calculated by one of the two Sunni views under “Mathhab”, so for Asr use the times of the religious authority you follow." },
 };
 
 for (const [file, { invitation, note }] of Object.entries(asrLimit)) {
   test(`${file}: the Asr limit of «الجعفري» is beside both invitations`, () => {
     for (const section of [firstStep(file), answerTo(file, needed[file].question)]) {
-      assert.ok(plain(section).includes(`${invitation} ${note}`));
+      const words = plain(section);
+      assert.ok(words.includes(invitation) && words.indexOf(note) > words.indexOf(invitation));
     }
   });
 }

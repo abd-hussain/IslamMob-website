@@ -22,10 +22,12 @@ The Islamic Reviewer’s 30 December report (08-37-58) replaces the minute figur
 > In Kuwait, version 2.1.0 automatically uses Jordan's calculation method, even with location on. First compare the app’s Maghrib and Isha times with your local official timetable, as switching from Jordan’s method to “Kuwait” may show both prayers earlier. In version 2.1.0, when you tap “Save” in “Prayer Calculation Settings” while online, the app sends Google all your prayer calculation settings, including the calculation method and your chosen school for Asr. If you follow Kuwait's official times, choose "Kuwait" under "Calculation Method" in "Prayer Calculation Settings", then tap "Save". We have not yet confirmed that the app's times match the official calendar, so for prayer and fasting use the calendar of the official religious authority you follow.
 
 ## Sunni sentence, Arabic
-> في العراق ولبنان والبحرين والكويت وأذربيجان يختار التطبيق طريقة سنّية، ويمكنك اختيار «الجعفري» من طرق الحساب.
+> في العراق ولبنان والبحرين والكويت يختار التطبيق طريقة سنّية، ويمكنك اختيار «الجعفري» من طرق الحساب.
 
 ## Sunni sentence, English
-> In Iraq, Lebanon, Bahrain, Kuwait and Azerbaijan the app chooses a Sunni method, and you can choose “Jafari” from the calculation methods.
+> In Iraq, Lebanon, Bahrain and Kuwait the app chooses a Sunni method, and you can choose “Jafari” from the calculation methods.
+
+Azerbaijan has its own sentence, straight after this one: see `approved-texts.md`, 1C.
 
 ## English spelling
 Use “Jafari” to match the app. Keep «الجعفري» in Arabic.

@@ -24,9 +24,11 @@ function missing(html, words) {
   return sentences.filter((s, i) => byCountry.some((p) => p.test(s)) && !sentences.slice(i + 1).join(" ").startsWith(words));
 }
 
-// Every sentence about the app's Sunni method that leaves out Kuwait.
+// Every sentence about the app's Sunni method that leaves out Kuwait. The reviewer keeps
+// Azerbaijan in a sentence of its own, so that one sentence alone is let through.
+const azerbaijan = ["وكذلك في أذربيجان يختار التطبيق طريقة رابطة العالم الإسلامي،", "In Azerbaijan, too, the app chooses a Sunni method,"];
 const oldSunni = (html) => text(html).split(/(?<=[.!?؟]) /)
-  .filter((s) => /طريقة سنّية|\bSunni method\b/.test(s) && !/الكويت|\bKuwait\b/.test(s));
+  .filter((s) => /طريقة سنّية|\bSunni method\b/.test(s) && !/الكويت|\bKuwait\b/.test(s) && !azerbaijan.some((a) => s.startsWith(a)));
 
 test("docs hold the instruction and its warning in both languages", () => {
   assert.ok(arabic.includes("قارن أولًا وقتَي المغرب والعشاء في التطبيق بالتقويم الرسمي لمنطقتك، فقد يظهران أبكر عند الانتقال من طريقة الأردن إلى «الكويت»."));
@@ -39,10 +41,10 @@ test("docs hold the instruction and its warning in both languages", () => {
 });
 
 test("the Sunni sentence names Kuwait, and the three-country one is caught", () => {
-  assert.match(sunniArabic, /^في العراق ولبنان والبحرين والكويت وأذربيجان /);
-  assert.match(sunniEnglish, /^In Iraq, Lebanon, Bahrain, Kuwait and Azerbaijan /);
+  assert.match(sunniArabic, /^في العراق ولبنان والبحرين والكويت /);
+  assert.match(sunniEnglish, /^In Iraq, Lebanon, Bahrain and Kuwait /);
   assert.deepEqual(oldSunni(`<p>${sunniArabic}</p><p>${sunniEnglish}</p>`), []);
-  for (const old of [sunniArabic.replace(" والكويت", ""), sunniEnglish.replace(", Kuwait and", " and")]) {
+  for (const old of [sunniArabic.replace(" والكويت", ""), sunniEnglish.replace("Bahrain and Kuwait", "and Bahrain")]) {
     assert.deepEqual(oldSunni(`<p>${old}</p>`), [old]);
   }
 });
