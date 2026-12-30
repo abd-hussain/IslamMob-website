@@ -29,6 +29,13 @@ test("Home keeps a short warning and links to the full instructions in each lang
   ]);
 });
 
+test("Hisn al-Muslim is named only once it is checked and corrected in the released app", () => {
+  const home = section("Pages and words").split("**How to use**")[0];
+  has(home, ["Name Hisn al-Muslim only after all 136 chapters are checked and corrected in the released app"]);
+  const row = section("For Marketing").split("\n").find((line) => line.startsWith("| Home |")) ?? "";
+  has(row, ["Hisn al-Muslim: all 136 chapters checked and corrected in the released app"]);
+});
+
 test("the pilgrimage guide names its scope in both languages", () => {
   const guide = section("Religious text corrections").split("- **Hajj and Umrah:**")[1].split("- **Istikhara:**")[0];
   has(guide, [

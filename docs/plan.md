@@ -11,7 +11,7 @@ Present the phone app. The only tool is prayer times for each city, from the app
 
 ## Pages and words
 
-**Home** `/` — Introduce IslamMob for daily worship. After Islamic review of released screens, describe prayer times, adhan reminders, Quran, post-prayer azkar, tasbeeh, istikhara and Hijri calendar. Post-prayer azkar, tasbeeh and istikhara are named now, though 2.1.0 still has known mistakes in them. Leave Hajj and Umrah off both home pages. Name Hisn al-Muslim only after all 136 chapters are checked, and mention the guide elsewhere only after the whole guide is checked.
+**Home** `/` — Introduce IslamMob for daily worship. After Islamic review of released screens, describe prayer times, adhan reminders, Quran, post-prayer azkar, tasbeeh, istikhara and Hijri calendar. Post-prayer azkar, tasbeeh and istikhara are named now, though 2.1.0 still has known mistakes in them. Leave Hajj and Umrah off both home pages. Name Hisn al-Muslim only after all 136 chapters are checked and corrected in the released app, and mention the guide elsewhere only after the whole guide is checked.
 
 Keep a short warning on Home and link directly to the full prayer-time warnings in How to use.
 
