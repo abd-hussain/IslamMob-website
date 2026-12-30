@@ -50,22 +50,31 @@ ${list([[3, 3], [1, 1], [12, 33], [0, 33]], ([done, all]) => `  <li><span aria-h
 <p class="note">${esc(s.tasbeehNote)}</p>`,
 };
 
-export function render(w) {
-  const s = w.screen;
-  const text = (value) => (w.lang === "ar" ? esc(value) : esc(value).replace(arabic, '<span lang="ar">$&</span>'));
-  const otherLink = `href="${w.other.path}" hreflang="${w.other.lang}" lang="${w.other.lang}"`;
+const mail = `<a href="mailto:${email}" dir="ltr">${email}</a>`;
+// Arabic inside an English page is marked.
+const textIn = (w) => (value) => (w.lang === "ar" ? esc(value) : esc(value).replace(arabic, '<span lang="ar">$&</span>'));
+
+// Everything around the <main> of a page. `page` is "home", "policy" or "contact".
+function layout(w, page, main) {
+  const here = page === "home" ? w : w[page];
+  const [arPath, enPath] = [ar, en].map((words) => (page === "home" ? words : words[page]).path);
+  const otherLink = `href="${w.lang === "ar" ? enPath : arPath}" hreflang="${w.other.lang}" lang="${w.other.lang}"`;
+  const home = page === "home" ? "" : w.path;
+  const current = (name) => (page === name ? ' aria-current="page"' : "");
+  // The contact page already shows the address, so its footer doesn't repeat it.
+  const contact = page === "contact" ? "" : `\n  <h2>${esc(w.contactTitle)}</h2>\n  <p>${esc(w.contactText)} ${mail}</p>`;
   return `<!DOCTYPE html>
 <!-- Made by build.mjs from words/${w.lang}.mjs. Don't edit by hand. -->
 <html lang="${w.lang}" dir="${w.dir}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(w.title)}</title>
-<meta name="description" content="${esc(w.description)}">
+<title>${esc(here.title)}</title>
+<meta name="description" content="${esc(here.description)}">
 <meta name="theme-color" content="#0B5C60">
-${origin ? `<link rel="canonical" href="${origin}${w.path}">\n` : ""}<link rel="alternate" hreflang="ar" href="${origin}/">
-<link rel="alternate" hreflang="en" href="${origin}/en/">
-<link rel="alternate" hreflang="x-default" href="${origin}/">
+${origin ? `<link rel="canonical" href="${origin}${here.path}">\n` : ""}<link rel="alternate" hreflang="ar" href="${origin}${arPath}">
+<link rel="alternate" hreflang="en" href="${origin}${enPath}">
+<link rel="alternate" hreflang="x-default" href="${origin}${arPath}">
 <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
@@ -76,15 +85,53 @@ ${origin ? `<link rel="canonical" href="${origin}${w.path}">\n` : ""}<link rel="
   <a class="lang" ${otherLink}>${w.other.name}</a>
   <nav aria-label="${esc(w.menuLabel)}">
     <ul>
-      <li><a href="#how">${esc(w.menu.how)}</a></li>
-      <li><a href="#questions">${esc(w.menu.questions)}</a></li>
-      <li><a href="#contact">${esc(w.menu.contact)}</a></li>
+      <li><a href="${home}#how">${esc(w.menu.how)}</a></li>
+      <li><a href="${home}#questions">${esc(w.menu.questions)}</a></li>
+      <li><a href="${w.contact.path}"${current("contact")}>${esc(w.menu.contact)}</a></li>
       <li class="later">${esc(w.timesMenu)}</li>
     </ul>
   </nav>
 </div>
 </header>
-<main id="main">
+${main}
+<footer>
+<div class="wrap narrow">${contact}
+  <ul class="links">
+    <li><a href="${w.policy.path}"${current("policy")}>${esc(w.policy.heading)}</a></li>
+    <li><a href="${w.contact.path}"${current("contact")}>${esc(w.contact.heading)}</a></li>
+    <li><a ${otherLink}>${w.other.name}</a></li>
+  </ul>
+</div>
+</footer>
+</body>
+</html>
+`;
+}
+
+export function renderPolicy(w) {
+  const p = w.policy, text = textIn(w);
+  return layout(w, "policy", `<main id="main" class="wrap narrow page">
+<h1>${esc(p.heading)}</h1>
+<p class="note">${esc(p.updated)}</p>
+<p>${text(p.intro)}</p>
+${list(p.sections, (section) => `<h2>${text(section.title)}</h2>\n${list(section.text, (t) => `<p>${text(t)}</p>`)}`)}
+</main>`);
+}
+
+export function renderContact(w) {
+  const c = w.contact, text = textIn(w);
+  return layout(w, "contact", `<main id="main" class="wrap narrow page">
+<h1>${esc(c.heading)}</h1>
+<p class="address">${esc(c.write)} ${mail}</p>
+${list(c.text, (t) => `<p>${text(t)}</p>`)}
+<p><a href="${w.policy.path}">${esc(w.policy.heading)}</a></p>
+</main>`);
+}
+
+export function render(w) {
+  const s = w.screen;
+  const text = textIn(w);
+  return layout(w, "home", `<main id="main">
 <section class="hero">
 <div class="wrap">
   <div class="intro">
@@ -150,20 +197,10 @@ ${list(w.questions, ({ q, a }) => `  <details><summary>${esc(q)}</summary>${[a].
   <ul>
 ${list(w.privacy, (p) => `    <li>${esc(p)}</li>`)}
   </ul>
-  <p class="note">${esc(w.privacyNote)}</p>
+  <p><a href="${w.policy.path}">${esc(w.privacyNote)}</a></p>
 </div>
 </section>
-</main>
-<footer id="contact">
-<div class="wrap narrow">
-  <h2>${esc(w.contactTitle)}</h2>
-  <p>${esc(w.contactText)} <a href="mailto:${email}" dir="ltr">${email}</a></p>
-  <p><a ${otherLink}>${w.other.name}</a></p>
-</div>
-</footer>
-</body>
-</html>
-`;
+</main>`);
 }
 
 export function renderNotFound(w) {
@@ -191,11 +228,21 @@ export function renderNotFound(w) {
 }
 
 export const pages = { "index.html": ar, "en/index.html": en };
+// The other pages: the file, its words and what writes it.
+export const subPages = {
+  "privacy/index.html": [ar, renderPolicy],
+  "en/privacy/index.html": [en, renderPolicy],
+  "contact/index.html": [ar, renderContact],
+  "en/contact/index.html": [en, renderContact],
+};
 // Cloudflare Pages serves the nearest 404.html; without one it answers every address with the home page.
 export const notFoundPages = { "404.html": ar, "en/404.html": en };
 
 // Only these files are published: never docs/, test/, words/ or this file. Add a new file here.
-export const publicFiles = ["404.html", "css/site.css", "en/404.html", "en/index.html", "img/star.svg", "index.html"];
+export const publicFiles = [
+  "404.html", "contact/index.html", "css/site.css", "en/404.html", "en/contact/index.html",
+  "en/index.html", "en/privacy/index.html", "img/star.svg", "index.html", "privacy/index.html",
+];
 
 // A link could lead to any file on the build machine, so every part of the path is checked.
 function mustBeRegular(root, file) {
@@ -221,8 +268,12 @@ export function publish(to, { branch, root = import.meta.dirname } = {}) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   // Cloudflare Pages names the branch it is building.
   checkRelease(process.env.CF_PAGES_BRANCH);
-  const write = (file, html) => fs.writeFileSync(path.join(import.meta.dirname, file), html);
+  const write = (file, html) => {
+    fs.mkdirSync(path.join(import.meta.dirname, path.dirname(file)), { recursive: true });
+    fs.writeFileSync(path.join(import.meta.dirname, file), html);
+  };
   for (const [file, words] of Object.entries(pages)) write(file, render(words));
+  for (const [file, [words, page]] of Object.entries(subPages)) write(file, page(words));
   for (const [file, words] of Object.entries(notFoundPages)) write(file, renderNotFound(words));
   publish(path.join(import.meta.dirname, "dist"), { branch: process.env.CF_PAGES_BRANCH });
 }
