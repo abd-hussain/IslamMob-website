@@ -29,6 +29,15 @@ test("Home keeps a short warning and links to the full instructions in each lang
   ]);
 });
 
+test("Hisn al-Muslim is named only once it is checked and corrected in the released app", () => {
+  const home = section("Pages and words").split("**How to use**")[0];
+  has(home, [
+    "Name Hisn al-Muslim only after all 136 chapters are checked and corrected in the released app, and mention the Hajj guide elsewhere only after the whole guide is checked and corrected in the released app.",
+  ]);
+  const row = section("For Marketing").split("\n").find((line) => line.startsWith("| Home |")) ?? "";
+  has(row, ["Hisn al-Muslim: all 136 chapters checked and corrected in the released app"]);
+});
+
 test("the pilgrimage guide names its scope in both languages", () => {
   const guide = section("Religious text corrections").split("- **Hajj and Umrah:**")[1].split("- **Istikhara:**")[0];
   has(guide, [
@@ -58,7 +67,7 @@ const corrections = {
   ],
   "Hisn al-Muslim": [
     "the book's words stay, with a short note giving the hadith's wording, for «سُبْحَانَكَ اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي», «أَسْأَلُكَ خَيْرَ هَذِهِ الْقَرْيَةِ… وَخَيْرَ مَا فِيهَا» and «فَتَعَوَّذُوا بِاللَّهِ مِنْهُنَّ»",
-    "no counter on a whole hadith: where counters of 70, 100, 10 and 100 stood, a counter stays only on the two dhikr, without the hadith around them",
+    "no counter on a whole hadith: where counters of 70, 100, 10 and 100 stood, a counter stays only on «سُبْحَانَ اللَّهِ وَبِحَمْدِهِ» (100) and «لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ…» (10), without the hadith around them",
     "a short note naming the views on «الْبَاقِيَاتُ الصَّالِحَاتُ» and on «لَيُغَانُ عَلَى قَلْبِي»",
     "all 136 chapters", "“the Prophet j§”, “Abu Hurayrah «fe”", "grading notes", "without counters",
   ],
@@ -83,7 +92,7 @@ const corrections = {
     "«أقربُ ما يكون الرَّبُّ من العبدِ في جوفِ اللَّيلِ الآخِر»",
     "«فإن استطعت أن تكون ممن يذكر الله في تلك الساعة فكن»", "«رواه الترمذي (3579) وقال: حسن صحيح غريب»",
     "each in both languages", "all three reminders shown in full on a real Android phone", "«لا تنسَ فتح التطبيق لقراءة الأذكار والأدعية بعد صلاتك»",
-    "no «الختمة» or «الأذكار» in notification texts", "«مَنْ دَلَّ عَلَى خَيْرٍ»",
+    "no claim of «الختمة», «الأذكار» or «الذكر» reminders, in notification texts or on the two notification-permission screens","«مَنْ دَلَّ عَلَى خَيْرٍ»",
   ],
   "Times, dates and names": [
     "the Ready page shows «وقت العصر: الشافعي (قول الجمهور)» or «وقت العصر: الحنفي (قول أبي حنيفة)», the high-latitude rule where used, and «قد تختلف المواقيت عن مواقيت الجهة الدينية الرسمية التي تتبعها، فقارنها بها»",
@@ -97,7 +106,8 @@ const corrections = {
     "«يُحسب اتجاه القبلة من موقعك»",
     "for «الجعفري» and «معهد الجيوفيزياء، جامعة طهران», the night starts at sunset, «من غروب الشمس إلى الفجر»",
     "the Tehran method is marked «(طريقة شيعية)», with the same العصر note as «الجعفري»",
-    "«محسوبة بأقصر طريق إلى الكعبة»", "«استقبل الكعبة نفسها»",
+    "«محسوبة بأقصر طريق إلى الكعبة»",
+    "near the Grand Mosque the arrow, shadow note and vibration are hidden and the app shows «استقبل الكعبة نفسها»; the facing-the-qibla message is hidden in all of Makkah, and elsewhere waits for the scholar's answer",
   ],
   "Adhan and recordings": [
     "the Ready page adds «افتح التطبيق كل بضعة أيام، وكلما سافرت، ليستمر الأذان في وقته»",
@@ -137,7 +147,15 @@ test("every other decided correction has its own tick line", () => {
     ["official channel's verified live page in YouTube", "note about ads"],
     ["Block the forbidden ad types", "no ads if the ad setup fails", "wait 24 hours"],
     ["«اللَّهُمَّ أَعِنِّي", "«يُقال قبل السلام أو بعده، على خلاف بين العلماء»"],
-    ["Hijri date the selected country announced", "choose the authority"],
+    [
+      "Hijri date the selected country announced", "choose the authority",
+      "Leave out the authorities of Sanaa, the Kurdistan Region, Libya's second fatwa committee, Djibouti and Comoros until confirmed; Djibouti and Comoros show Umm al-Qura with its label.",
+    ],
+    [
+      "Remove the blanket disclaimer from the app's terms",
+      "«نحن لسنا مسؤولين عن أي أضرار ناجمة عن استخدام التطبيق أو عدم القدرة على استخدامه.»",
+      "“We are not liable for any damages arising from the use or inability to use the app.”",
+    ],
   ];
   assert.equal(lines.length, expected.length);
   lines.forEach((line, i) => {
@@ -219,11 +237,23 @@ test("the Hijri label and the sacred text rule are there", () => {
   has(section("Rules for all words and pictures"), ["«تقويم أم القرى»", "Sacred text is kept away from buttons, ads and donations"]);
 });
 
+test("the blanket disclaimer is recorded as removed and is on no page", () => {
+  has(section("Waiting for the founder"), [
+    "Blanket disclaimer: answered, not open",
+    "Founder, 30 December: remove the blanket disclaimer",
+  ]);
+  assert.doesNotMatch(plan, /Should the disclaimer cover every harm/);
+  const disclaimer = /لسنا\s+مسؤولين|not\s+(?:liable|responsible)\s+for\s+any/i;
+  assert.match("We are not liable for any damages", disclaimer);
+  assert.match("نحن لسنا مسؤولين عن أي أضرار", disclaimer);
+  for (const file of ["index.html", "en/index.html", "404.html", "words/ar.mjs", "words/en.mjs"]) {
+    assert.doesNotMatch(fs.readFileSync(path.resolve(import.meta.dirname, "..", file), "utf8"), disclaimer, file);
+  }
+});
+
 test("what waits for the founder is marked", () => {
   has(section("Waiting for the founder"), [
     "**Open questions**",
-    "Should the disclaimer cover every harm («لسنا مسؤولين عن أي أضرار»)? Any such sentence on the site waits for the answer.",
-    "The Project Manager is to confirm this question's status",
     "Invite link service: answered, not open",
     "AppsFlyer OneLink, free plan",
   ]);
