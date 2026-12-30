@@ -7,7 +7,6 @@ const adsLocation = "Google's ads may use your phone's location, and ads and sta
 const contacts = "in version 2.1.0, if you open the invite friends screen and allow access to contacts, the app uploads their names, numbers and email addresses to Firebase servers, including people you did not select.";
 const youtube = "Some content inside the app is shown from YouTube, a Google service, which may collect data when you open it.";
 const website = "no cookies and no trackers. The hosting company may log visits to the site.";
-const sentence = (words) => words[0].toUpperCase() + words.slice(1);
 
 export default {
   lang: "en", dir: "ltr", path: "/en/",
@@ -84,26 +83,44 @@ export default {
   notFound: { title: "IslamMob: page not found", heading: "Page not found", text: "The address may have changed or been mistyped.", home: "Go to the home page" },
   contactTitle: "Contact us",
   contactText: "Found a mistake, or have a suggestion? Write to us:",
-  // Draft: the Marketing Manager's final words replace these.
+  // Marketing's final words, 30 December 2026. Pinned by test/pages.test.mjs.
   policy: {
     path: "/en/privacy/",
-    title: "IslamMob: privacy policy",
-    description: "What IslamMob 2.1.0 sends from your phone: contacts, location, prayer settings, ads and statistics. Also what this website collects.",
+    title: "IslamMob: Privacy policy",
+    description: "What the IslamMob app and this website collect, and where it is sent.",
     heading: "Privacy policy",
     updated: "Last updated: 30 December 2026",
-    intro: "This page is about the IslamMob app, version 2.1.0, on iPhone and Android, and about this website.",
+    intro: "This page covers the IslamMob app, version 2.1.0, on iPhone and Android, and this website. For privacy questions, write to us: abd.alhaj.hussain@gmail.com",
     sections: [
-      { title: "Contacts", text: [sentence(contacts), "If you do not want this, do not allow the app to access your contacts. If you already allowed it, turn off the app's contacts permission in your phone's settings to stop further uploads."] },
-      { title: "Location", text: [`Your location: ${location}`] },
-      { title: "Prayer calculation settings", text: [save, "These settings also include the time zone, the minutes you add and the high-latitude rule."] },
-      { title: "Ads", text: ["The app shows ads from Google AdMob. Google may receive data about your phone, such as its IP address, advertising ID, device identifiers and device information.", adsLocation] },
-      { title: "Usage statistics", text: ["The app uses Google's Firebase Analytics, and sends it the screens you open and some of what you do, such as choosing a language or a Mushaf and changing prayer reminders."] },
-      { title: "Crashes and performance", text: ["The app includes Google's Firebase Crashlytics, which may send crash reports, and the app has no setting to turn it off.", "It also includes Google's Firebase Performance Monitoring, which may collect data about the app's speed."] },
-      { title: "Messages and the Mushaf download", text: ["The app's messages reach you through Google's Firebase Cloud Messaging, which uses an identifier for the copy of the app on your phone.", "The app reads the list of Mushafs, and whether it needs an update, from Firebase servers, and downloads the Mushaf from them."] },
-      { title: "Font", text: ["The app downloads a font from Google Fonts, a Google service."] },
-      { title: "YouTube", text: [youtube] },
-      { title: "Reports and suggestions", text: ["Sending a report or suggestion from the app opens your phone's email app. What you write and the pictures you attach reach us by email, with your email address.", "Version 2.1.0 also copies the message to a second address."] },
-      { title: "This website", text: [sentence(website)] },
+      { title: "Contacts", text: [
+        "In version 2.1.0, if you open the invite friends screen and allow access to your contacts, the app uploads their names, numbers and email addresses to Google's Firebase servers, including people you did not select.",
+        "If you don't want this, don't allow access. If you already did, turn off the app's contacts permission in your phone's settings to stop any new upload. Turning it off does not withdraw what was uploaded before.",
+        "An uploaded contact is not marked with the phone it came from. If you have a question or request about your name or number, whether or not you use the app, write to us and include the number." ] },
+      { title: "Location", text: [
+        "The app uses your location to calculate prayer times. It may be sent to Apple or Google to find the place's name." ] },
+      { title: "Prayer calculation settings", text: [
+        save,
+        "The settings include the time zone, the minutes you added and the high-latitude rule." ] },
+      { title: "Ads", text: [
+        "The app shows Google AdMob ads. Google may receive your IP address, advertising ID, device identifiers and device information.",
+        adsLocation ] },
+      { title: "Usage statistics", text: [
+        "Version 2.1.0 uses Firebase Analytics. It sends the screens you open and some actions, such as choosing a language or Mushaf and changing reminders." ] },
+      { title: "Crashes and performance", text: [
+        "Firebase Crashlytics may send reports when the app crashes. The app has no setting to turn it off.",
+        "In version 2.1.0, Firebase Performance Monitoring may collect data about the app's speed." ] },
+      { title: "Messages and Mushaf download", text: [
+        "Messages reach you through Firebase Cloud Messaging, which uses an identifier for the app on your phone.",
+        "The app gets the list of Mushafs and the update status from Firebase servers, and downloads the Mushaf from them." ] },
+      { title: "Font", text: [
+        "Version 2.1.0 may download a font from Google Fonts, a Google service." ] },
+      { title: "YouTube", text: [
+        "Some content in the app is shown from YouTube, a Google service, which may collect data when you open it." ] },
+      { title: "Reports and suggestions", text: [
+        "Sending a report opens your phone's email app. We receive your message, the pictures you attach and your email address.",
+        "Version 2.1.0 also copies the message to a second address." ] },
+      { title: "This website", text: [
+        "No cookies and no trackers. The hosting company may log visits." ] },
     ],
   },
   contact: {
@@ -115,6 +132,7 @@ export default {
     text: [
       "If a prayer time looks wrong, send your city, date, the app's time and the official time.",
       'In the app: "Settings", then "Report or Suggest issue in the app". Version 2.1.0 also copies the message to a second address.',
+      "For questions or requests about your data, including uploaded contacts, write to the same address.",
     ],
   },
 };
