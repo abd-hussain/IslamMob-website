@@ -73,7 +73,7 @@ const corrections = {
   ],
   "Hajj and Umrah": [
     "the pilgrim chooses the type of Hajj and sees its steps in that type's order",
-    "the English فدية condition, “If he passes it without entering Ihram”, is corrected to match the Arabic «وإن أحرم بعده فعليه الفدية»",
+    "the English فدية condition, “If he passes it without entering Ihram”, is corrected to match the Arabic «وإن أحرم بعده فعليه الفدية» (founder, 30 December; exact English from the Islamic Reviewer)",
     "Tanzil, with surah and number", "both Umrah views", "miqat sentence after a scholar's answer",
     "seventeen disputed rulings", "stoning times", "the qarin’s sa‘i", "idtiba‘", "farewell tawaf",
     "fasting during Tashriq", "women’s gloves", "face covering", "Jamarat order",
@@ -278,14 +278,14 @@ test("every difference bullet is there", () => {
     .split("\n")
     .filter((line) => line.startsWith("- "));
   const expected = [
-    ["«بعد تغيير الساعة قد تخطئ المواقيت ساعة كاملة أو أكثر.»", "“After a clock change, times may be off by an hour or more.”"],
+    ["«بعد تغيير الساعة قد تخطئ المواقيت ساعة كاملة أو أكثر.»", "“After a clock change, times may be off by an hour or more.” (not verified on a phone)"],
     [
       "one clock for all days across a clock change (not verified on a phone)",
       "approved Google Play month-times sentence, in both languages", "Don't write a new one",
     ],
     ["Summer times in northern countries can be wrong"],
     [
-      "use text 3 of `confirmed_texts.md`",
+      "A country picked by hand (read in code, not run): use text 3 of `confirmed_texts.md` whole, in both languages. With it, require",
       "«وإن لم يكن بلدك في القائمة فلا تعتمد على المواقيت»",
       "“If your country is not on the list, do not rely on the times”",
     ],
