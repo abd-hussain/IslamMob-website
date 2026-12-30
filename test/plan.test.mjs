@@ -115,7 +115,7 @@ const corrections = {
     "«الصلاة خير من النوم» for الفجر only, and one الفجر recording without it",
     "end after a complete phrase", "different sound and vibration", "«بقي 15 دقيقة على المغرب، لم يدخل الوقت بعد»",
     "«وإذا سافرت فافتح التطبيق لتتحدّث المواقيت»", "istikhara recording's words checked",
-    "a warning before each adhan test and sound preview; the real adhan all year (founder, 30 December)",
+    "a warning before each adhan test and each sound preview, because they play the real adhan when no prayer is starting; the real adhan is used all year (founder, 30 December; exact words from the Islamic Reviewer)",
   ],
 };
 
