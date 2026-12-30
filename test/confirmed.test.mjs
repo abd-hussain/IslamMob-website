@@ -7,10 +7,10 @@ import { test } from "node:test";
 const root = path.resolve(import.meta.dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const lines = read("docs/confirmed_texts.md").split("\n").filter((l) => l.startsWith("> ")).map((l) => l.slice(2));
-const [arabic, english] = lines;
+const [arabic, english, adsArabic, adsEnglish] = lines;
 
-test("text 1 is recorded in both languages and is the plan's row", () => {
-  assert.equal(lines.length, 2);
+test("texts 1 and 6 are recorded in both languages; text 1 is the plan's row", () => {
+  assert.equal(lines.length, 4);
   assert.ok(read("docs/plan.md").includes(`| ${arabic} | ${english} |`));
 });
 
@@ -23,5 +23,11 @@ for (const [file, question, words] of [
     const answer = page.split(`<summary>${question}`)[1].split("</details>")[0];
     assert.ok(answer.includes(words));
     assert.equal(page.split(words).length - 1, 1);
+  });
+}
+
+for (const [file, words] of [["index.html", adsArabic], ["en/index.html", adsEnglish]]) {
+  test(`${file}: text 6 is once on the page`, () => {
+    assert.equal(read(file).split(words).length - 1, 1);
   });
 }
