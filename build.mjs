@@ -227,6 +227,50 @@ export function renderNotFound(w) {
 `;
 }
 
+// Local preview only until 3.0.0. The short entry page stands in for the future guide.
+export function renderCountryPreview(w, guide = false) {
+  const c = w.countries;
+  const title = guide ? w.menu.how : c.title;
+  const other = w.other;
+  const row = (name, advice) => `  <details>
+    <summary><span><strong>${esc(name)}</strong><span>${esc(c.pending)}</span></span></summary>
+    <p>${esc(advice)}</p>
+  </details>`;
+  return `<!DOCTYPE html>
+<html lang="${w.lang}" dir="${w.dir}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>${esc(title)} · ${esc(w.name)}</title>
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="countries.css">
+</head>
+<body>
+<header>
+<div class="wrap narrow">
+  <nav>
+    ${guide ? "" : `<a class="back" href="how-${w.lang}.html">${esc(w.menu.how)}</a>`}
+    <a href="${guide ? "how" : "countries"}-${other.lang}.html" lang="${other.lang}" hreflang="${other.lang}">${esc(other.name)}</a>
+  </nav>
+  <h1>${esc(title)}</h1>
+  ${guide ? "" : `<p>${esc(c.subtitle)}</p>`}
+</div>
+</header>
+<main class="wrap narrow">
+${guide ? `<a href="countries-${w.lang}.html">${esc(c.title)}</a>` : `<p>${esc(c.warning)}</p>
+<p><strong>${esc(c.pending)}:</strong> ${esc(c.reason)}</p>
+<div class="countries">
+${list(c.names, name => row(name, c.advice))}
+${row(c.other, c.otherAdvice)}
+</div>
+<footer>${esc(c.version)}</footer>`}
+</main>
+</body>
+</html>
+`;
+}
+
 export const pages = { "index.html": ar, "en/index.html": en };
 // The other pages: the file, its words and what writes it.
 export const subPages = {
@@ -275,5 +319,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   for (const [file, words] of Object.entries(pages)) write(file, render(words));
   for (const [file, [words, page]] of Object.entries(subPages)) write(file, page(words));
   for (const [file, words] of Object.entries(notFoundPages)) write(file, renderNotFound(words));
+  for (const w of [ar, en]) {
+    write(`docs/preview/how-${w.lang}.html`, renderCountryPreview(w, true));
+    write(`docs/preview/countries-${w.lang}.html`, renderCountryPreview(w));
+  }
   publish(path.join(import.meta.dirname, "dist"), { branch: process.env.CF_PAGES_BRANCH });
 }
