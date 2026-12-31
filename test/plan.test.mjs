@@ -153,7 +153,9 @@ test("every other decided correction has its own tick line", () => {
       "Hijri date the selected country announced", "choose the authority",
       "Leave out the authorities of Sanaa, the Kurdistan Region, Libya's second fatwa committee, Djibouti and Comoros until confirmed; Djibouti and Comoros show Umm al-Qura with its label.",
       "Add neither of Yemen's two authorities and neither of Libya's yet.",
+      "Where the app uses Palestine's prayer times, the next line decides the date.",
     ],
+    ["Palestine's announced Hijri date wherever the app uses Palestine's prayer times", "phones whose country says Israel"],
     [
       "Remove the blanket disclaimer from the app's terms",
       "«نحن لسنا مسؤولين عن أي أضرار ناجمة عن استخدام التطبيق أو عدم القدرة على استخدامه.»",
@@ -260,6 +262,13 @@ test("each named method has its differences and what is not verified", () => {
 
 test("the Hijri label and the sacred text rule are there", () => {
   has(section("Rules for all words and pictures"), ["«تقويم أم القرى»", "Sacred text is kept away from buttons, ads and donations"]);
+});
+
+test("Palestine's announced Hijri date goes with Palestine's prayer times", () => {
+  has(section("Rules for all words and pictures"), [
+    "use Palestine's announced date wherever the app uses Palestine's prayer times, including on phones whose country says Israel",
+    "The released app must do this; it is **not verified** as done",
+  ]);
 });
 
 test("the blanket disclaimer is recorded as removed and is on no page", () => {
