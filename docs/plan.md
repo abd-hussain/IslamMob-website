@@ -5,7 +5,7 @@ Present the phone app. The only tool is prayer times for each city, from the app
 ## Rules for all words and pictures
 
 - **Sacred text is kept away from buttons, ads and donations.** This covers pages, screenshots and share images.
-- **Hijri dates:** wherever an Umm al-Qura date is shown or described, add the small label «تقويم أم القرى» (“Umm al-Qura calendar”). A date a country announced is labelled «حسب إعلان بلدك» instead. On رمضان, شوال and ذو الحجة with a calculated start, add «بداية الشهر هنا محسوبة، والمعتمد ما تعلنه الجهة الرسمية في بلدك» (“The start of the month here is calculated. The date to rely on is the one your country's official authority announces.”).
+- **Hijri dates:** wherever an Umm al-Qura date is shown or described, add the small label «تقويم أم القرى» (“Umm al-Qura calendar”). A date a country announced is labelled «حسب إعلان بلدك» instead. Palestine (founder, 30 December): use Palestine's announced date wherever the app uses Palestine's prayer times, including on phones whose country says Israel. The released app must do this; it is **not verified** as done. On رمضان, شوال and ذو الحجة with a calculated start, add «بداية الشهر هنا محسوبة، والمعتمد ما تعلنه الجهة الرسمية في بلدك» (“The start of the month here is calculated. The date to rely on is the one your country's official authority announces.”).
 - Don't name qibla, Apple Watch, widgets, Live Activities, hadith library or planned features. Don't promise accuracy, uninterrupted adhan or device-only storage.
 - Make no promise about ads, on worship screens or anywhere. Say the app is free with ads.
 
@@ -134,7 +134,8 @@ Tick a line only after it is checked in the released app.
 - [ ] Replace the Makkah video with a button that opens the official channel's verified live page in YouTube, with a note about ads.
 - [ ] Block the forbidden ad types, show no ads if the ad setup fails, and wait 24 hours after blocking before release.
 - [ ] Add to «اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ» the note «يُقال قبل السلام أو بعده، على خلاف بين العلماء».
-- [ ] Show the Hijri date the selected country announced, and let people choose the authority where a country has more than one. Leave out the authorities of Sanaa, the Kurdistan Region, Libya's second fatwa committee, Djibouti and Comoros until confirmed; Djibouti and Comoros show Umm al-Qura with its label. Add neither of Yemen's two authorities and neither of Libya's yet.
+- [ ] Show the Hijri date the selected country announced, and let people choose the authority where a country has more than one. Leave out the authorities of Sanaa, the Kurdistan Region, Libya's second fatwa committee, Djibouti and Comoros until confirmed; Djibouti and Comoros show Umm al-Qura with its label. Add neither of Yemen's two authorities and neither of Libya's yet. Where the app uses Palestine's prayer times, the next line decides the date.
+- [ ] Show Palestine's announced Hijri date wherever the app uses Palestine's prayer times, including on phones whose country says Israel (founder, 30 December).
 - [ ] Remove the blanket disclaimer from the app's terms: «نحن لسنا مسؤولين عن أي أضرار ناجمة عن استخدام التطبيق أو عدم القدرة على استخدامه.» and “We are not liable for any damages arising from the use or inability to use the app.”
 - [ ] Use a plain tone for the Fajr alarm until a scholar answers.
 - [ ] Pausing notifications stops the Fajr alarm and the pause message says so.
