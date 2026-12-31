@@ -6,7 +6,7 @@ import { pages, publicFiles, renderCountryPreview } from "../build.mjs";
 const read = file => readFileSync(new URL("../" + file, import.meta.url), "utf8");
 const order = {
   ar: "الأردن|الإمارات العربية المتحدة|البحرين|تونس|الجزائر|جزر القمر|جيبوتي|المملكة العربية السعودية|السودان|سوريا|الصومال|العراق|عُمان|فلسطين|قطر|الكويت|لبنان|ليبيا|مصر|المغرب|موريتانيا|اليمن|بلدان أخرى",
-  en: "Jordan|United Arab Emirates|Bahrain|Tunisia|Algeria|Comoros|Djibouti|Saudi Arabia|Sudan|Syria|Somalia|Iraq|Oman|Palestine|Qatar|Kuwait|Lebanon|Libya|Egypt|Morocco|Mauritania|Yemen|Other countries",
+  en: "Algeria|Bahrain|Comoros|Djibouti|Egypt|Iraq|Jordan|Kuwait|Lebanon|Libya|Mauritania|Morocco|Oman|Palestine|Qatar|Saudi Arabia|Somalia|Sudan|Syria|Tunisia|United Arab Emirates|Yemen|Other countries",
 };
 
 for (const w of Object.values(pages)) {
@@ -32,9 +32,33 @@ for (const w of Object.values(pages)) {
     assert.match(html, lang === "ar"
       ? /لم نُكمل مقارنتها بجدول رسمي\./
       : /We haven’t finished comparing these times with an official timetable\./);
-    const rows = [...html.matchAll(/<details>\s*<summary><span><strong>([^<]+)<\/strong><span>([^<]+)<\/span><\/span><\/summary>\s*<p>[^<]+<\/p>\s*<\/details>/g)];
+    const rows = [...html.matchAll(/<details>\s*<summary><span><strong>([^<]+)<\/strong><span>([^<]+)<\/span><\/span><\/summary>([\s\S]*?)<\/details>/g)];
     assert.equal(html.match(/<details\b/g).length, 23);
     assert.deepEqual(rows.map(([, name, status]) => [name, status]), order[lang].split("|").map(name => [name, pending]));
+    const c = w.countries;
+    assert.ok(rows.pop()[3].includes(c.otherAdvice));
+    const missing = lang === "ar"
+      ? ["اليمن", "سوريا", "لبنان", "ليبيا", "السودان", "موريتانيا", "الصومال", "جيبوتي", "جزر القمر"]
+      : ["Yemen", "Syria", "Lebanon", "Libya", "Sudan", "Mauritania", "Somalia", "Djibouti", "Comoros"];
+    for (const [, name, , body] of rows) {
+      assert.ok(body.includes(c.choice) && body.includes(c.settingsPending), name);
+      assert.ok(body.includes(c.source) && body.includes(c.advice), name);
+      assert.equal(body.includes(c.missing), missing.includes(name), name);
+      assert.equal(body.includes(c.reason), !missing.includes(name), name);
+      assert.doesNotMatch(body, /<a\b|\[|\]|2\.1\.0|الشـ?افعي|Shafi|Hanafi|الحنفي/);
+    }
+    assert.match(html, /<footer>[^<]*3\.0\.0[^<]*<\/footer>/);
+  });
+
+  test(lang + " notes follow the country even when the list order changes", () => {
+    const notes = lang === "ar"
+      ? { فلسطين: "قد يختلف وقت الفجر عن الموعد الرسمي.", تونس: "الصيف", "المملكة العربية السعودية": "العشاء في رمضان" }
+      : { Palestine: "Fajr may differ from the official time.", Tunisia: "summer", "Saudi Arabia": "Isha in Ramadan" };
+    for (const row of html.matchAll(/<details>\s*<summary><span><strong>([^<]+)<\/strong>([\s\S]*?)<\/details>/g)) {
+      const [, name, content] = row;
+      assert.equal(content.includes(w.countries.know), Object.hasOwn(notes, name), name);
+      if (notes[name]) assert.ok(content.includes(notes[name]), name);
+    }
   });
 }
 
