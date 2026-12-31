@@ -43,6 +43,22 @@ export default {
   alsoTitle: "Also in the app",
   also: ["Istikhara prayer: text and audio.", "Prayer times for each day of a Hijri month. Hijri dates follow the Umm al-Qura calendar («تقويم أم القرى») and may differ from the date announced in your country."],
   howTitle: "How to use it",
+  countries: {
+    title: "Choose your country",
+    subtitle: "What the app selects and whether we’ve compared the prayer times",
+    warning: "Prayer times may differ from those of the official religious authority you follow. Compare them with that authority’s timetable.",
+    pending: "Not yet confirmed",
+    reason: "We haven’t finished comparing these times with an official timetable.",
+    advice: "Compare the prayer times with those of the religious authority you follow.",
+    names: [
+      "Jordan", "United Arab Emirates", "Bahrain", "Tunisia", "Algeria", "Comoros",
+      "Djibouti", "Saudi Arabia", "Sudan", "Syria", "Somalia", "Iraq", "Oman", "Palestine",
+      "Qatar", "Kuwait", "Lebanon", "Libya", "Egypt", "Morocco", "Mauritania", "Yemen",
+    ],
+    other: "Other countries",
+    otherAdvice: "We haven’t compared prayer times for non-Arab countries yet. Compare them with those of the religious authority you follow.",
+    version: "This information is for version 3.0.0 of the app.",
+  },
   steps: [
     { title: "Choose your language and location", text: [
       "In version 2.1.0, when you tap “Save” in “Prayer Calculation Settings” while online, the app sends Google all your prayer calculation settings, including the calculation method and your chosen school for Asr. They can reveal your religious school.",
