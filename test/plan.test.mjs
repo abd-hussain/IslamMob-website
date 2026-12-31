@@ -159,6 +159,28 @@ test("every other decided correction has its own tick line", () => {
       "«نحن لسنا مسؤولين عن أي أضرار ناجمة عن استخدام التطبيق أو عدم القدرة على استخدامه.»",
       "“We are not liable for any damages arising from the use or inability to use the app.”",
     ],
+    ["plain tone for the Fajr alarm until a scholar answers"],
+    ["Pausing notifications stops the Fajr alarm", "pause message says so"],
+    [
+      "«قد تختلف المواقيت عن مواقيت الجهة الدينية الرسمية التي تتبعها، فقارنها بها»",
+      "both the Fajr alarm and the adhan check", "Show the city on the adhan check",
+    ],
+    ["calendar months, names and prayer times", "day before the month name"],
+    ["Send Google no reminder changes, calculation method or Asr view"],
+    ["no ads on worship screens"],
+    ["intended Arabic fonts for azkar, Hisn al-Muslim and tasbeeh"],
+    ["vowel marks on zoomed screenshots from the phone", "correct any misplaced marks"],
+    ["night times from the adjusted times", "current night until dawn", "date of the last-third reminder"],
+    ["marked prayer and countdown together", "always match"],
+    ["Warn when adding minutes", "refuse changes that put prayers in the wrong order"],
+    ["azkar completion message only after the list loads and every count is complete"],
+    [
+      "place is chosen by hand",
+      "«سنحسب مواقيت الصلاة للمكان الذي تختاره هنا، وقد تختلف عن مواقيت مدينتك، فقارنها بمواقيت الجهة الدينية الرسمية التي تتبعها»",
+      "“We will calculate prayer times for the place you choose here. They may differ from your city's times, so compare them with the official religious authority you follow”",
+    ],
+    ["Remove the personal-use limit on Quran and hadith texts", "Designer's saved wording for ownership and content use"],
+    ["Compare all final founder decisions with the released app in both stores", "Resolve any missing corrections before enabling the download buttons"],
   ];
   assert.equal(lines.length, expected.length);
   lines.forEach((line, i) => {

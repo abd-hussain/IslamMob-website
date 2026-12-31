@@ -136,6 +136,21 @@ Tick a line only after it is checked in the released app.
 - [ ] Add to «اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ» the note «يُقال قبل السلام أو بعده، على خلاف بين العلماء».
 - [ ] Show the Hijri date the selected country announced, and let people choose the authority where a country has more than one. Leave out the authorities of Sanaa, the Kurdistan Region, Libya's second fatwa committee, Djibouti and Comoros until confirmed; Djibouti and Comoros show Umm al-Qura with its label. Add neither of Yemen's two authorities and neither of Libya's yet.
 - [ ] Remove the blanket disclaimer from the app's terms: «نحن لسنا مسؤولين عن أي أضرار ناجمة عن استخدام التطبيق أو عدم القدرة على استخدامه.» and “We are not liable for any damages arising from the use or inability to use the app.”
+- [ ] Use a plain tone for the Fajr alarm until a scholar answers.
+- [ ] Pausing notifications stops the Fajr alarm and the pause message says so.
+- [ ] Show «قد تختلف المواقيت عن مواقيت الجهة الدينية الرسمية التي تتبعها، فقارنها بها» on both the Fajr alarm and the adhan check. Show the city on the adhan check.
+- [ ] Correct the calendar months, names and prayer times. Show the day before the month name.
+- [ ] Send Google no reminder changes, calculation method or Asr view.
+- [ ] Show no ads on worship screens.
+- [ ] Restore the intended Arabic fonts for azkar, Hisn al-Muslim and tasbeeh.
+- [ ] Check vowel marks on zoomed screenshots from the phone and correct any misplaced marks.
+- [ ] Recalculate night times from the adjusted times and keep the current night until dawn. Check the date of the last-third reminder.
+- [ ] Refresh the marked prayer and countdown together so they always match.
+- [ ] Warn when adding minutes and refuse changes that put prayers in the wrong order.
+- [ ] Show the azkar completion message only after the list loads and every count is complete.
+- [ ] When a place is chosen by hand, show «سنحسب مواقيت الصلاة للمكان الذي تختاره هنا، وقد تختلف عن مواقيت مدينتك، فقارنها بمواقيت الجهة الدينية الرسمية التي تتبعها» and “We will calculate prayer times for the place you choose here. They may differ from your city's times, so compare them with the official religious authority you follow”.
+- [ ] Remove the personal-use limit on Quran and hadith texts from the Terms. Use the Designer's saved wording for ownership and content use.
+- [ ] Compare all final founder decisions with the released app in both stores. Resolve any missing corrections before enabling the download buttons.
 
 ### Other conditions for the buttons
 
