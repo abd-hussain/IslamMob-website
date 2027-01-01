@@ -228,24 +228,26 @@ export function renderNotFound(w) {
 }
 
 // Local preview only until 3.0.0. The short entry page stands in for the future guide.
-const noOfficialTimetable = new Set(["YE", "SY", "LB", "LY", "SD", "MR", "SO", "DJ", "KM"]);
+const showSunniChoice = new Set(["IQ", "LB", "BH", "KW"]);
+const noOfficialTimetable = new Set(["YE", "LB", "LY", "SD", "MR", "SO", "DJ", "KM"]);
 
 export function renderCountryPreview(w, guide = false) {
   const c = w.countries;
   const title = guide ? w.menu.how : c.title;
   const other = w.other;
   const row = (name, body) => `  <details>
-    <summary><span><strong>${esc(name)}</strong><span>${esc(c.pending)}</span></span></summary>
+    <summary><h2><strong>${esc(name)}</strong><span>${esc(c.pending)}</span></h2></summary>
     ${body}
   </details>`;
   const section = (heading, text, advice = false) => `<section>
-        <h2>${esc(heading)}</h2>
+        <h3>${esc(heading)}</h3>
         <p>${esc(text)}</p>${advice ? `\n        <p class="advice">${esc(c.advice)}</p>` : ""}
       </section>`;
   const country = ([code, name]) => {
-    const sections = [section(c.choice, c.settingsPending)];
+    const choice = showSunniChoice.has(code) ? `${c.sunniChoice} ${c.settingsPending}` : c.settingsPending;
+    const sections = [section(c.choice, choice)];
     if (c.notes[code]) sections.push(section(c.know, c.notes[code]));
-    sections.push(section(c.source, noOfficialTimetable.has(code) ? c.missing : c.reason, true));
+    sections.push(section(c.source, noOfficialTimetable.has(code) ? c.missing : c.pending, true));
     return row(name, `<div class="country-info">
       ${sections.join("\n      ")}
     </div>`);
