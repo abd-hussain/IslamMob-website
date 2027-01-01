@@ -118,6 +118,26 @@ ${list(p.sections, (section) => `<h2>${text(section.title)}</h2>\n${list(section
 </main>`);
 }
 
+// Preview just the 3.0.0 addition, separate from the released 2.1.0 policy.
+export function renderPrivacyPreview(w) {
+  const p = w.invitationPolicy;
+  return `<!DOCTYPE html>
+<html lang="${w.lang}" dir="${w.dir}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(w.policy.title)} 3.0.0</title>
+<link rel="stylesheet" href="../../css/site.css">
+<main class="wrap narrow page">
+<a href="privacy-${w.other.lang}.html" lang="${w.other.lang}">${esc(w.other.name)}</a>
+<h1>${esc(w.policy.heading)} 3.0.0</h1>
+<h2>${esc(p.title)}</h2>
+<p>${esc(p.text)}</p>
+<p><strong lang="en">AppsFlyer:</strong> ${esc(p.appsFlyer)}</p>
+</main>
+</html>
+`;
+}
+
 export function renderContact(w) {
   const c = w.contact, text = textIn(w);
   return layout(w, "contact", `<main id="main" class="wrap narrow page">
@@ -336,6 +356,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   for (const [file, [words, page]] of Object.entries(subPages)) write(file, page(words));
   for (const [file, words] of Object.entries(notFoundPages)) write(file, renderNotFound(words));
   for (const w of [ar, en]) {
+    write(`docs/preview/privacy-${w.lang}.html`, renderPrivacyPreview(w));
     write(`docs/preview/how-${w.lang}.html`, renderCountryPreview(w, true));
     write(`docs/preview/countries-${w.lang}.html`, renderCountryPreview(w));
   }

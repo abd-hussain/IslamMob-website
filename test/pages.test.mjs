@@ -6,11 +6,30 @@ import { test } from "node:test";
 import vm from "node:vm";
 import ar from "../words/ar.mjs";
 import en from "../words/en.mjs";
+import { publicFiles, renderPrivacyPreview } from "../build.mjs";
 
 const read = (file) => fs.readFileSync(path.join(import.meta.dirname, file), "utf8");
 // Our own fixture, so evaluating it is safe. The JSON round trip drops the other realm's prototypes.
 const [arFinal, enFinal] = [...read("marketing-pages.md").matchAll(/```js\n([\s\S]*?)\n```/g)]
   .map(([, block]) => JSON.parse(JSON.stringify(vm.runInNewContext(`({${block}})`))));
+
+// Marketing's privacy paragraphs, 1 January 2027.
+const appsFlyer = {
+  ar: "خلال الأسبوع الأول من تثبيت جديد (لا بعد التحديث)، يستخدم التطبيق خدمة هذه الشركة لمعرفة هل جئت من رابط دعوة، حتى لو لم يدعك أحد. تتلقى عنوان IP، وطراز الهاتف ونظامه، ورقمًا تنشئه للتثبيت (غير رقمنا العشوائي)، ورمز دعوة صديقك إن وُجد. أوقفنا فيها معرّف الإعلانات والمشاركة مع شركائها. وتذكر أنها تستخدم البيانات أيضًا لكشف الاحتيال وتحسين القياس لعملائها، ولا تحتفظ بها أكثر من 24 شهرًا إلا بطلب منّا أو بحكم القانون.",
+  en: "During the first week of a new install (not after an update), the app uses this company's service to learn whether you came from an invite link, even if nobody invited you. It receives your IP address, phone model and system, a number it creates for the install (not our random number), and your friend's invite code, if any. We turned off its advertising ID and partner sharing. It says it also uses data to detect fraud and improve measurement for its customers, and keeps it no longer than 24 months unless we ask or law requires.",
+};
+
+for (const w of [ar, en]) {
+  test(`${w.lang}: AppsFlyer follows the invitation server notice only in the 3.0.0 preview`, () => {
+    const file = `docs/preview/privacy-${w.lang}.html`;
+    const html = read("../" + file);
+    assert.equal(html, renderPrivacyPreview(w));
+    assert.ok(html.includes(w.lang === "ar" ? "خادم الدعوات" : "Our invitation server"));
+    assert.ok(html.includes(`<p>${w.invitationPolicy.text}</p>\n<p><strong lang="en">AppsFlyer:</strong> ${appsFlyer[w.lang]}</p>`));
+    assert.ok(!publicFiles.includes(file));
+    assert.doesNotMatch(read(".." + w.policy.path + "index.html"), /AppsFlyer/);
+  });
+}
 
 // The founder's 30-day promise (30 December 2026), in Marketing's words from its later step
 // "Write the 30-day number removal sentences for the privacy page". It ends the Contacts section.
