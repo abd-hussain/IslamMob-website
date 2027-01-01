@@ -45,10 +45,10 @@ test("both built privacy pages promise removal within 30 days, right after the r
   }
 });
 
-// Working copy pending Marketing. See the exception in docs/contacts_upload_2.1.0.md.
+// Marketing's final waiting-contact warning, 2 January 2027.
 const pendingUpload = {
-  ar: "إذا كانت بيانات جهة اتصال تنتظر الإرسال عند انقطاع الاتصال بالإنترنت، فقد تُرسل عند عودته حتى بعد إيقاف الإذن.",
-  en: "If a contact was already waiting to be sent when the connection dropped, it may still be sent when you reconnect, even after you turn off permission.",
+  ar: "قد تُرسل لاحقًا بيانات جهة اتصال كانت تنتظر الإرسال، حتى بعد إيقاف الإذن.",
+  en: "A contact that was already waiting to be sent may still be sent later, even after you turn off permission.",
 };
 
 for (const [words, final] of [[ar, arFinal], [en, enFinal]]) {
