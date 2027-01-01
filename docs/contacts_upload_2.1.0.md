@@ -130,4 +130,4 @@ Commit `fb507ffde38a48cf25ca327ca231b5fd9079bf4d` ("last build for 2.1.0", on `m
 - Copied from `IslamMob-mobile/docs/checks/contacts_upload_2.1.0.md`. The text above is unchanged, so row 25 shows the site before this fix.
 - Row 25 is corrected in Arabic: «شاشة دعوة الأصدقاء» is now «شاشة «اضافة الاصدقاء»». Title checked in `app_ar.arb` (`invite_friends`) and `contacts_screen.dart:70`.
 - English is unchanged: `app_en.arb` calls the screen "Invite Friends".
-- On 2 January 2027 both local policies added the exception immediately after the permission advice. The wording awaits Marketing. Sending a queued record after permission is off remains untested on a phone.
+- On 2 January 2027 both local policies added the exception immediately after the permission advice. Marketing's final wording replaced it the same day. Sending a queued record after permission is off remains untested on a phone.
