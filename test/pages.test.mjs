@@ -29,6 +29,11 @@ test("both built privacy pages promise removal within 30 days, right after the r
 for (const [words, final] of [[ar, arFinal], [en, enFinal]]) {
   test(`${words.lang}: the privacy words are Marketing's, with the two approved sentences kept`, () => {
     const expected = structuredClone(final.policy);
+    // 2.1.0's Arabic screen title differs from Marketing's name for it (docs/contacts_upload_2.1.0.md).
+    if (words.lang === "ar") {
+      const text = expected.sections[0].text;
+      text[0] = text[0].replace("شاشة دعوة الأصدقاء", "شاشة «اضافة الاصدقاء»");
+    }
     // The home page summary carries both approved sentences: the "Save" notice and the ads one.
     const [, save, adsLocation] = words.privacy;
     expected.sections[2].text[0] = save;
@@ -42,5 +47,14 @@ for (const [words, final] of [[ar, arFinal], [en, enFinal]]) {
 test("the built contact pages end with the line about data requests", () => {
   for (const [file, { contact }] of [["../contact/index.html", arFinal], ["../en/contact/index.html", enFinal]]) {
     assert.ok(read(file).includes(`<p>${contact.text.at(-1)}</p>`), file);
+  }
+});
+
+// The title is invite_friends in 2.1.0's app_ar.arb. The proof is docs/contacts_upload_2.1.0.md.
+test("the Arabic pages call the invite screen what 2.1.0 calls it", () => {
+  assert.match(read("../docs/contacts_upload_2.1.0.md"), /fb507ffd[\s\S]*«اضافة الاصدقاء»/);
+  for (const file of ["../index.html", "../privacy/index.html"]) {
+    assert.ok(read(file).includes("إذا فتحت شاشة «اضافة الاصدقاء» وسمحت"), file);
+    assert.ok(!read(file).includes("شاشة دعوة الأصدقاء"), file);
   }
 });
