@@ -175,7 +175,8 @@ test("the privacy summary names everything it must", () => {
 });
 
 // What docs/plan.md says the privacy page must name. It says nothing about how long contacts are kept,
-// or that they were erased: that is not decided or not verified.
+// or that they were erased. The one removal promise allowed is the founder's 30 days, word for word
+// (pages.test.mjs requires it); it is set aside here so any other such claim still fails.
 test("the privacy page names what 2.1.0 sends, and promises nothing about old uploads", () => {
   const needed = {
     "privacy/index.html": [/2\.1\.0/, /من لم تختره/, /Apple أو Google/, /جميع إعدادات حساب المواقيت/, /مذهبك الديني/, /المنطقة الزمنية/, /خطوط العرض المرتفعة/, /AdMob/, /موقع هاتفك/, /Analytics/, /Crashlytics/, /Performance/, /Cloud Messaging/, /قائمة المصاحف/, /YouTube/, /ترفقه من صور/, /كوكيز/],
@@ -184,7 +185,8 @@ test("the privacy page names what 2.1.0 sends, and promises nothing about old up
   for (const [file, patterns] of Object.entries(needed)) {
     const main = read(file).split("<main")[1].split("</main>")[0].replaceAll("&#39;", "'").replace(/<\/?span[^>]*>/g, "");
     for (const pattern of patterns) assert.match(main, pattern, file);
-    assert.doesNotMatch(main, /erase|delet|retain|kept for|not shared|only on your (phone|device)|نحذف|حذف|نحتفظ|لا نشارك|على جهازك فقط/i, file);
+    const rest = main.replace(/<p>(لطلب حذف رقمك، أرسله[^<]*30 يومًا من وصول طلبك\.)<\/p>/, "");
+    assert.doesNotMatch(rest, /erase|delet|retain|kept for|not shared|only on your (phone|device)|نحذف|حذف|نحتفظ|لا نشارك|على جهازك فقط/i, file);
   }
 });
 
