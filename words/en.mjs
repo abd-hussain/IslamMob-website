@@ -8,6 +8,10 @@ const contacts = "in version 2.1.0, if you open the invite friends screen and al
 const youtube = "Some content inside the app is shown from YouTube, a Google service, which may collect data when you open it.";
 const website = "no cookies and no trackers. The hosting company may log visits to the site.";
 
+const sunniMethod = "In Iraq, Lebanon, Bahrain and Kuwait the app chooses a Sunni method, and you can choose “Jafari” from the calculation methods.";
+const asrLimit = "But even with “Jafari”, Asr is calculated by one of the two Sunni views under “Mathhab”, so for Asr use the times of the religious authority you follow.";
+const methodGuide = `${sunniMethod} In Azerbaijan, too, the app chooses a Sunni method, that of the Muslim World League. We have not yet compared it with the official calendar there. ${asrLimit}`;
+
 export default {
   lang: "en", dir: "ltr", path: "/en/",
   other: { lang: "ar", path: "/", name: "العربية" },
@@ -50,11 +54,23 @@ export default {
     pending: "Not yet confirmed",
     reason: "We haven’t finished comparing these times with an official timetable.",
     advice: "Compare the prayer times with those of the religious authority you follow.",
-    names: [
-      "Jordan", "United Arab Emirates", "Bahrain", "Tunisia", "Algeria", "Comoros",
-      "Djibouti", "Saudi Arabia", "Sudan", "Syria", "Somalia", "Iraq", "Oman", "Palestine",
-      "Qatar", "Kuwait", "Lebanon", "Libya", "Egypt", "Morocco", "Mauritania", "Yemen",
-    ],
+    choice: "What the app selects",
+    settingsPending: "We haven’t verified the calculation method or the Asr view for version 3.0.0 yet.",
+    sunniChoice: `${sunniMethod} ${asrLimit}`,
+    know: "What to know",
+    source: "Official source",
+    missing: "We found no official timetable, so we don’t link to an unofficial one.",
+    notes: {
+      PS: "Fajr may differ from the official time.",
+      TN: "We haven’t finished comparing summer prayer times with the official timetable.",
+      SA: "Compare Isha in Ramadan with the Umm al-Qura calendar, especially at the start and end of the month.",
+    },
+    names: {
+      DZ: "Algeria", BH: "Bahrain", KM: "Comoros", DJ: "Djibouti", EG: "Egypt", IQ: "Iraq",
+      JO: "Jordan", KW: "Kuwait", LB: "Lebanon", LY: "Libya", MR: "Mauritania", MA: "Morocco",
+      OM: "Oman", PS: "Palestine", QA: "Qatar", SA: "Saudi Arabia", SO: "Somalia", SD: "Sudan",
+      SY: "Syria", TN: "Tunisia", AE: "United Arab Emirates", YE: "Yemen",
+    },
     other: "Other countries",
     otherAdvice: "We haven’t compared prayer times for non-Arab countries yet. Compare them with those of the religious authority you follow.",
     version: "This information is for version 3.0.0 of the app.",
@@ -63,7 +79,7 @@ export default {
     { title: "Choose your language and location", text: [
       "In version 2.1.0, when you tap “Save” in “Prayer Calculation Settings” while online, the app sends Google all your prayer calculation settings, including the calculation method and your chosen school for Asr. They can reveal your religious school.",
       "During first setup, if you allow location, version 2.1.0 chooses the calculation method and the Asr view for your country. In Kuwait, version 2.1.0 automatically uses Jordan's calculation method, even with location on. If you follow Kuwait's official times, you can choose \"Kuwait\" under \"Calculation Method\" in \"Prayer Calculation Settings\", then tap \"Save\". First compare the app’s Maghrib and Isha times with your local official timetable, as switching from Jordan’s method to “Kuwait” may show both prayers earlier. If the app shows either one before its official time, wait for the official time before you pray or break your fast. We have not yet confirmed that the app's times match the official calendar, so for prayer and fasting use the calendar of the official religious authority you follow. If you pick your country by hand, it starts with Jordan's method and the \"Shafi\" choice for Asr. This also happens in some countries even with location allowed, such as Italy, Afghanistan and Kosovo.",
-      "In Iraq, Lebanon, Bahrain and Kuwait the app chooses a Sunni method, and you can choose “Jafari” from the calculation methods. In Azerbaijan, too, the app chooses a Sunni method, that of the Muslim World League. We have not yet compared it with the official calendar there. But even with “Jafari”, Asr is calculated by one of the two Sunni views under “Mathhab”, so for Asr use the times of the religious authority you follow.",
+      methodGuide,
       "In version 2.1.0, the calculation method, Asr school and time zone saved earlier stay after you travel, so times can be wrong by an hour or more where the clock is different. After travelling, check \"Time Zone\", \"Calculation Method\" and \"Mathhab\" in \"Prayer Calculation Settings\", and compare the times with the official religious authority you follow.",
       "Among the four Sunni schools there are two views on when Asr begins. For the majority (the Maliki, Shafi'i and Hanbali schools, with Abu Yusuf and Muhammad ibn al-Hasan al-Shaybani of the Hanafi school), it starts when an object's shadow equals its length, beyond its noon shadow: the \"Shafi\" choice in the app. In Abu Hanifa's well-known view it starts when the shadow is twice the length, beyond the noon shadow, so later: the \"Hanafi\" choice.",
     ] },
@@ -77,7 +93,7 @@ export default {
     { q: "Why might reminders stop?", a: "The app prepares reminders only a few days ahead, about five days with all of them on. Close the app completely and open it again every few days to keep them coming." },
     { q: "What if the times differ from my country's?", a: [
       "For prayer and fasting, follow the times announced by the official religious authority you follow in your country. Version 2.1.0 can differ from them by minutes in some countries. After a clock change, times may be off by an hour or more. The monthly timetable can already show the wrong hour for dates after the next clock change. In version 2.1.0, when you tap “Save” in “Prayer Calculation Settings” while online, the app sends Google all your prayer calculation settings, including the calculation method and your chosen school for Asr. They can reveal your religious school. Open \"Prayer Calculation Settings\" in Settings and check \"Calculation Method\", especially if you picked your country by hand. Change it only if your authority uses another. Among the four Sunni schools there are two views on when Asr begins. Choose the one you follow under \"Mathhab\". Then tap \"Save\", close the app completely and open it again. Minutes you add by hand are used in the reminders and the prayer timetable, but the next prayer time on Home and at the top of the Prayer screen may not include them.",
-      "In Iraq, Lebanon, Bahrain and Kuwait the app chooses a Sunni method, and you can choose “Jafari” from the calculation methods. In Azerbaijan, too, the app chooses a Sunni method, that of the Muslim World League. We have not yet compared it with the official calendar there. But even with “Jafari”, Asr is calculated by one of the two Sunni views under “Mathhab”, so for Asr use the times of the religious authority you follow.",
+      methodGuide,
       "Version 2.1.0 has known differences. In Ramadan, the Umm al-Qura calendar sets Isha in Saudi Arabia two hours (120 minutes) after Maghrib. Version 2.1.0 of the app, with the “Umm Al-Qura University, Makkah” method and with the minute settings unchanged, shows it 90 minutes after Maghrib, half an hour before the calendar's time.",
       "Summer times in northern countries can be wrong (not verified).",
       "If you pick your country by hand at setup, times are calculated for one fixed city, possibly not yours, with Jordan's method, the \"Shafi\" choice for Asr and your phone's time zone. They can be wrong by hours if the country you picked is far from where you are. Maghrib may appear before sunset where you are, and Fajr after its time has begun. With \"Other\", the times are completely wrong. Do not rely on these times for prayer or fasting. In some countries, Maghrib may appear several minutes before the official time. For prayer and fasting, rely on the times of the official religious authority you follow. If the app shows Maghrib earlier, wait for the official time before you pray or break your fast. If the app shows sunrise later, pray Fajr before the official sunrise time. If your country is not on the list, do not rely on the times.",

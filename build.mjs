@@ -228,14 +228,30 @@ export function renderNotFound(w) {
 }
 
 // Local preview only until 3.0.0. The short entry page stands in for the future guide.
+const showSunniChoice = new Set(["IQ", "LB", "BH", "KW"]);
+const noOfficialTimetable = new Set(["YE", "LB", "LY", "SD", "MR", "SO", "DJ", "KM"]);
+
 export function renderCountryPreview(w, guide = false) {
   const c = w.countries;
   const title = guide ? w.menu.how : c.title;
   const other = w.other;
-  const row = (name, advice) => `  <details>
-    <summary><span><strong>${esc(name)}</strong><span>${esc(c.pending)}</span></span></summary>
-    <p>${esc(advice)}</p>
+  const row = (name, body) => `  <details>
+    <summary><h2><strong>${esc(name)}</strong><span>${esc(c.pending)}</span></h2></summary>
+    ${body}
   </details>`;
+  const section = (heading, text, advice = false) => `<section>
+        <h3>${esc(heading)}</h3>
+        <p>${esc(text)}</p>${advice ? `\n        <p class="advice">${esc(c.advice)}</p>` : ""}
+      </section>`;
+  const country = ([code, name]) => {
+    const choice = showSunniChoice.has(code) ? `${c.sunniChoice} ${c.settingsPending}` : c.settingsPending;
+    const sections = [section(c.choice, choice)];
+    if (c.notes[code]) sections.push(section(c.know, c.notes[code]));
+    sections.push(section(c.source, noOfficialTimetable.has(code) ? c.missing : c.pending, true));
+    return row(name, `<div class="country-info">
+      ${sections.join("\n      ")}
+    </div>`);
+  };
   return `<!DOCTYPE html>
 <html lang="${w.lang}" dir="${w.dir}">
 <head>
@@ -261,8 +277,8 @@ export function renderCountryPreview(w, guide = false) {
 ${guide ? `<a href="countries-${w.lang}.html">${esc(c.title)}</a>` : `<p>${esc(c.warning)}</p>
 <p><strong>${esc(c.pending)}:</strong> ${esc(c.reason)}</p>
 <div class="countries">
-${list(c.names, name => row(name, c.advice))}
-${row(c.other, c.otherAdvice)}
+${list(Object.entries(c.names), country)}
+${row(c.other, `<p>${esc(c.otherAdvice)}</p>`)}
 </div>
 <footer>${esc(c.version)}</footer>`}
 </main>
