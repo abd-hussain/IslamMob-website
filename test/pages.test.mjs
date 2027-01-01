@@ -45,9 +45,24 @@ test("both built privacy pages promise removal within 30 days, right after the r
   }
 });
 
+// Working copy pending Marketing. See the exception in docs/contacts_upload_2.1.0.md.
+const pendingUpload = {
+  ar: "إذا كانت بيانات جهة اتصال تنتظر الإرسال عند انقطاع الاتصال بالإنترنت، فقد تُرسل عند عودته حتى بعد إيقاف الإذن.",
+  en: "If a contact was already waiting to be sent when the connection dropped, it may still be sent when you reconnect, even after you turn off permission.",
+};
+
 for (const [words, final] of [[ar, arFinal], [en, enFinal]]) {
+  const updated = words.lang === "ar" ? "آخر تحديث: 2 يناير 2027" : "Last updated: 2 January 2027";
+  test(`${words.lang}: the dated policy warns about pending uploads directly after permission advice`, () => {
+    const html = read(".." + words.policy.path + "index.html");
+    const [, advice, request] = final.policy.sections[0].text;
+    assert.ok(html.includes(`<p class="note">${updated}</p>`));
+    assert.ok(html.includes(`<p>${advice}</p>\n<p>${pendingUpload[words.lang]}</p>\n<p>${request}</p>`));
+  });
   test(`${words.lang}: the privacy words are Marketing's, with the two approved sentences kept`, () => {
     const expected = structuredClone(final.policy);
+    expected.updated = updated;
+    expected.sections[0].text.splice(2, 0, pendingUpload[words.lang]);
     // 2.1.0's Arabic screen title differs from Marketing's name for it (docs/contacts_upload_2.1.0.md).
     if (words.lang === "ar") {
       const text = expected.sections[0].text;

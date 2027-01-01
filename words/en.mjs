@@ -121,12 +121,13 @@ export default {
     title: "IslamMob: Privacy policy",
     description: "What the IslamMob app and this website collect, and where it is sent.",
     heading: "Privacy policy",
-    updated: "Last updated: 30 December 2026",
+    updated: "Last updated: 2 January 2027",
     intro: "This page covers the IslamMob app, version 2.1.0, on iPhone and Android, and this website. For privacy questions, write to us: abd.alhaj.hussain@gmail.com",
     sections: [
       { title: "Contacts", text: [
         "In version 2.1.0, if you open the invite friends screen and allow access to your contacts, the app uploads their names, numbers and email addresses to Google's Firebase servers, including people you did not select.",
         "If you don't want this, don't allow access. If you already did, turn off the app's contacts permission in your phone's settings to stop any new upload. Turning it off does not withdraw what was uploaded before.",
+        "If a contact was already waiting to be sent when the connection dropped, it may still be sent when you reconnect, even after you turn off permission.",
         "An uploaded contact is not marked with the phone it came from. If you have a question or request about your name or number, whether or not you use the app, write to us and include the number.",
         "To have your number removed, send it with its country code to abd.alhaj.hussain@gmail.com. We will remove it from the uploaded contacts within 30 days of receiving your request." ] },
       { title: "Location", text: [
