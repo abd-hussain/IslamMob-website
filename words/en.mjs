@@ -156,6 +156,12 @@ export default {
         "No cookies and no trackers. The hosting company may log visits." ] },
     ],
   },
+  // Marketing, 30 December and 1 January. Only for the reviewed 3.0.0 release.
+  invitationPolicy: {
+    title: "Invitations",
+    text: "The app creates a random number and stores it on your phone; it may stay after you reinstall. Our server stores a hash (a scrambled form) of it, the invite code, the install count and times. Our invitation server does not ask for your name, number or contacts, and the server does not record who invited whom.",
+    appsFlyer: "During the first week of a new install (not after an update), the app uses this company's service to learn whether you came from an invite link, even if nobody invited you. It receives your IP address, phone model and system, a number it creates for the install (not our random number), and your friend's invite code, if any. We turned off its advertising ID and partner sharing. It says it also uses data to detect fraud and improve measurement for its customers, and keeps it no longer than 24 months unless we ask or law requires.",
+  },
   contact: {
     path: "/en/contact/",
     title: "Contact IslamMob",
